@@ -19,3 +19,5 @@ React,3,"React / Dash front-end of the stock-prediction app","react.js|reactjs|d
 Flask,3,"Flask back-end of the stock-prediction app","fastapi"
 Kotlin,3,"MonBudget Android app (Jetpack Compose, Room, MVVM)","android|jetpack compose"
 Docker,2,"DevOps TD3 Docker coursework","containers|conteneurs"
+JavaScript,3,"Node.js, Next.js and React projects; Angular front-end during the Aman Bank internship","js|ecmascript"
+Angular,3,"Aman Bank internship (2023-2024): Angular front-end with a Node.js back-end","angularjs|angular 2+"

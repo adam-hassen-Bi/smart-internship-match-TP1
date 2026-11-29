@@ -54,6 +54,15 @@ TECH_RE = re.compile(r"\b(data|donn[ée]es|software|logiciel|d[ée]velopp\w*|dev
                      r"cyber\w*|security|s[ée]curit[ée]|backend|frontend|mobile|android|ios|"
                      r"computer|qa|sre|infrastructure|r&d|research|recherche|scientist|algorithm\w*)\b", re.I)
 IT_RE = re.compile(r"\bIT\b")   # "IT" in capitals only -- "it" is an English word
+# Business roles that slip through on a loose word ("Research" in a content-marketing
+# internship, "Développement commercial"): seen in the 29 Nov run, logged in
+# data/quality/critique_log.csv. Rejected unless the title also has a clearly
+# technical word.
+NONTECH_RE = re.compile(r"\b(marketing|communication|commercial|sales|vente|business development|"
+                        r"content|contenu|recrutement|recruit\w*|ressources humaines|human resources)\b", re.I)
+STRONG_TECH_RE = re.compile(r"\b(data|software|logiciel|developer|engineer\w*|ing[ée]nieur\w*|informatique|"
+                            r"python|machine learning|ml|ai|ia|devops|cloud|full[- ]?stack|back[- ]?end|"
+                            r"front[- ]?end|web|analytics|analyst|bi)\b", re.I)
 FRANCE_RE = re.compile(r"france|paris|lyon|toulouse|nantes|lille|bordeaux|rennes|marseille|grenoble|"
                        r"nice|sophia|montpellier|strasbourg|le mans|remote|t[ée]l[ée]travail|emea|europe", re.I)
 
@@ -85,7 +94,10 @@ def get_json(url, params=None, retries=3, backoff=5):
 
 
 def is_tech(title):
-    return bool(TECH_RE.search(title or "")) or bool(IT_RE.search(title or ""))
+    title = title or ""
+    if not (TECH_RE.search(title) or IT_RE.search(title)):
+        return False
+    return not NONTECH_RE.search(title) or bool(STRONG_TECH_RE.search(title))
 
 
 def is_tech_internship(title, extra=""):
