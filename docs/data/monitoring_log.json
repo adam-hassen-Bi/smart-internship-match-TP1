@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "run_at": "2026-11-29T11:54:35Z",
+      "n_applications": 0,
+      "n_offers": 83,
+      "checks": {
+        "stale": {
+          "value": 0,
+          "alert": false
+        },
+        "freshness": {
+          "value": 0,
+          "alert": false
+        },
+        "new_match": {
+          "value": 8,
+          "alert": false
+        },
+        "backlog": {
+          "value": 8,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_data-engineering-intern-amsterdam-200037",
+        "arbeitnow_full-stack-software-engineer-berlin-121950",
+        "arbeitnow_intescia-data-scientist-h-f-stage-master-ii-6-mois-carquefou-238178",
+        "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959",
+        "arbeitnow_praktikum-product-engineering-wuppertal-187359",
+        "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
+        "arbeitnow_working-student-flight-log-analysis-software-munich-380432",
+        "company_boards_greenhouse_dataiku_5339585004"
+      ]
+    }
+  ]
+}

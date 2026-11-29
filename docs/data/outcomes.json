@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-11-29T11:54:35Z",
+  "n_applications": 0,
+  "by_status": {
+    "sent": 0,
+    "callback": 0,
+    "interview": 0,
+    "rejected": 0,
+    "offer": 0,
+    "withdrawn": 0
+  },
+  "response_rate": null,
+  "positive_rate": null,
+  "median_days_to_answer": null,
+  "n_answers_with_date": 0,
+  "by_country": {},
+  "by_week": [],
+  "stale_days": 10,
+  "checks": [
+    {
+      "id": "stale",
+      "label": "Applications with no answer after 10 days",
+      "value": 0,
+      "alert": false,
+      "action": "Send a follow-up e-mail"
+    },
+    {
+      "id": "freshness",
+      "label": "Days since the last fetch",
+      "value": 0,
+      "alert": false,
+      "action": "Check the weekly workflow in the Actions tab, then the failing source"
+    },
+    {
+      "id": "new_match",
+      "label": "New high-match offers since the previous check",
+      "value": 8,
+      "alert": false,
+      "action": "Widen the keywords or the region"
+    },
+    {
+      "id": "backlog",
+      "label": "High-match offers not applied to yet",
+      "value": 8,
+      "alert": true,
+      "action": "Review them in the ranking"
+    }
+  ],
+  "critique": null
+}
