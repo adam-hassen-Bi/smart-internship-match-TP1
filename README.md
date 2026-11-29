@@ -14,6 +14,9 @@ AI is used only where it adds something — structuring free-text offers and dra
 a first cover-letter paragraph — and never to decide or to record what I did. The
 application tracker is a plain table I fill in myself; the dashboard ranks, I decide.
 
+The written report, with the KPI design, the chart choices and the review of the
+model's errors, is in [REPORT.md](REPORT.md) (in French).
+
 ---
 
 ## Pipeline
@@ -136,7 +139,14 @@ Four checks, run after every local update and logged in `docs/data/monitoring_lo
 Once — Ollama with `qwen3:8b`, and
 `cp data/tracker/applications.template.csv data/tracker/applications.csv`.
 
-Every week:
+Every week, automatically: `fetch_offers.yml` (Monday 07:00 UTC) checks the
+sources, then `analyze_offers.yml` (Monday 08:40 UTC, or *Run workflow* by hand)
+installs Ollama on the runner and runs merge → extract (`qwen3:4b`, the runner has
+no GPU) → match → monitor → drafts. Only `docs/data/` is committed; the drafts and
+the extractions go to a private run artifact kept 3 days. Extractions are cached
+between runs, so only new offers go through the model.
+
+Or on my Mac, with the bigger model:
 
 ```bash
 ./run_local.sh                 # fetch the offers, merge, extract, match, monitor
@@ -153,6 +163,7 @@ To log a check of the model's output, add a line to `data/quality/critique_log.c
 
 ```
 .github/workflows/fetch_offers.yml   weekly check of every source (counts only)
+.github/workflows/analyze_offers.yml weekly LLM analysis on the runner (Ollama)
 data/profile/my_skills.csv           my skills: level 1-5, evidence, aliases
 data/offers/raw_offers.json          fetched offers (local, git-ignored)
 data/tracker/applications.template.csv   columns of my (local) tracker
@@ -169,9 +180,10 @@ run_local.sh · serve.py
 - Skill levels are self-assessed; a match means "the offer names a skill I list", not
   "I meet its level".
 - Internships are detected from words in the title or the source's job type (stage,
-  stagiaire, intern, Praktikum, alternance…) and tech from the title: a few non-IT
-  offers get through (e.g. an energy-project internship matched "développement"); the
-  match score ranks them at the bottom.
+  stagiaire, intern, Praktikum, alternance…) and tech from the title. Business titles
+  (marketing, communication, sales, HR) are rejected unless they also carry a clearly
+  technical word, after two leaks in the 29 Nov run; a few non-IT offers may still get
+  through, and the match score ranks them at the bottom.
 - Fewer offers than France Travail would give, and skewed towards larger companies
   (those with a public careers API) and towards Paris.
 - Compensation is rarely stated in internship offers: reported as a count, not charted.

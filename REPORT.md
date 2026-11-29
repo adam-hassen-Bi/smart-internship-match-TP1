@@ -1,0 +1,131 @@
+# Rapport — Smart Internship Match
+
+Projet 1 · Business Intelligence · ENSIM 5A IPS · Adam Hassen
+
+Dashboard : https://adam-hassen-bi.github.io/smart-internship-match-TP1/dashboard.html
+Code : https://github.com/adam-hassen-Bi/smart-internship-match-TP1
+
+## 1. Le besoin
+
+Je cherche un stage de fin d'études de 6 mois à partir de mars 2027, en data science, ML, NLP ou développement. Les offres sont éparpillées sur plusieurs sites, rédigées en trois langues, et chacune décrit les compétences à sa façon. Je voulais un outil qui m'aide à répondre à trois questions chaque semaine :
+
+1. Quelles offres ouvrir en premier ?
+2. Est-ce que mon profil correspond à ce que le marché demande, et qu'est-ce que je dois apprendre ensuite ?
+3. Est-ce que ma recherche avance (candidatures, réponses, relances) ?
+
+Le dashboard aide à décider, il ne décide pas à ma place. L'IA ne sert qu'à deux endroits : structurer le texte libre des offres et proposer un premier paragraphe de lettre. Le suivi des candidatures est un simple CSV que je remplis moi-même.
+
+## 2. Le pipeline
+
+| Étape | Script | Où | Ce qui est publié |
+|---|---|---|---|
+| Collecte | `fetch_offers.py` | GitHub Actions (lundi 07:00) et en local | compteurs par source seulement |
+| Fusion | `merge_offer_sources.py` | Actions / local | rien |
+| Structuration (LLM) | `extract_offers.py` | Actions (`qwen3:4b`) / local (`qwen3:8b`) | rien |
+| KPI de match | `match_offers.py` | Actions / local | `docs/data/matches.json`, sans le texte des offres |
+| Brouillons de lettre | `draft_cv.py` | Actions / local | rien (artefact privé 3 jours, ou disque local) |
+| Monitoring | `monitor.py` | Actions / local | agrégats seulement |
+
+Deux workflows : `fetch_offers.yml` (collecte hebdomadaire) et `analyze_offers.yml`, qui installe Ollama sur le runner, télécharge le modèle et fait tourner toute la partie analyse. Le runner est détruit à la fin du job, donc le texte des offres et les brouillons ne touchent jamais le dépôt. Les extractions sont mises en cache entre deux runs (clé : id de l'offre + hash du texte), une offre inchangée n'est pas renvoyée au modèle.
+
+### Écart par rapport au manuel
+
+Le manuel prévoyait l'extraction sur mon Mac. Je l'ai aussi déplacée dans GitHub Actions pour qu'elle tourne sans moi. Un runner n'a que 4 CPU et pas de GPU, alors j'y utilise `qwen3:4b` (même famille, moitié moins gros) : 57,5 s par offre en moyenne sur le premier run, 83 offres en environ 1 h 20. En local, `./run_local.sh` garde `qwen3:8b`. Le modèle et le timeout se règlent par variables d'environnement (`OLLAMA_MODEL`, `OLLAMA_TIMEOUT`).
+
+## 3. Les sources (France Travail remplacée)
+
+L'API France Travail est bloquée pour notre promo. Je l'ai remplacée par des API publiques, gratuites et sans clé, une requête par source et par run.
+
+| Source | Type | Lues → gardées (fetch du 29 nov.) |
+|---|---|---|
+| Arbeitnow | job board européen (FR, DE, NL) | 2517 → 71 |
+| Pages carrières (Greenhouse, Lever, Ashby, SmartRecruiters) | offres publiées par une vingtaine d'entreprises tech (Datadog, Dataiku, Mirakl, Pennylane…) | 1014 → 15 |
+| Jobicy | télétravail | 300 → 0 |
+| Remotive | télétravail | 32 → 0 |
+| Remote OK | télétravail | 100 → 0 |
+
+86 offres, 83 après suppression de 3 doublons (la même offre publiée sur deux sites).
+
+Les filtres : un mot de stage dans le titre ou le type de contrat (stage, internship, Praktikum, Werkstudent, alternance…), un titre technique, une localisation France, Europe ou remote. Les trois sources de télétravail ne gardent presque rien : elles publient surtout des postes seniors aux États-Unis. Je les laisse quand même, le tableau *Sources* du dashboard montre leur état chaque semaine. Une source qui tombe se voit.
+
+The Muse (404 sur toutes les requêtes) et 43 slugs d'entreprises sans page publique ont été retirés. JobSpy (Indeed, ZipRecruiter) reste optionnel et local : c'est du scraping, interdit par leurs conditions d'utilisation, donc jamais publié.
+
+## 4. Le KPI de match
+
+Pour chaque offre, l'IA extrait la liste des compétences demandées. `match_offers.py` les normalise (casse, accents, alias : « ML » = « Machine learning », « nodejs » = « Node.js »…), retire les soft skills, puis compare avec `data/profile/my_skills.csv` (compétence, niveau de 1 à 5, preuve).
+
+```
+couverture pondérée = somme(niveau/5 des compétences matchées) / nombre de compétences demandées
+confiance           = min(1, nombre de compétences demandées / 3)
+score               = couverture pondérée × confiance
+```
+
+Pourquoi pas la couverture simple : une offre qui ne cite que « Python » ferait 100 % et passerait devant une offre data science détaillée où j'ai 6 compétences sur 8. La confiance pénalise les offres qui en disent trop peu pour juger. Le niveau compte parce qu'un match sur une compétence que je note 2/5 vaut moins qu'un match à 4/5, et `draft_cv.py` cite la preuve de chaque compétence matchée.
+
+Le seuil « ça vaut le coup de postuler » est fixé à 0,4. Avec mon profil, une offre passe ce seuil si j'en couvre environ la moitié à un bon niveau.
+
+Résultat du premier run (83 offres) : 8 offres au-dessus du seuil, 35 entre 0 et 0,1. La meilleure : *IT Internship – Fullstack Engineer: Agentic AI in Billing* chez Swisscom (0,53). Viennent ensuite Intescia (Data Scientist, stage M2), Metyis (Data Engineering), l'Agence du Numérique en Santé (Data Analyst) et Dataiku (Software Engineer Intern).
+
+Le KPI qui ne mesure pas « plus de candidatures » : *Next skill to learn*. Pour chaque compétence qui me manque, il compte combien d'offres passeraient le seuil si je l'apprenais au niveau 3. Au premier run : Power BI débloque 3 offres, Tableau 2. Ce n'est pas le même classement que les manques les plus fréquents (Excel 7, Power BI 6, JavaScript 5, TypeScript 5) : un manque fréquent dans des offres où je suis loin du seuil ne change rien à mes décisions.
+
+## 5. Le dashboard et le choix des graphiques
+
+Une page, quatre blocs, dans l'ordre où je les utilise. Pour chaque visuel : pour qui, quelle décision, pourquoi cette forme. Le lecteur, c'est moi, une fois par semaine.
+
+| Visuel | Décision | Pourquoi cette forme |
+|---|---|---|
+| **Best matches**, tableau classé avec une barre de score et un trait au seuil | quelles offres ouvrir en premier | Pour agir il me faut le titre, l'entreprise, le lien, et les compétences matchées et manquantes pour juger le score. Un graphique cacherait les trois. Le filtre « Worth applying » réduit la liste. |
+| **Distribution des scores**, histogramme par tranches de 0,1 | est-ce que mes mots-clés trouvent des offres qui me vont | C'est une question de distribution, pas de liste. Si tout s'entasse sous 0,1, c'est la recherche qu'il faut changer, pas mes candidatures. |
+| **Manques les plus fréquents**, barres horizontales classées | ce qui revient le plus dans les offres que je ne couvre pas | Comparer des fréquences entre catégories aux noms longs : barres horizontales triées, lisibles sans légende. |
+| **Next skill to learn**, barres horizontales classées | quoi apprendre ensuite | Même forme que le précédent exprès, pour que l'on voie que les deux classements ne coïncident pas. C'est celui-ci qui sert à décider. |
+| **Mes points forts demandés**, barres + niveau affiché | quelle compétence mieux prouver sur mon CV | Une compétence fréquente à un niveau bas (Docker, demandé 7 fois, que je note 2/5) est celle à renforcer en premier. |
+| **Où en sont mes candidatures**, barre empilée par statut | relancer, préparer un entretien | Une seule barre pour voir la répartition d'un coup d'œil : peu de statuts, parts d'un total. |
+| **Candidatures par semaine**, barres par semaine ISO | garder un rythme régulier | Deux semaines sans candidature comptent plus que le total. Une série dans le temps se lit en barres puisque chaque semaine est un compte discret. |
+| **Données et extraction**, **Runs de monitoring**, **Sources** : petits tableaux | est-ce que je peux croire le classement | Ce sont des chiffres exacts à vérifier, pas des tendances. Des tableaux, pas des graphiques. |
+
+Les trois catégories de KPI demandées sont couvertes : santé du pipeline (offres par source, erreurs d'extraction, taux d'erreur mesuré à la relecture), efficacité de la recherche (distribution des scores, manques, compétence à apprendre), résultats (statuts, taux de réponse, rythme).
+
+## 6. Critique de l'IA
+
+J'ai relu les extractions du premier run (`qwen3:4b`) et noté chaque erreur dans `data/quality/critique_log.csv`. Le dashboard calcule le taux d'erreur à partir de ce fichier.
+
+Erreurs du modèle relevées :
+
+- **Pennylane, Machine Learning & AI Internship** : 16 compétences extraites, dont 5 qui sont des sujets du projet, pas des compétences (« Calibrated confidence », « Non-regression guarantees », « Model routing », « Data evaluation », « Data monitoring »). Effet sur le KPI : le dénominateur passe de 11 à 16 et l'offre tombe à 0,28, alors que c'est un stage ML qui me correspond. C'est l'erreur la plus intéressante : une extraction trop généreuse fait baisser le score sans que rien ne paraisse anormal.
+- **Pennylane (page Ashby)** : « GPU », « API access to frontier models » et « GDPR-compliant data » ressemblent à ce que l'équipe fournit ou manipule, pas à ce que le stagiaire doit savoir. Elles remontent même dans *Next skill to learn*. À confirmer sur le texte au prochain run local.
+- **Agile Robots, DevOps intern** : seulement « Git » et « AI Coding Agents » pour un poste DevOps. Sûrement incomplet. Avec 2 compétences, la confiance tombe à 0,67 et l'offre recule dans le classement.
+
+Total : 9 erreurs sur 23 compétences vérifiées pour ces trois offres. Sur un échantillon choisi parce qu'il avait l'air suspect, ce taux surestime l'erreur moyenne, mais il montre le type de faute du petit modèle : il confond le sujet du stage avec les compétences demandées.
+
+Erreurs qui ne viennent pas du modèle, notées aussi pour être honnête :
+
+- Deux offres hors tech sont passées par mon filtre de titre : un stage *Medical Research & Content Marketing* (« Research » reconnu comme technique) et un stage *Communication & Développement commercial* (« Développement »). Le modèle les a bien extraites (SEO, Canva…), elles ont un score de 0, mais elles n'avaient rien à faire là. Corrigé dans `fetch_offers.py` : un titre marketing, communication, commercial ou RH est rejeté sauf s'il contient aussi un mot clairement technique.
+- JavaScript apparaissait comme un manque alors que je fais du Node.js, du Next.js et du React. Le problème venait de mon profil, qui ne listait pas JavaScript. J'ai ajouté JavaScript et Angular (stage chez Aman Bank).
+
+## 7. Monitoring
+
+`monitor.py` lance quatre vérifications à chaque run et les ajoute à `docs/data/monitoring_log.json` :
+
+| Check | Alerte si | Pourquoi |
+|---|---|---|
+| stale | une candidature envoyée il y a plus de 10 jours, sans réponse | relancer |
+| freshness | dernière collecte de plus de 8 jours, ou une source en panne | ne pas décider sur des données mortes |
+| new_match | aucune nouvelle offre au-dessus du seuil depuis le check précédent | ma recherche ne trouve plus rien, élargir les mots-clés |
+| backlog | des offres au-dessus du seuil auxquelles je n'ai pas encore postulé | passer à l'action |
+
+Run 1 (29 nov., 11:54 UTC) : stale 0, freshness 0 jour, 8 nouvelles offres au-dessus du seuil, et une alerte backlog : 8 offres à fort match sans candidature. C'est exactement ce que le check doit attraper : le pipeline trouve des offres, c'est moi qui n'ai pas encore agi.
+
+Run 2 (29 nov., après la relecture du run 1 et la correction du filtre) : résultats ajoutés à la fin du run.
+
+## 8. Données personnelles
+
+- Seuls sont publiés : les offres des sources publiables (titre, entreprise, lien, compétences, score), sans leur texte, et des agrégats.
+- Restent en local ou dans l'artefact privé du run : le texte des offres, les extractions, les brouillons de lettre, mon fichier de candidatures (`data/tracker/applications.csv`, dans le `.gitignore`).
+- `matches.json` ne contient que des offres `publishable: true`. Remotive et JobSpy n'y apparaissent jamais.
+- Aucune clé d'API à protéger : toutes les sources sont publiques.
+
+## 9. Limites et suite
+
+- Le suivi des candidatures est encore vide : les KPI de résultat (taux de réponse, rythme) se rempliront quand j'aurai saisi mes candidatures.
+- `qwen3:4b` fait plus d'erreurs d'extraction que ce que j'attends de `qwen3:8b`. Le prochain run local permettra de comparer les deux sur les mêmes offres.
+- Les sources de télétravail ne donnent presque rien pour un stage en France. Il faudrait ajouter d'autres pages carrières d'entreprises françaises, c'est la source la plus utile après Arbeitnow.
