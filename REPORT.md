@@ -64,7 +64,7 @@ Pourquoi pas la couverture simple : une offre qui ne cite que « Python » ferai
 
 Le seuil « ça vaut le coup de postuler » est fixé à 0,4. Avec mon profil, une offre passe ce seuil si j'en couvre environ la moitié à un bon niveau.
 
-Résultat du premier run (83 offres) : 8 offres au-dessus du seuil, 35 entre 0 et 0,1. La meilleure : *IT Internship – Fullstack Engineer: Agentic AI in Billing* chez Swisscom (0,53). Viennent ensuite Intescia (Data Scientist, stage M2), Metyis (Data Engineering), l'Agence du Numérique en Santé (Data Analyst) et Dataiku (Software Engineer Intern).
+Résultat du premier run (83 offres) : 8 offres au-dessus du seuil, 35 entre 0 et 0,1. La meilleure : *IT Internship – Fullstack Engineer: Agentic AI in Billing* chez Swisscom (0,53). Viennent ensuite Intescia (Data Scientist, stage M2), Metyis (Data Engineering), l'Agence du Numérique en Santé (Data Analyst) et Dataiku (Software Engineer Intern). Au run 2 (80 offres, profil mis à jour), 9 offres sont au-dessus du seuil : Swisscom à 0,73, Zeitgeist Labs (Full-Stack) à 0,60, puis Dataiku à 0,52.
 
 Le KPI qui ne mesure pas « plus de candidatures » : *Next skill to learn*. Pour chaque compétence qui me manque, il compte combien d'offres passeraient le seuil si je l'apprenais au niveau 3. Au premier run : Power BI débloque 3 offres, Tableau 2. Ce n'est pas le même classement que les manques les plus fréquents (Excel 7, Power BI 6, JavaScript 5, TypeScript 5) : un manque fréquent dans des offres où je suis loin du seuil ne change rien à mes décisions.
 
@@ -91,16 +91,16 @@ J'ai relu les extractions du premier run (`qwen3:4b`) et noté chaque erreur dan
 
 Erreurs du modèle relevées :
 
-- **Pennylane, Machine Learning & AI Internship** : 16 compétences extraites, dont 5 qui sont des sujets du projet, pas des compétences (« Calibrated confidence », « Non-regression guarantees », « Model routing », « Data evaluation », « Data monitoring »). Effet sur le KPI : le dénominateur passe de 11 à 16 et l'offre tombe à 0,28, alors que c'est un stage ML qui me correspond. C'est l'erreur la plus intéressante : une extraction trop généreuse fait baisser le score sans que rien ne paraisse anormal.
-- **Pennylane (page Ashby)** : « GPU », « API access to frontier models » et « GDPR-compliant data » ressemblent à ce que l'équipe fournit ou manipule, pas à ce que le stagiaire doit savoir. Elles remontent même dans *Next skill to learn*. À confirmer sur le texte au prochain run local.
-- **Agile Robots, DevOps intern** : seulement « Git » et « AI Coding Agents » pour un poste DevOps. Sûrement incomplet. Avec 2 compétences, la confiance tombe à 0,67 et l'offre recule dans le classement.
+- **Pennylane, Machine Learning & AI Internship** : 16 compétences extraites, dont 5 qui sont des sujets du projet, pas des compétences (« Calibrated confidence », « Non-regression guarantees », « Model routing », « Data evaluation », « Data monitoring »). Effet sur le KPI : le dénominateur passe de 11 à 16 et le score tombe de 0,20 à 0,14, alors que c'est un stage ML qui me correspond. C'est l'erreur la plus intéressante : une extraction trop généreuse fait baisser le score sans que rien ne paraisse anormal.
+- **Pennylane (page Ashby)** : « GPU », « API access to frontier models » et « GDPR-compliant data » ressemblent à ce que l'équipe fournit ou manipule, pas à ce que le stagiaire doit savoir. Elles remontent même dans *Next skill to learn*. Sans ces trois faux manques, l'offre aurait 0,47 au lieu de 0,28 et passerait au-dessus du seuil : l'erreur me fait rater une offre à ouvrir. À confirmer sur le texte au prochain run local.
+- **Agile Robots, DevOps intern** : seulement « Git » et « AI Coding Agents » pour un poste DevOps. Sûrement incomplet. Avec 2 compétences, la confiance tombe à 0,67 et l'offre recule dans le classement. Le texte de l'offre a changé entre les deux runs, elle a donc été ré-extraite au run 2 : même résultat. Le modèle se trompe de façon stable, relancer ne corrige rien.
 
-Total : 9 erreurs sur 23 compétences vérifiées pour ces trois offres. Sur un échantillon choisi parce qu'il avait l'air suspect, ce taux surestime l'erreur moyenne, mais il montre le type de faute du petit modèle : il confond le sujet du stage avec les compétences demandées.
+Au total j'ai relu 6 offres et 41 compétences : 9 erreurs du modèle, soit 22 % (c'est le chiffre affiché dans le dashboard). Sur un échantillon choisi parce qu'il avait l'air suspect, ce taux surestime l'erreur moyenne, mais il montre le type de faute du petit modèle : il confond le sujet du stage avec les compétences demandées.
 
 Erreurs qui ne viennent pas du modèle, notées aussi pour être honnête :
 
 - Deux offres hors tech sont passées par mon filtre de titre : un stage *Medical Research & Content Marketing* (« Research » reconnu comme technique) et un stage *Communication & Développement commercial* (« Développement »). Le modèle les a bien extraites (SEO, Canva…), elles ont un score de 0, mais elles n'avaient rien à faire là. Corrigé dans `fetch_offers.py` : un titre marketing, communication, commercial ou RH est rejeté sauf s'il contient aussi un mot clairement technique.
-- JavaScript apparaissait comme un manque alors que je fais du Node.js, du Next.js et du React. Le problème venait de mon profil, qui ne listait pas JavaScript. J'ai ajouté JavaScript et Angular (stage chez Aman Bank).
+- JavaScript apparaissait comme un manque alors que je fais du Node.js, du Next.js et du React. Le problème venait de mon profil, qui ne listait pas JavaScript. J'ai ajouté JavaScript et Angular (stage chez Aman Bank). Au run 2, l'offre Swisscom passe de 0,53 à 0,73 et une deuxième offre Swisscom (Angular, Python, AWS) entre au-dessus du seuil.
 
 ## 7. Monitoring
 
@@ -115,7 +115,16 @@ Erreurs qui ne viennent pas du modèle, notées aussi pour être honnête :
 
 Run 1 (29 nov., 11:54 UTC) : stale 0, freshness 0 jour, 8 nouvelles offres au-dessus du seuil, et une alerte backlog : 8 offres à fort match sans candidature. C'est exactement ce que le check doit attraper : le pipeline trouve des offres, c'est moi qui n'ai pas encore agi.
 
-Run 2 (29 nov., après la relecture du run 1 et la correction du filtre) : résultats ajoutés à la fin du run.
+Run 2 (29 nov., 12:26 UTC), après la relecture du run 1, la correction du filtre et la mise à jour du profil : 80 offres (les deux offres marketing ont disparu, d'autres ont été retirées ou ajoutées par les sites). Le cache a servi : 58 extractions réutilisées, 22 offres nouvelles ou modifiées envoyées au modèle (36,6 s par offre), le run a duré environ 35 min au lieu de 1 h 35.
+
+| Check | Run 1 | Run 2 |
+|---|---|---|
+| stale | 0 | 0 |
+| freshness (jours) | 0 | 0 |
+| new_match | 8 | 2 |
+| backlog | ▲ 8 | ▲ 9 |
+
+Ce que le run 2 a montré : new_match ne tombe pas à zéro (2 nouvelles offres au-dessus du seuil, un stage fullstack chez Jobexit et la deuxième offre Swisscom), donc la recherche trouve encore des offres. Une offre du run 1 (Metyis, Data Engineering) n'est plus publiée. L'alerte backlog grimpe à 9 : le pipeline marche, c'est la partie candidature qui est en retard. La prochaine action est de postuler et de remplir `applications.csv`, pas de modifier le pipeline. Le check stale ne pourra rien dire tant que ce fichier est vide.
 
 ## 8. Données personnelles
 
