@@ -1,0 +1,84 @@
+name: Analyze offers
+
+# The local half of the pipeline (merge -> LLM extraction -> match -> monitor ->
+# cover-letter drafts), run on a GitHub runner instead of my Mac. Same scripts as
+# run_local.sh, same local model family through Ollama, installed on the runner for
+# the duration of the job. The runner is thrown away at the end: offer texts,
+# extractions and drafts never reach the repository. Only docs/data/ is committed
+# (publishable offers, without their text).
+
+"on":
+  workflow_dispatch: {}
+  schedule:
+    - cron: "40 8 * * 1"   # Mondays, after the weekly fetch
+
+permissions:
+  contents: write
+
+concurrency:
+  group: analyze-offers
+  cancel-in-progress: false
+
+env:
+  # A runner has 4 CPUs and no GPU: qwen3:8b would take ~2 h for 80 offers,
+  # qwen3:4b (same family, half the size) about 40 min.
+  OLLAMA_MODEL: qwen3:4b
+  OLLAMA_TIMEOUT: "600"
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Install Ollama and pull the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/version && break; sleep 2; done
+          ollama pull "$OLLAMA_MODEL"
+
+      # Extractions are cached between runs: an offer whose text did not change is
+      # not sent to the model again (extract_offers.py keys on id + text hash).
+      - uses: actions/cache@v4
+        with:
+          path: data/offers/structured_offers.json
+          key: extractions-${{ github.run_id }}
+          restore-keys: extractions-
+
+      - name: Fetch, merge, extract, match, monitor
+        run: |
+          python scripts/fetch_offers.py
+          python scripts/merge_offer_sources.py
+          python -W ignore scripts/extract_offers.py
+          python scripts/match_offers.py
+          python scripts/monitor.py
+
+      - name: Cover-letter drafts for the top 3
+        run: python -W ignore scripts/draft_cv.py 3 || echo "drafting failed -- matches are still committed"
+
+      # For my own review only, kept 3 days: the drafts, and the extraction next to
+      # each offer's text so I can check the LLM (data/quality/critique_log.csv).
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-${{ github.run_number }}
+          path: |
+            output/cv_drafts/
+            data/offers/structured_offers.json
+            data/offers/merged_offers.json
+          retention-days: 3
+
+      - name: Commit publishable results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/data/
+          git status --short
+          git commit -m "Analyze offers [automated]" || echo "Nothing to commit"
+          git pull --rebase
+          git push
