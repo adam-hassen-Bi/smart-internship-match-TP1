@@ -17,7 +17,7 @@ import time
 import requests
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "qwen3:8b"
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")   # GitHub Actions run: a smaller model, see analyze_offers.yml
 TOP_N = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 MIN_COVERAGE = 0.3
 
@@ -52,7 +52,7 @@ def call_ollama(prompt, retries=3, backoff=5):
             resp = requests.post(
                 OLLAMA_URL, proxies={"http": None, "https": None},
                 json={"model": MODEL, "prompt": prompt, "stream": False, "think": False},
-                timeout=(10, 180),
+                timeout=(10, int(os.environ.get("OLLAMA_TIMEOUT", "180"))),
             )
             resp.raise_for_status()
             return resp.json()["response"].strip()

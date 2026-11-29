@@ -25,7 +25,7 @@ import time
 import requests
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL = "qwen3:8b"
+MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")   # GitHub Actions run: a smaller model, see analyze_offers.yml
 MAX_CHARS = 6000   # most descriptions are shorter; guards against very long career pages
 OUT_PATH = "data/offers/structured_offers.json"
 
@@ -53,7 +53,7 @@ def call_ollama(prompt, retries=3, backoff=5):
                 OLLAMA_URL,
                 proxies={"http": None, "https": None},
                 json={"model": MODEL, "prompt": prompt, "format": "json", "stream": False, "think": False},
-                timeout=(10, 120),
+                timeout=(10, int(os.environ.get("OLLAMA_TIMEOUT", "120"))),
             )
             resp.raise_for_status()
             return json.loads(resp.json()["response"])
