@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-29T11:54:35Z",
-  "fetched_at": "2026-11-29T10:34:38Z",
+  "generated_at": "2026-11-29T12:26:18Z",
+  "fetched_at": "2026-11-29T12:12:30Z",
   "kpi_definition": "score = (sum of level/5 over matched skills / number of required skills) x min(1, required/3)",
   "high_match_threshold": 0.4,
-  "n_offers": 83,
+  "n_offers": 80,
   "offers": [
     {
       "id": "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959",
@@ -24,17 +24,85 @@
         "Machine Learning"
       ],
       "extraction_error": false,
-      "score": 0.533,
-      "coverage": 0.667,
+      "score": 0.733,
+      "coverage": 1.0,
       "matched": [
+        "JavaScript",
         "Python",
         "Machine learning"
       ],
-      "gaps": [
-        "JavaScript"
-      ],
+      "gaps": [],
       "n_required": 3,
-      "weighted_coverage": 0.533,
+      "weighted_coverage": 0.733,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_full-stack-software-engineer-berlin-121950",
+      "source": "arbeitnow",
+      "title": "Full-Stack Software Engineer",
+      "company": "Zeitgeist Labs",
+      "location": "Berlin",
+      "url": "https://www.arbeitnow.com/jobs/companies/zeitgeist-labs/full-stack-software-engineer-berlin-121950",
+      "date_posted": "2026-11-27",
+      "contract_type": "Internship (praktikum) internship no experience required / student",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "JavaScript",
+        "SQL",
+        "LLMs"
+      ],
+      "extraction_error": false,
+      "score": 0.6,
+      "coverage": 1.0,
+      "matched": [
+        "JavaScript",
+        "SQL",
+        "LLM"
+      ],
+      "gaps": [],
+      "n_required": 3,
+      "weighted_coverage": 0.6,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "company_boards_greenhouse_dataiku_5339585004",
+      "source": "company_boards",
+      "title": "Software Engineer Intern - France, Paris",
+      "company": "Dataiku",
+      "location": "France, Paris",
+      "url": "https://job-boards.greenhouse.io/dataiku/jobs/5339585004",
+      "date_posted": "2026-10-08T11:24:02-04:00",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "Java",
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "extraction_error": false,
+      "score": 0.52,
+      "coverage": 0.8,
+      "matched": [
+        "Python",
+        "Java",
+        "Angular",
+        "React"
+      ],
+      "gaps": [
+        "Vue"
+      ],
+      "n_required": 5,
+      "weighted_coverage": 0.52,
       "confidence": 1.0,
       "scorable": true
     },
@@ -72,32 +140,32 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_data-engineering-intern-amsterdam-200037",
+      "id": "arbeitnow_it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
       "source": "arbeitnow",
-      "title": "Data Engineering Intern",
-      "company": "Metyis AG",
-      "location": "Amsterdam, Noord-Holland, Netherlands",
-      "url": "https://www.arbeitnow.nl/jobs/companies/metyis-ag/data-engineering-intern-amsterdam-200037",
-      "date_posted": "2026-11-22",
-      "contract_type": "Entry internship",
+      "title": "IT Internship - Fullstack Engineer: Intelligent Next-Gen Invoice Validation Platform",
+      "company": "Swisscom",
+      "location": "Rotterdam, Zuid-Holland, Netherlands",
+      "url": "https://www.arbeitnow.nl/jobs/companies/swisscom/it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
+      "date_posted": "2026-11-24",
+      "contract_type": "Student college internship",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "Angular",
         "Python",
-        "Java",
-        "Scala"
+        "AWS"
       ],
       "extraction_error": false,
       "score": 0.467,
       "coverage": 0.667,
       "matched": [
-        "Python",
-        "Java"
+        "Angular",
+        "Python"
       ],
       "gaps": [
-        "Scala"
+        "AWS"
       ],
       "n_required": 3,
       "weighted_coverage": 0.467,
@@ -173,35 +241,37 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_full-stack-software-engineer-berlin-121950",
+      "id": "arbeitnow_stage-junior-fullstack-engineer-jobexit-paris-113743",
       "source": "arbeitnow",
-      "title": "Full-Stack Software Engineer",
-      "company": "Zeitgeist Labs",
-      "location": "Berlin",
-      "url": "https://www.arbeitnow.com/jobs/companies/zeitgeist-labs/full-stack-software-engineer-berlin-121950",
-      "date_posted": "2026-11-27",
-      "contract_type": "Internship (praktikum) internship no experience required / student",
+      "title": "STAGE - Junior Fullstack Engineer - Jobexit",
+      "company": "Doctrine",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/doctrine/stage-junior-fullstack-engineer-jobexit-paris-113743",
+      "date_posted": "2026-11-25",
+      "contract_type": "Intern",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "React",
+        "Node.js",
         "JavaScript",
-        "SQL",
-        "LLMs"
+        "TypeScript"
       ],
       "extraction_error": false,
-      "score": 0.4,
-      "coverage": 0.667,
+      "score": 0.45,
+      "coverage": 0.75,
       "matched": [
-        "SQL",
-        "LLM"
-      ],
-      "gaps": [
+        "React",
+        "Node.js",
         "JavaScript"
       ],
-      "n_required": 3,
-      "weighted_coverage": 0.4,
+      "gaps": [
+        "TypeScript"
+      ],
+      "n_required": 4,
+      "weighted_coverage": 0.45,
       "confidence": 1.0,
       "scorable": true
     },
@@ -241,39 +311,45 @@
       "scorable": true
     },
     {
-      "id": "company_boards_greenhouse_dataiku_5339585004",
+      "id": "company_boards_smartrecruiters_Ubisoft2_744000152183679",
       "source": "company_boards",
-      "title": "Software Engineer Intern - France, Paris",
-      "company": "Dataiku",
-      "location": "France, Paris",
-      "url": "https://job-boards.greenhouse.io/dataiku/jobs/5339585004",
-      "date_posted": "2026-10-08T11:24:02-04:00",
+      "title": "Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest",
+      "company": "Ubisoft",
+      "location": "Lyon, fr",
+      "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000152183679-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-",
+      "date_posted": "2026-09-28T13:48:18.929Z",
       "contract_type": "Internship",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Python",
-        "Java",
+        "HTML",
+        "CSS",
+        "C++",
+        "JavaScript",
+        "React",
         "Angular",
-        "Vue",
-        "React"
+        "Node.js",
+        "SQL"
       ],
       "extraction_error": false,
-      "score": 0.4,
-      "coverage": 0.6,
+      "score": 0.375,
+      "coverage": 0.625,
       "matched": [
-        "Python",
-        "Java",
-        "React"
+        "JavaScript",
+        "React",
+        "Angular",
+        "Node.js",
+        "SQL"
       ],
       "gaps": [
-        "Angular",
-        "Vue"
+        "HTML",
+        "CSS",
+        "C++"
       ],
-      "n_required": 5,
-      "weighted_coverage": 0.4,
+      "n_required": 8,
+      "weighted_coverage": 0.375,
       "confidence": 1.0,
       "scorable": true
     },
@@ -350,41 +426,6 @@
       ],
       "n_required": 7,
       "weighted_coverage": 0.314,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_stage-junior-fullstack-engineer-jobexit-paris-113743",
-      "source": "arbeitnow",
-      "title": "STAGE - Junior Fullstack Engineer - Jobexit",
-      "company": "Doctrine",
-      "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/doctrine/stage-junior-fullstack-engineer-jobexit-paris-113743",
-      "date_posted": "2026-11-25",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "React",
-        "Node.js",
-        "JavaScript",
-        "TypeScript"
-      ],
-      "extraction_error": false,
-      "score": 0.3,
-      "coverage": 0.5,
-      "matched": [
-        "React",
-        "Node.js"
-      ],
-      "gaps": [
-        "JavaScript",
-        "TypeScript"
-      ],
-      "n_required": 4,
-      "weighted_coverage": 0.3,
       "confidence": 1.0,
       "scorable": true
     },
@@ -523,39 +564,6 @@
       "n_required": 2,
       "weighted_coverage": 0.4,
       "confidence": 0.667,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
-      "source": "arbeitnow",
-      "title": "IT Internship - Fullstack Engineer: Intelligent Next-Gen Invoice Validation Platform",
-      "company": "Swisscom",
-      "location": "Rotterdam, Zuid-Holland, Netherlands",
-      "url": "https://www.arbeitnow.nl/jobs/companies/swisscom/it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
-      "date_posted": "2026-11-24",
-      "contract_type": "Student college internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Angular",
-        "Python",
-        "AWS"
-      ],
-      "extraction_error": false,
-      "score": 0.267,
-      "coverage": 0.333,
-      "matched": [
-        "Python"
-      ],
-      "gaps": [
-        "Angular",
-        "AWS"
-      ],
-      "n_required": 3,
-      "weighted_coverage": 0.267,
-      "confidence": 1.0,
       "scorable": true
     },
     {
@@ -744,49 +752,6 @@
       "scorable": true
     },
     {
-      "id": "company_boards_smartrecruiters_Ubisoft2_744000152183679",
-      "source": "company_boards",
-      "title": "Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest",
-      "company": "Ubisoft",
-      "location": "Lyon, fr",
-      "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000152183679-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-",
-      "date_posted": "2026-09-28T13:48:18.929Z",
-      "contract_type": "Internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "HTML",
-        "CSS",
-        "C++",
-        "JavaScript",
-        "React",
-        "Angular",
-        "Node.js",
-        "SQL"
-      ],
-      "extraction_error": false,
-      "score": 0.225,
-      "coverage": 0.375,
-      "matched": [
-        "React",
-        "Node.js",
-        "SQL"
-      ],
-      "gaps": [
-        "HTML",
-        "CSS",
-        "C++",
-        "JavaScript",
-        "Angular"
-      ],
-      "n_required": 8,
-      "weighted_coverage": 0.225,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_ai-engineer-intern-paris-levallois-perret-132709",
       "source": "arbeitnow",
       "title": "AI Engineer Intern (x/f/m) - Paris",
@@ -831,6 +796,41 @@
         "data analysis"
       ],
       "n_required": 11,
+      "weighted_coverage": 0.2,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_gnc-engineer-intern-robust-rl-lausanne-300382",
+      "source": "arbeitnow",
+      "title": "GNC Engineer Intern - Robust RL",
+      "company": "Harmattan Ai",
+      "location": "Lausanne",
+      "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/gnc-engineer-intern-robust-rl-lausanne-300382",
+      "date_posted": "2026-11-27",
+      "contract_type": "Intern",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "AI",
+        "Robotics",
+        "Computer Science"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 0.25,
+      "matched": [
+        "Python"
+      ],
+      "gaps": [
+        "AI",
+        "Robotics",
+        "Computer Science"
+      ],
+      "n_required": 4,
       "weighted_coverage": 0.2,
       "confidence": 1.0,
       "scorable": true
@@ -930,6 +930,53 @@
       "scorable": true
     },
     {
+      "id": "arbeitnow_ai-platform-working-student-cologne-343289",
+      "source": "arbeitnow",
+      "title": "AI Platform Working Student (German speaking)",
+      "company": "CHAPTERS Group AG",
+      "location": "Berlin (remote)",
+      "url": "https://www.arbeitnow.com/jobs/companies/chapters-group-ag/ai-platform-working-student-cologne-343289",
+      "date_posted": "2026-11-27",
+      "contract_type": "Working student (werkstudent) working student no experience required / student",
+      "matched_search": null,
+      "is_apprenticeship": true,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "Bash/shell scripting",
+        "Azure",
+        "AWS",
+        "LLMs via API (OpenAI, Anthropic)",
+        "Docker",
+        "REST APIs",
+        "Git",
+        "Deployment workflows",
+        "Cloud infrastructure"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 0.3,
+      "matched": [
+        "Python",
+        "Docker",
+        "Git"
+      ],
+      "gaps": [
+        "Bash/shell scripting",
+        "Azure",
+        "AWS",
+        "LLMs via API (OpenAI, Anthropic)",
+        "REST APIs",
+        "Deployment workflows",
+        "Cloud infrastructure"
+      ],
+      "n_required": 10,
+      "weighted_coverage": 0.2,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
       "id": "arbeitnow_software-engineer-fullstack-stage-lyon-theodo-181313",
       "source": "arbeitnow",
       "title": "Software Engineer Fullstack - Stage Lyon - Theodo",
@@ -943,18 +990,56 @@
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "React"
+        "React",
+        "Maintain",
+        "Change"
       ],
       "extraction_error": false,
       "score": 0.2,
-      "coverage": 1.0,
+      "coverage": 0.333,
       "matched": [
         "React"
       ],
-      "gaps": [],
-      "n_required": 1,
-      "weighted_coverage": 0.6,
-      "confidence": 0.333,
+      "gaps": [
+        "Maintain",
+        "Change"
+      ],
+      "n_required": 3,
+      "weighted_coverage": 0.2,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "company_boards_smartrecruiters_Devoteam_744000154641809",
+      "source": "company_boards",
+      "title": "Stage – Développeur Web (ServiceNow) F/H",
+      "company": "Devoteam",
+      "location": "Toulouse, fr",
+      "url": "https://jobs.smartrecruiters.com/Devoteam/744000154641809-stage-developpeur-web-servicenow-f-h",
+      "date_posted": "2026-10-09T10:23:17.465Z",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 0.333,
+      "matched": [
+        "JavaScript"
+      ],
+      "gaps": [
+        "HTML",
+        "CSS"
+      ],
+      "n_required": 3,
+      "weighted_coverage": 0.2,
+      "confidence": 1.0,
       "scorable": true
     },
     {
@@ -1061,7 +1146,7 @@
       "required_skills": [
         "Next.js",
         "TypeScript",
-        "PostgreSQL",
+        "postgreSQL",
         "REST API's",
         "LLM's",
         "Claude Code",
@@ -1087,13 +1172,13 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_gnc-engineer-intern-robust-rl-lausanne-300382",
+      "id": "arbeitnow_it-operations-internship-amsterdam-305050",
       "source": "arbeitnow",
-      "title": "GNC Engineer Intern - Robust RL",
-      "company": "Harmattan Ai",
-      "location": "Lausanne",
-      "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/gnc-engineer-intern-robust-rl-lausanne-300382",
-      "date_posted": "2026-11-27",
+      "title": "IT Operations Internship",
+      "company": "Skynrg",
+      "location": "Amsterdam",
+      "url": "https://www.arbeitnow.nl/jobs/companies/skynrg/it-operations-internship-amsterdam-305050",
+      "date_posted": "2026-11-23",
       "contract_type": "Intern",
       "matched_search": null,
       "is_apprenticeship": false,
@@ -1101,10 +1186,10 @@
       "publishable": true,
       "required_skills": [
         "Python",
-        "AI",
-        "Robotics",
-        "Computer Science",
-        "Embedded Systems"
+        "PowerShell",
+        "Microsoft Power Platform (Power Apps, Power Automate, Copilot Studio)",
+        "JSON",
+        "API concepts"
       ],
       "extraction_error": false,
       "score": 0.16,
@@ -1113,10 +1198,10 @@
         "Python"
       ],
       "gaps": [
-        "AI",
-        "Robotics",
-        "Computer Science",
-        "Embedded Systems"
+        "PowerShell",
+        "Microsoft Power Platform (Power Apps, Power Automate, Copilot Studio)",
+        "JSON",
+        "API concepts"
       ],
       "n_required": 5,
       "weighted_coverage": 0.16,
@@ -1374,12 +1459,12 @@
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "SQL",
-        "Python",
-        "Google Apps Script",
         "Claude",
         "ChatGPT",
         "Cursor",
+        "SQL",
+        "Python",
+        "Google Apps Script",
         "Excel",
         "Google Sheets",
         "ICD",
@@ -1394,10 +1479,10 @@
         "Python"
       ],
       "gaps": [
-        "Google Apps Script",
         "Claude",
         "ChatGPT",
         "Cursor",
+        "Google Apps Script",
         "Excel",
         "Google Sheets",
         "ICD",
@@ -1555,6 +1640,43 @@
       "scorable": true
     },
     {
+      "id": "arbeitnow_werkstudent-bereich-power-bi-ludwigsburg-468369",
+      "source": "arbeitnow",
+      "title": "Werkstudent (m/w/d) Bereich Power Bi",
+      "company": "Symporo",
+      "location": "Ludwigsburg",
+      "url": "https://www.arbeitnow.com/jobs/companies/symporo/werkstudent-bereich-power-bi-ludwigsburg-468369",
+      "date_posted": "2026-11-25",
+      "contract_type": "Working student hilfstätigkeit / student",
+      "matched_search": null,
+      "is_apprenticeship": true,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Power BI",
+        "Power Query",
+        "DAX",
+        "SQL",
+        "Microsoft Fabric"
+      ],
+      "extraction_error": false,
+      "score": 0.12,
+      "coverage": 0.2,
+      "matched": [
+        "SQL"
+      ],
+      "gaps": [
+        "Power BI",
+        "Power Query",
+        "DAX",
+        "Microsoft Fabric"
+      ],
+      "n_required": 5,
+      "weighted_coverage": 0.12,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
       "id": "arbeitnow_stage-cybersecurite-operationnelle-sensibilisation-f-h-paris-221150",
       "source": "arbeitnow",
       "title": "Stage- Cybersécurité opérationnelle & sensibilisation (F/H)",
@@ -1592,39 +1714,54 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_werkstudent-bereich-power-bi-ludwigsburg-468369",
+      "id": "arbeitnow_stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
       "source": "arbeitnow",
-      "title": "Werkstudent (m/w/d) Bereich Power Bi",
-      "company": "Symporo",
-      "location": "Ludwigsburg",
-      "url": "https://www.arbeitnow.com/jobs/companies/symporo/werkstudent-bereich-power-bi-ludwigsburg-468369",
-      "date_posted": "2026-11-25",
-      "contract_type": "Working student hilfstätigkeit / student",
+      "title": "Stage Développement C++ & Intelligence Artificielle générative",
+      "company": "Sogeclair",
+      "location": "Toulouse, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/sogeclair/stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "date_posted": "2026-11-26",
+      "contract_type": null,
       "matched_search": null,
-      "is_apprenticeship": true,
+      "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Power BI",
-        "Power Query",
-        "DAX",
-        "SQL",
-        "Microsoft Fabric"
+        "C++",
+        "Git/SVN",
+        "Unit testing",
+        "Software architecture",
+        "Algorithms and data structures",
+        "Python",
+        "QGIS",
+        "GeoPackage/SQLite",
+        "LLM",
+        "Generative AI",
+        "Prompt engineering",
+        "Static code analysis",
+        "Complex software systems design"
       ],
       "extraction_error": false,
-      "score": 0.12,
-      "coverage": 0.2,
+      "score": 0.117,
+      "coverage": 0.167,
       "matched": [
-        "SQL"
+        "Python",
+        "LLM"
       ],
       "gaps": [
-        "Power BI",
-        "Power Query",
-        "DAX",
-        "Microsoft Fabric"
+        "C++",
+        "Git/SVN",
+        "Unit testing",
+        "Software architecture",
+        "Algorithms and data structures",
+        "QGIS",
+        "GeoPackage/SQLite",
+        "Prompt engineering",
+        "Static code analysis",
+        "Complex software systems design"
       ],
-      "n_required": 5,
-      "weighted_coverage": 0.12,
+      "n_required": 12,
+      "weighted_coverage": 0.117,
       "confidence": 1.0,
       "scorable": true
     },
@@ -1728,47 +1865,6 @@
         "ROS/ROS2",
         "Isaac Sim",
         "MuJoCo"
-      ],
-      "n_required": 7,
-      "weighted_coverage": 0.114,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_it-operations-internship-amsterdam-305050",
-      "source": "arbeitnow",
-      "title": "IT Operations Internship",
-      "company": "Skynrg",
-      "location": "Amsterdam",
-      "url": "https://www.arbeitnow.nl/jobs/companies/skynrg/it-operations-internship-amsterdam-305050",
-      "date_posted": "2026-11-23",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "PowerShell",
-        "Power Apps",
-        "Power Automate",
-        "Copilot Studio",
-        "JSON",
-        "API concepts"
-      ],
-      "extraction_error": false,
-      "score": 0.114,
-      "coverage": 0.143,
-      "matched": [
-        "Python"
-      ],
-      "gaps": [
-        "PowerShell",
-        "Power Apps",
-        "Power Automate",
-        "Copilot Studio",
-        "JSON",
-        "API concepts"
       ],
       "n_required": 7,
       "weighted_coverage": 0.114,
@@ -1899,71 +1995,6 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_ai-platform-working-student-cologne-343289",
-      "source": "arbeitnow",
-      "title": "AI Platform Working Student (German speaking)",
-      "company": "CHAPTERS Group AG",
-      "location": "Berlin (remote)",
-      "url": "https://www.arbeitnow.com/jobs/companies/chapters-group-ag/ai-platform-working-student-cologne-343289",
-      "date_posted": "2026-11-27",
-      "contract_type": "Working student (werkstudent) working student no experience required / student",
-      "matched_search": null,
-      "is_apprenticeship": true,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "Bash/shell scripting",
-        "Azure",
-        "AWS",
-        "LLMs via API (OpenAI, Anthropic)",
-        "Docker",
-        "REST APIs",
-        "Git",
-        "Cloud infrastructure",
-        "Deployment workflows",
-        "OAuth",
-        "SSO",
-        "JWT",
-        "Azure Monitor",
-        "CloudWatch",
-        "LangChain",
-        "LlamaIndex",
-        "agentic AI frameworks",
-        "Infrastructure as Code (Bicep, Terraform, CloudFormation)"
-      ],
-      "extraction_error": false,
-      "score": 0.105,
-      "coverage": 0.158,
-      "matched": [
-        "Python",
-        "Docker",
-        "Git"
-      ],
-      "gaps": [
-        "Bash/shell scripting",
-        "Azure",
-        "AWS",
-        "LLMs via API (OpenAI, Anthropic)",
-        "REST APIs",
-        "Cloud infrastructure",
-        "Deployment workflows",
-        "OAuth",
-        "SSO",
-        "JWT",
-        "Azure Monitor",
-        "CloudWatch",
-        "LangChain",
-        "LlamaIndex",
-        "agentic AI frameworks",
-        "Infrastructure as Code (Bicep, Terraform, CloudFormation)"
-      ],
-      "n_required": 19,
-      "weighted_coverage": 0.105,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_stage-business-data-analyst-janvier-2027-levallois-perret-27907",
       "source": "arbeitnow",
       "title": "Stage - Business Data Analyst (x/f/m) - janvier 2027",
@@ -2003,58 +2034,57 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "id": "arbeitnow_platform-engineering-internship-observability-amsterdam-the-netherlands-61393",
       "source": "arbeitnow",
-      "title": "Stage Développement C++ & Intelligence Artificielle générative",
-      "company": "Sogeclair",
-      "location": "Toulouse, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/sogeclair/stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "title": "Platform Engineering Internship - Observability",
+      "company": "Tomtom",
+      "location": "Amsterdam, The Netherlands",
+      "url": "https://www.arbeitnow.nl/jobs/companies/tomtom/platform-engineering-internship-observability-amsterdam-the-netherlands-61393",
       "date_posted": "2026-11-26",
-      "contract_type": null,
+      "contract_type": "Intern",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "C++",
-        "Git/SVN",
-        "Unit testing",
-        "Software architecture",
-        "Algorithms and data structures",
-        "Qt",
-        "QGIS",
-        "GeoPackage/SQLite",
         "Python",
-        "CI/CD tools",
-        "Generative AI",
-        "LLM",
-        "Prompt engineering",
-        "Static code analysis",
-        "Complex software design"
+        "Linux",
+        "containers",
+        "networking (TCP/IP, DNS, TLS)",
+        "distributed systems basics",
+        "Kubernetes",
+        "CNCF",
+        "Observability-related tools",
+        "SRE best practices",
+        "observability",
+        "GitOps practices",
+        "infrastructure automation",
+        "infrastructure as code",
+        "security and compliance essentials"
       ],
       "extraction_error": false,
-      "score": 0.1,
+      "score": 0.086,
       "coverage": 0.143,
       "matched": [
         "Python",
-        "LLM"
+        "Docker"
       ],
       "gaps": [
-        "C++",
-        "Git/SVN",
-        "Unit testing",
-        "Software architecture",
-        "Algorithms and data structures",
-        "Qt",
-        "QGIS",
-        "GeoPackage/SQLite",
-        "CI/CD tools",
-        "Prompt engineering",
-        "Static code analysis",
-        "Complex software design"
+        "Linux",
+        "networking (TCP/IP, DNS, TLS)",
+        "distributed systems basics",
+        "Kubernetes",
+        "CNCF",
+        "Observability-related tools",
+        "SRE best practices",
+        "observability",
+        "GitOps practices",
+        "infrastructure automation",
+        "infrastructure as code",
+        "security and compliance essentials"
       ],
       "n_required": 14,
-      "weighted_coverage": 0.1,
+      "weighted_coverage": 0.086,
       "confidence": 1.0,
       "scorable": true
     },
@@ -2072,13 +2102,13 @@
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "PowerPoint",
         "Microsoft Office",
+        "PowerPoint",
         "Excel",
         "Word",
         "generative AI",
         "Microsoft Copilot",
-        "ChatG:PT"
+        "ChatGPT"
       ],
       "extraction_error": false,
       "score": 0.086,
@@ -2087,12 +2117,12 @@
         "LLM"
       ],
       "gaps": [
-        "PowerPoint",
         "Microsoft Office",
+        "PowerPoint",
         "Excel",
         "Word",
         "Microsoft Copilot",
-        "ChatG:PT"
+        "ChatGPT"
       ],
       "n_required": 7,
       "weighted_coverage": 0.086,
@@ -2146,67 +2176,6 @@
       ],
       "n_required": 11,
       "weighted_coverage": 0.073,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_platform-engineering-internship-observability-amsterdam-the-netherlands-61393",
-      "source": "arbeitnow",
-      "title": "Platform Engineering Internship - Observability",
-      "company": "Tomtom",
-      "location": "Amsterdam, The Netherlands",
-      "url": "https://www.arbeitnow.nl/jobs/companies/tomtom/platform-engineering-internship-observability-amsterdam-the-netherlands-61393",
-      "date_posted": "2026-11-26",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "Linux",
-        "containers",
-        "networking",
-        "TCP/IP",
-        "DNS",
-        "TLS",
-        "distributed systems basics",
-        "Kubernetes",
-        "CNCF",
-        "Observability-related tools",
-        "SRE best practices",
-        "observability",
-        "GitOps practices",
-        "infrastructure automation",
-        "infrastructure as code",
-        "security and compliance essentials"
-      ],
-      "extraction_error": false,
-      "score": 0.071,
-      "coverage": 0.118,
-      "matched": [
-        "Python",
-        "Docker"
-      ],
-      "gaps": [
-        "Linux",
-        "networking",
-        "TCP/IP",
-        "DNS",
-        "TLS",
-        "distributed systems basics",
-        "Kubernetes",
-        "CNCF",
-        "Observability-related tools",
-        "SRE best practices",
-        "observability",
-        "GitOps practices",
-        "infrastructure automation",
-        "infrastructure as code",
-        "security and compliance essentials"
-      ],
-      "n_required": 17,
-      "weighted_coverage": 0.071,
       "confidence": 1.0,
       "scorable": true
     },
@@ -2398,90 +2367,6 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_medical-research-content-marketing-praktikum-berlin-372524",
-      "source": "arbeitnow",
-      "title": "Medical Research & Content Marketing (m/w/d) Praktikum",
-      "company": "GETHR",
-      "location": "Berlin",
-      "url": "https://www.arbeitnow.com/jobs/companies/gethr/medical-research-content-marketing-praktikum-berlin-372524",
-      "date_posted": "2026-11-28",
-      "contract_type": "Praktikum internship hilfstätigkeit / student",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "German",
-        "English (B2 level)",
-        "Scientific research",
-        "Content marketing",
-        "SEO",
-        "Newsletter development",
-        "Blog writing",
-        "Content strategy",
-        "Redaction planning",
-        "Performance analysis"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "German",
-        "English (B2 level)",
-        "Scientific research",
-        "Content marketing",
-        "SEO",
-        "Newsletter development",
-        "Blog writing",
-        "Content strategy",
-        "Redaction planning",
-        "Performance analysis"
-      ],
-      "n_required": 10,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_it-working-student-munich-165542",
-      "source": "arbeitnow",
-      "title": "IT Working Student",
-      "company": "Kertos",
-      "location": "Munich",
-      "url": "https://www.arbeitnow.com/jobs/companies/kertos/it-working-student-munich-165542",
-      "date_posted": "2026-11-28",
-      "contract_type": "Full Time",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "MDM",
-        "CrowdStrike",
-        "ticketing systems",
-        "endpoint security",
-        "basic networking technology",
-        "common operating systems"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "MDM",
-        "CrowdStrike",
-        "ticketing systems",
-        "endpoint security",
-        "basic networking technology",
-        "common operating systems"
-      ],
-      "n_required": 6,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_product-data-analyst-midcore-puzzle-games-internship-paris-342759",
       "source": "arbeitnow",
       "title": "Product Data Analyst - Midcore & Puzzle Games - Internship",
@@ -2540,38 +2425,6 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_stage-corporate-development-analyst-janvier-2027-levallois-perret-341808",
-      "source": "arbeitnow",
-      "title": "Stage - Corporate Development Analyst (x/f/m) - janvier 2027",
-      "company": "Doctolib",
-      "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/doctolib/stage-corporate-development-analyst-janvier-2027-levallois-perret-341808",
-      "date_posted": "2026-11-28",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Excel",
-        "Powerpoint",
-        "French",
-        "English"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "Excel",
-        "Powerpoint"
-      ],
-      "n_required": 2,
-      "weighted_coverage": 0.0,
-      "confidence": 0.667,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_drone-system-validation-engineer-intern-lausanne-40767",
       "source": "arbeitnow",
       "title": "Drone System Validation Engineer Intern",
@@ -2586,10 +2439,6 @@
       "publishable": true,
       "required_skills": [
         "autonomous drone systems",
-        "simulation",
-        "lab",
-        "bench",
-        "flight testing",
         "flight logs",
         "telemetry",
         "test procedures",
@@ -2601,16 +2450,12 @@
       "matched": [],
       "gaps": [
         "autonomous drone systems",
-        "simulation",
-        "lab",
-        "bench",
-        "flight testing",
         "flight logs",
         "telemetry",
         "test procedures",
         "embedded software"
       ],
-      "n_required": 9,
+      "n_required": 5,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -2641,6 +2486,44 @@
       "n_required": 1,
       "weighted_coverage": 0.0,
       "confidence": 0.333,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_it-working-student-munich-165542",
+      "source": "arbeitnow",
+      "title": "IT Working Student",
+      "company": "Kertos",
+      "location": "Munich",
+      "url": "https://www.arbeitnow.com/jobs/companies/kertos/it-working-student-munich-165542",
+      "date_posted": "2026-11-28",
+      "contract_type": "Full Time",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "MDM",
+        "CrowdStrike",
+        "ticketing systems",
+        "endpoint security",
+        "basic networking technology",
+        "common operating systems"
+      ],
+      "extraction_error": false,
+      "score": 0.0,
+      "coverage": 0.0,
+      "matched": [],
+      "gaps": [
+        "MDM",
+        "CrowdStrike",
+        "ticketing systems",
+        "endpoint security",
+        "basic networking technology",
+        "common operating systems"
+      ],
+      "n_required": 6,
+      "weighted_coverage": 0.0,
+      "confidence": 1.0,
       "scorable": true
     },
     {
@@ -2728,6 +2611,38 @@
       "scorable": true
     },
     {
+      "id": "arbeitnow_stage-corporate-development-analyst-janvier-2027-levallois-perret-341808",
+      "source": "arbeitnow",
+      "title": "Stage - Corporate Development Analyst (x/f/m) - janvier 2027",
+      "company": "Doctolib",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/doctolib/stage-corporate-development-analyst-janvier-2027-levallois-perret-341808",
+      "date_posted": "2026-11-28",
+      "contract_type": "Intern",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Excel",
+        "Powerpoint",
+        "French",
+        "English"
+      ],
+      "extraction_error": false,
+      "score": 0.0,
+      "coverage": 0.0,
+      "matched": [],
+      "gaps": [
+        "Excel",
+        "Powerpoint"
+      ],
+      "n_required": 2,
+      "weighted_coverage": 0.0,
+      "confidence": 0.667,
+      "scorable": true
+    },
+    {
       "id": "arbeitnow_drone-system-validation-engineer-intern-paris-363548",
       "source": "arbeitnow",
       "title": "Drone System Validation Engineer Intern",
@@ -2801,40 +2716,6 @@
         "Security, privacy, and compliance essentials"
       ],
       "n_required": 5,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_stage-assistante-communication-developpement-commercial-h-f-toulouse-347150",
-      "source": "arbeitnow",
-      "title": "Stage - Assistant(e) Communication & Développement Commercial (H/F)",
-      "company": "Deep Dating - Dans le Noir ?",
-      "location": "Toulouse",
-      "url": "https://www.arbeitnow.fr/jobs/companies/deep-dating-dans-le-noir/stage-assistante-communication-developpement-commercial-h-f-toulouse-347150",
-      "date_posted": "2026-11-27",
-      "contract_type": "Convention de stage internship aucune expérience requise / Étudiant",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Canva",
-        "Adobe",
-        "Pack Office",
-        "French",
-        "English"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "Canva",
-        "Adobe",
-        "Pack Office"
-      ],
-      "n_required": 3,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -2955,30 +2836,20 @@
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Fluent German",
-        "English (Business-level C1)",
-        "Consulting",
-        "Tech",
-        "Startups",
-        "Project management",
-        "Procurement knowledge"
+        "Fluent German and English",
+        "Business-level (C1) German"
       ],
       "extraction_error": false,
       "score": 0.0,
       "coverage": 0.0,
       "matched": [],
       "gaps": [
-        "Fluent German",
-        "English (Business-level C1)",
-        "Consulting",
-        "Tech",
-        "Startups",
-        "Project management",
-        "Procurement knowledge"
+        "Fluent German and English",
+        "Business-level (C1) German"
       ],
-      "n_required": 7,
+      "n_required": 2,
       "weighted_coverage": 0.0,
-      "confidence": 1.0,
+      "confidence": 0.667,
       "scorable": true
     },
     {
@@ -2996,10 +2867,12 @@
       "publishable": true,
       "required_skills": [
         "Excel",
-        "Bac+3",
-        "Bac+5",
-        "French",
-        "English"
+        "DSP",
+        "SSP",
+        "audiences",
+        "formats",
+        "Salesforce",
+        "programmatic"
       ],
       "extraction_error": false,
       "score": 0.0,
@@ -3007,10 +2880,14 @@
       "matched": [],
       "gaps": [
         "Excel",
-        "Bac+3",
-        "Bac+5"
+        "DSP",
+        "SSP",
+        "audiences",
+        "formats",
+        "Salesforce",
+        "programmatic"
       ],
-      "n_required": 3,
+      "n_required": 7,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -3031,11 +2908,7 @@
       "required_skills": [
         "Leidraad Data Delen",
         "AVG",
-        "Data Act",
-        "Nederlandse en Engelse taal",
-        "Juridische opleiding",
-        "WO Rechtsgeleerdheid",
-        "HBO Rechten"
+        "Data Act"
       ],
       "extraction_error": false,
       "score": 0.0,
@@ -3044,13 +2917,9 @@
       "gaps": [
         "Leidraad Data Delen",
         "AVG",
-        "Data Act",
-        "Nederlandse en Engelse taal",
-        "Juridische opleiding",
-        "WO Rechtsgeleerdheid",
-        "HBO Rechten"
+        "Data Act"
       ],
-      "n_required": 7,
+      "n_required": 3,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -3223,38 +3092,30 @@
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Sourcer les startups",
-        "Développer et qualifier le deal flow",
-        "Veille active sur les startups",
-        "Participer aux événements de l'écosystème",
-        "Analyser les marchés",
-        "Étudier les performances financières",
-        "Étudier les projections",
-        "Étudier les besoins de financement",
-        "Étudier l'impact",
-        "Suivre la formation interne impact & ESG",
-        "Participer à la collecte annuelle d'impact & ESG",
-        "Échanger avec les dirigeant.e.s lors des entretiens annuels"
+        "Bac+4",
+        "Bac+5",
+        "startup",
+        "fonds d'investissement",
+        "cabinet de conseil",
+        "entrepreneuriat",
+        "investissement à impact",
+        "écosystème entrepreneurial"
       ],
       "extraction_error": false,
       "score": 0.0,
       "coverage": 0.0,
       "matched": [],
       "gaps": [
-        "Sourcer les startups",
-        "Développer et qualifier le deal flow",
-        "Veille active sur les startups",
-        "Participer aux événements de l'écosystème",
-        "Analyser les marchés",
-        "Étudier les performances financières",
-        "Étudier les projections",
-        "Étudier les besoins de financement",
-        "Étudier l'impact",
-        "Suivre la formation interne impact & ESG",
-        "Participer à la collecte annuelle d'impact & ESG",
-        "Échanger avec les dirigeant.e.s lors des entretiens annuels"
+        "Bac+4",
+        "Bac+5",
+        "startup",
+        "fonds d'investissement",
+        "cabinet de conseil",
+        "entrepreneuriat",
+        "investissement à impact",
+        "écosystème entrepreneurial"
       ],
-      "n_required": 12,
+      "n_required": 8,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -3494,38 +3355,6 @@
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
-    },
-    {
-      "id": "company_boards_smartrecruiters_Devoteam_744000154641809",
-      "source": "company_boards",
-      "title": "Stage – Développeur Web (ServiceNow) F/H",
-      "company": "Devoteam",
-      "location": "Toulouse, fr",
-      "url": "https://jobs.smartrecruiters.com/Devoteam/744000154641809-stage-developpeur-web-servicenow-f-h",
-      "date_posted": "2026-10-09T10:23:17.465Z",
-      "contract_type": "Internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ],
-      "n_required": 3,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
     }
   ],
   "top_skill_gaps": [
@@ -3538,12 +3367,12 @@
       "count": 6
     },
     {
-      "skill": "JavaScript",
+      "skill": "TypeScript",
       "count": 5
     },
     {
-      "skill": "TypeScript",
-      "count": 5
+      "skill": "C++",
+      "count": 4
     },
     {
       "skill": "dbt",
@@ -3554,26 +3383,26 @@
       "count": 4
     },
     {
-      "skill": "C++",
-      "count": 4
-    },
-    {
       "skill": "Databricks",
       "count": 4
     },
     {
-      "skill": "Angular",
+      "skill": "AWS",
       "count": 3
     },
     {
       "skill": "Tableau",
+      "count": 3
+    },
+    {
+      "skill": "Claude Code",
       "count": 3
     }
   ],
   "top_matched_skills": [
     {
       "skill": "Python",
-      "count": 42,
+      "count": 41,
       "level": 4
     },
     {
@@ -3597,6 +3426,11 @@
       "level": 3
     },
     {
+      "skill": "JavaScript",
+      "count": 5,
+      "level": 3
+    },
+    {
       "skill": "React",
       "count": 5,
       "level": 3
@@ -3612,40 +3446,35 @@
       "level": 4
     },
     {
-      "skill": "Node.js",
+      "skill": "Angular",
       "count": 3,
-      "level": 3
-    },
-    {
-      "skill": "Java",
-      "count": 2,
       "level": 3
     }
   ],
   "n_offers_with_compensation": 37,
-  "n_high_match": 8,
+  "n_high_match": 9,
   "n_unscorable": 0,
   "n_extraction_errors": 0,
-  "n_with_experience_stated": 77,
+  "n_with_experience_stated": 74,
   "per_source": {
-    "arbeitnow": 68,
+    "arbeitnow": 65,
     "company_boards": 15
   },
   "score_histogram": [
     {
       "from": 0,
       "to": 0.1,
-      "offers": 35
+      "offers": 32
     },
     {
       "from": 0.1,
       "to": 0.2,
-      "offers": 23
+      "offers": 21
     },
     {
       "from": 0.2,
       "to": 0.3,
-      "offers": 14
+      "offers": 15
     },
     {
       "from": 0.3,
@@ -3655,7 +3484,7 @@
     {
       "from": 0.4,
       "to": 0.5,
-      "offers": 7
+      "offers": 6
     },
     {
       "from": 0.5,
@@ -3665,12 +3494,12 @@
     {
       "from": 0.6,
       "to": 0.7,
-      "offers": 0
+      "offers": 1
     },
     {
       "from": 0.7,
       "to": 0.8,
-      "offers": 0
+      "offers": 1
     },
     {
       "from": 0.8,
@@ -3689,19 +3518,19 @@
       "offers_unlocked": 3
     },
     {
+      "skill": "HTML",
+      "offers_unlocked": 2
+    },
+    {
+      "skill": "CSS",
+      "offers_unlocked": 2
+    },
+    {
       "skill": "Tableau",
       "offers_unlocked": 2
     },
     {
-      "skill": "TypeScript",
-      "offers_unlocked": 1
-    },
-    {
-      "skill": "JavaScript",
-      "offers_unlocked": 1
-    },
-    {
-      "skill": "GDPR-compliant data",
+      "skill": "C++",
       "offers_unlocked": 1
     },
     {
@@ -3713,22 +3542,22 @@
       "offers_unlocked": 1
     },
     {
+      "skill": "GDPR-compliant data",
+      "offers_unlocked": 1
+    },
+    {
       "skill": "JSON",
       "offers_unlocked": 1
     },
     {
       "skill": "polars",
       "offers_unlocked": 1
-    },
-    {
-      "skill": "Angular",
-      "offers_unlocked": 1
     }
   ],
   "extraction": {
     "model": "qwen3:4b",
-    "avg_seconds_per_offer": 57.5,
-    "n_extracted_this_run": 83,
-    "n_reused_from_cache": 0
+    "avg_seconds_per_offer": 36.6,
+    "n_extracted_this_run": 22,
+    "n_reused_from_cache": 58
   }
 }
