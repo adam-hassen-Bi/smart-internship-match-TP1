@@ -1,501 +1,336 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Internship Match</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* « La présélection » : une feuille d'offres triée au surligneur jaune et corrigée au stylo rouge.
+     Le jaune marque une seule chose : ce qui passe le tri. Thème clair, toujours. */
   :root {
     color-scheme: light;
-    --bg: #f5f6f8; --surface: #ffffff; --sunk: #eef0f4; --border: #e1e4ea;
-    --ink: #121722; --ink-2: #4a5263; --ink-3: #7a8191;
-    --match: #2446d6; --match-soft: #e3e8fd; --match-ink: #1a339c;
-    --gap: #d9622b; --gap-soft: #fcebe2;
-    --ok: #0f7a52; --ok-soft: #e1f3ea; --alert: #9a5b00; --alert-soft: #fdf1d8;
-    --neutral: #c5cad3;
-    --band: #121722; --band-ink: #f5f6f8; --band-2: #a9b1c2;
-    --radius: 14px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-      --bg: #0f1218; --surface: #161a22; --sunk: #1d222c; --border: #272d39;
-      --ink: #eef0f4; --ink-2: #b4bac6; --ink-3: #848b9a;
-      --match: #7d95ff; --match-soft: #1f2a52; --match-ink: #b9c6ff;
-      --gap: #ee8250; --gap-soft: #3a2316;
-      --ok: #5fd3a0; --ok-soft: #12301f; --alert: #f2c15a; --alert-soft: #352810;
-      --neutral: #3c4350;
-      --band: #1b2130; --band-ink: #eef0f4; --band-2: #9aa3b5;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #0f1218; --surface: #161a22; --sunk: #1d222c; --border: #272d39;
-    --ink: #eef0f4; --ink-2: #b4bac6; --ink-3: #848b9a;
-    --match: #7d95ff; --match-soft: #1f2a52; --match-ink: #b9c6ff;
-    --gap: #ee8250; --gap-soft: #3a2316;
-    --ok: #5fd3a0; --ok-soft: #12301f; --alert: #f2c15a; --alert-soft: #352810;
-    --neutral: #3c4350;
-    --band: #1b2130; --band-ink: #eef0f4; --band-2: #9aa3b5;
+    --paper: #F1F3EF; --sheet: #FBFCFA; --ink: #1C231F; --ink-2: #4E5852; --ink-3: #848D87;
+    --rule: #D3D9D4; --rule-2: #E7EBE7; --marker: #FFE14A; --marker-2: #FFF1A6; --pen: #C2321C; --pen-soft: #FBE8E3;
+    --moss: #3F6B55; --moss-soft: #E1ECE5;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--match); }
-  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--match); outline-offset: 2px; border-radius: 6px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .num { font-variant-numeric: tabular-nums; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--ink); text-decoration-color: var(--marker); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  h1, h2, h3, .bg { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+  .hl { background: var(--marker); padding: 0 .18em; border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-  /* ---------- top band: the one bold move */
-  .band { background: var(--band); color: var(--band-ink); padding: 36px 0 40px; }
-  .band .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--band-2); }
-  .band .brand { font-weight: 700; color: var(--band-ink); letter-spacing: -.01em; font-size: 15px; }
-  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
-  .pill.ok { background: rgba(95,211,160,.16); color: #7fe0b4; }
-  .pill.alert { background: rgba(242,193,90,.16); color: #f2c15a; }
-  .band h1 { font-size: clamp(26px, 4.2vw, 44px); line-height: 1.15; font-weight: 800; letter-spacing: -.025em; margin: 22px 0 0; max-width: 900px; }
-  .band h1 .hl { color: #9fb2ff; }
-  .band .lede { color: var(--band-2); max-width: 720px; margin: 14px 0 0; font-size: 15px; }
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
-  .step { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--band-2); }
-  .step b { display: block; color: var(--band-ink); font-size: 14px; margin-bottom: 2px; }
-  @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
+  /* ---------- en-tête : l'entonnoir de la semaine */
+  .top { padding: 40px 0 8px; }
+  .top .kicker { color: var(--ink-3); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .top h1 { font-size: clamp(40px, 7vw, 84px); font-weight: 800; letter-spacing: -0.045em; line-height: .95; margin: 14px 0 12px; }
+  .top .lede { font-size: 19px; color: var(--ink-2); max-width: 720px; margin: 0; }
+  .funnel { margin: 34px 0 10px; display: grid; gap: 10px; }
+  .fr { display: grid; grid-template-columns: 220px 1fr; gap: 20px; align-items: center; }
+  .fr .n { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(44px, 6vw, 76px); letter-spacing: -0.04em; line-height: 1; text-align: right; }
+  .fr .row { display: flex; align-items: center; gap: 16px; }
+  .fr .bar { height: 52px; border-radius: 6px; background: var(--ink); flex: none; min-width: 14px; }
+  .fr:nth-child(2) .bar { background: #3B4640; } .fr:nth-child(3) .bar { background: #6B756F; }
+  .fr.last .bar { background: var(--marker); box-shadow: inset 0 0 0 1.5px #D8B91F; }
+  .fr .lab { font-size: 17px; font-weight: 600; color: var(--ink-2); }
+  .fr.last .lab { color: var(--ink); }
+  @media (max-width: 640px) { .fr { grid-template-columns: 1fr; gap: 4px; } .fr .n { text-align: left; } }
 
-  /* ---------- layout */
-  main { padding: 28px 0 56px; }
-  .section { margin-top: 44px; }
-  .section:first-child { margin-top: 0; }
-  .section > h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; margin: 0; }
-  .section > p.why { color: var(--ink-2); margin: 6px 0 16px; max-width: 760px; font-size: 14.5px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; min-width: 0; }
-  .card h3 { font-size: 15.5px; font-weight: 700; margin: 0; }
-  .card .sub { font-size: 13.5px; color: var(--ink-3); margin: 3px 0 16px; }
-  .grid { display: grid; gap: 14px; }
+  /* ---------- à faire */
+  .todo { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--ink); }
+  .td { padding: 16px 18px 18px 0; }
+  .td + .td { padding-left: 18px; border-left: 1px solid var(--rule); }
+  .td .st { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .td .st i { width: 16px; height: 16px; border-radius: 4px; border: 2px solid var(--ink-3); display: inline-block; }
+  .td.alert .st { color: var(--pen); } .td.alert .st i { border-color: var(--pen); background: var(--pen-soft); }
+  .td.ok .st { color: var(--moss); } .td.ok .st i { border-color: var(--moss); background: var(--moss); box-shadow: inset 0 0 0 2px var(--sheet); }
+  .td .v { font-family: "Bricolage Grotesque", sans-serif; font-size: 44px; font-weight: 800; line-height: 1.1; margin-top: 6px; }
+  .td .t { font-size: 14.5px; font-weight: 600; margin-top: 2px; }
+  .td .a { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+  @media (max-width: 860px) { .todo { grid-template-columns: repeat(2, minmax(0, 1fr)); } .td:nth-child(3) { padding-left: 0; border-left: 0; } .td:nth-child(n+3) { border-top: 1px solid var(--rule); } }
+  @media (max-width: 440px) { .todo { grid-template-columns: 1fr; } .td + .td { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); } }
+
+  /* ---------- sections */
+  section.block { margin-top: 64px; }
+  .bh { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); padding-bottom: 12px; margin-bottom: 20px; }
+  .bh h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+  .bh .q { color: var(--ink-2); font-size: 15px; max-width: 640px; margin: 8px 0 0; }
+  .sheet { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; min-width: 0; }
+  .sheet h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; margin: 0; }
+  .sheet .sub { color: var(--ink-3); font-size: 14px; margin: 2px 0 16px; }
+  .grid { display: grid; gap: 16px; }
   .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  @media (max-width: 920px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .g3, .g4 { grid-template-columns: 1fr; } }
-  .mt { margin-top: 14px; }
+  .g21 { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  @media (max-width: 900px) { .g2, .g3, .g21 { grid-template-columns: 1fr; } }
+  .say { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); font-size: 14.5px; color: var(--ink-2); }
+  .say b { color: var(--ink); }
+  .empty { background: var(--rule-2); border-radius: 6px; padding: 20px; color: var(--ink-2); text-align: center; font-size: 14.5px; }
 
-  /* ---------- KPI tiles */
-  .kpi .k { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
-  .kpi .v { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
-  .kpi .v small { font-size: 15px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
-  .kpi .d { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
-
-  /* ---------- monitoring checks */
-  .check { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; border: 1px solid transparent; }
-  .check.ok { background: var(--ok-soft); }
-  .check.alert { background: var(--alert-soft); }
-  .check .h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .check .tag { font-weight: 700; font-size: 12.5px; }
-  .check.ok .tag { color: var(--ok); }
-  .check.alert .tag { color: var(--alert); }
-  .check .val { font-size: 22px; font-weight: 800; }
-  .check .t { color: var(--ink); margin: 6px 0 0; font-weight: 600; }
-  .check .a { color: var(--ink-2); margin-top: 4px; }
-
-  /* ---------- offer cards */
-  .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  @media (max-width: 860px) { .offers { grid-template-columns: 1fr; } }
-  .offer { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; }
-  .gauge { position: relative; width: 76px; height: 76px; }
-  .gauge svg { width: 76px; height: 76px; transform: rotate(-90deg); }
-  .gauge .lbl { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1; }
-  .gauge .lbl b { font-size: 22px; font-weight: 800; }
-  .gauge .lbl span { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
-  .offer > div { min-width: 0; }
-  .offer .lines > div > span:last-child { min-width: 0; }
-  @media (max-width: 440px) { .offer { grid-template-columns: 1fr; gap: 10px; } }
-  .offer .t { font-weight: 700; font-size: 15px; line-height: 1.35; }
-  .offer .c { color: var(--ink-3); font-size: 13px; margin-top: 2px; }
-  .offer .lines { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; }
-  .offer .lines > div { display: flex; gap: 8px; align-items: baseline; }
-  .offer .lines .lab { flex: 0 0 64px; color: var(--ink-2); font-weight: 600; }
-  .offer .go { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 700; text-decoration: none; background: var(--match); color: #fff; padding: 7px 14px; border-radius: 999px; }
-  .offer .go:hover { filter: brightness(1.08); }
-  .chip { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 999px; margin: 1px 3px 2px 0; white-space: normal; }
-  .chip.m { background: var(--match-soft); color: var(--match-ink); font-weight: 600; }
-  .chip.g { background: var(--gap-soft); color: var(--ink); }
-  .flag { font-size: 11px; font-weight: 700; color: var(--alert); background: var(--alert-soft); padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
-
-  /* ---------- full table */
+  /* ---------- la shortlist */
+  .list { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; }
+  .of { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--rule-2); }
+  .of.pass { background: linear-gradient(transparent 0, transparent 0) ; }
+  .of.pass .sc { background: var(--marker); }
+  .of .sc { font-family: "Bricolage Grotesque", sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; text-align: center; border-radius: 6px; padding: 4px 0; line-height: 1.1; }
+  .of .sc small { display: block; font-family: "Figtree", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
+  .of .tt { font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .of .co { font-size: 14px; color: var(--ink-3); margin-top: 1px; }
+  .of .ch { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; font-size: 13px; }
+  .of .ch .lab { font-weight: 700; color: var(--ink-2); margin-right: 2px; }
+  .of .ch .lab.gap { margin-left: 10px; color: var(--pen); }
+  .chip { padding: 2px 9px; border-radius: 999px; background: var(--rule-2); }
+  .chip.m { background: var(--moss-soft); color: #23452F; font-weight: 600; }
+  .chip.g { background: transparent; border: 1.5px solid var(--pen); color: var(--pen); padding: 1px 8px; }
+  .go { font-weight: 700; font-size: 14.5px; text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 16px; white-space: nowrap; }
+  .go:hover { background: var(--ink); color: var(--sheet); }
+  .applied { font-size: 12.5px; font-weight: 700; color: var(--moss); background: var(--moss-soft); border-radius: 999px; padding: 2px 9px; margin-left: 8px; vertical-align: 2px; }
+  .cutline { display: flex; align-items: center; gap: 12px; padding: 8px 22px; color: var(--pen); font-weight: 700; font-size: 13.5px; }
+  .cutline::before, .cutline::after { content: ""; flex: 1; border-top: 2px dashed var(--pen); }
+  @media (max-width: 640px) { .of { grid-template-columns: 70px minmax(0, 1fr); } .of .go { grid-column: 2; justify-self: start; } .of .sc { font-size: 30px; } }
   details.all { margin-top: 14px; }
-  details.all > summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
-  details.all > summary::-webkit-details-marker { display: none; }
-  details.all[open] > summary { margin-bottom: 12px; }
-  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  .toolbar input[type=search] { font: inherit; font-size: 14px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 240px; max-width: 380px; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { font-weight: 700; color: var(--ink-2); white-space: nowrap; font-size: 12.5px; }
-  th.r, td.r { text-align: right; }
-  tbody tr:hover { background: var(--sunk); }
-  td .tt { font-weight: 600; }
-  td .cc { color: var(--ink-3); font-size: 12.5px; }
-  .mini { display: flex; align-items: center; gap: 8px; min-width: 110px; }
-  .mini .tr { flex: 1; height: 7px; background: var(--sunk); border-radius: 999px; position: relative; }
-  .mini .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
-  .mini .thr { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink-3); }
+  details.all summary { cursor: pointer; font-weight: 700; display: inline-block; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; list-style: none; }
+  details.all summary::-webkit-details-marker { display: none; }
+  details.all[open] summary { margin-bottom: 12px; background: var(--ink); color: var(--sheet); }
+  .search { font: inherit; padding: 9px 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--sheet); width: 100%; max-width: 420px; margin-bottom: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 8px; border-bottom: 1px solid var(--rule-2); text-align: left; vertical-align: top; }
+  th { font-size: 12.5px; color: var(--ink-3); font-weight: 700; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  tr.pass td:first-child { background: var(--marker); font-weight: 800; }
+  .scroll { max-height: 520px; overflow: auto; }
 
-  /* ---------- bar lists */
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { display: grid; grid-template-columns: minmax(90px, 140px) 1fr auto; gap: 10px; align-items: center; min-height: 28px; font-size: 13.5px; padding: 0 4px; border-radius: 6px; }
-  .rows li:hover { background: var(--sunk); }
-  .rows .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rows .track { height: 12px; background: var(--sunk); border-radius: 4px; overflow: hidden; }
-  .rows .bar { display: block; height: 100%; border-radius: 4px; }
-  .rows .val { text-align: right; color: var(--ink-2); white-space: nowrap; min-width: 34px; }
-  .rows .val b { color: var(--ink); }
-  .dots { display: inline-flex; gap: 3px; vertical-align: 1px; margin-left: 6px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--sunk); border: 1px solid var(--border); display: inline-block; }
-  .dots i.on { background: var(--match); border-color: var(--match); }
+  /* ---------- barres */
+  .bars { display: grid; gap: 9px; }
+  .br { display: grid; grid-template-columns: minmax(96px, 150px) 1fr 46px; gap: 12px; align-items: center; font-size: 14.5px; }
+  .br .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .br .tr { height: 18px; background: var(--rule-2); border-radius: 3px; overflow: hidden; }
+  .br .f { display: block; height: 18px; border-radius: 3px; background: var(--ink-2); }
+  .br .f.y { background: var(--marker); box-shadow: inset 0 0 0 1.5px #D8B91F; }
+  .br .f.r { background: var(--pen); }
+  .br .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lvl { display: inline-flex; gap: 3px; margin-left: 8px; vertical-align: 1px; }
+  .lvl i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink-3); display: inline-block; }
+  .lvl i.on { background: var(--ink); border-color: var(--ink); }
 
-  svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-  svg text { font-family: inherit; font-size: 11px; fill: var(--ink-3); }
-  svg .gridline { stroke: var(--border); }
-  svg .hit { fill: transparent; }
-  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; flex-wrap: wrap; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .qrow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .qrow:last-child { border-bottom: 0; }
-  .qrow span:first-child { color: var(--ink-2); }
-  .qrow b { text-align: right; }
-  .empty { color: var(--ink-3); font-size: 14px; padding: 18px 8px; text-align: center; background: var(--sunk); border-radius: 10px; }
-  .note { font-size: 13px; color: var(--ink-3); margin: 10px 0 0; }
-  .callout { background: var(--match-soft); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-top: 14px; }
-  .callout b { color: var(--match-ink); }
-  details.method summary { cursor: pointer; font-weight: 700; }
-  details.method li { color: var(--ink-2); font-size: 14px; margin: 6px 0; max-width: 820px; }
-  #tip { position: fixed; pointer-events: none; z-index: 1000; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); padding: 8px 10px; font-size: 13px; opacity: 0; transition: opacity .1s; max-width: 260px; }
-  footer { margin-top: 36px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  /* histogramme */
+  .hist { display: flex; align-items: flex-end; gap: 6px; height: 220px; padding-top: 24px; position: relative; }
+  .hist .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; position: relative; }
+  .hist .col .b { width: 100%; background: var(--ink-2); border-radius: 3px 3px 0 0; min-height: 2px; }
+  .hist .col.y .b { background: var(--marker); box-shadow: inset 0 0 0 1.5px #D8B91F; }
+  .hist .col .c { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .hist-x { display: flex; gap: 6px; font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+  .hist-x span { flex: 1; text-align: center; }
+  .thr { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--pen); }
+  .thr span { position: absolute; top: -2px; left: 6px; font-size: 12.5px; font-weight: 700; color: var(--pen); white-space: nowrap; }
+
+  /* candidatures */
+  .status { display: flex; height: 38px; border-radius: 6px; overflow: hidden; margin: 6px 0 10px; }
+  .status div { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--ink-2); }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+  .kv { display: grid; gap: 0; }
+  .kv div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule-2); font-size: 15px; }
+  .kv div:last-child { border-bottom: 0; }
+  .kv span { color: var(--ink-2); }
+  .bigline { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -0.04em; line-height: 1; }
+
+  /* fiabilité */
+  .src { display: grid; grid-template-columns: minmax(110px, 170px) 1fr 120px; gap: 12px; align-items: center; font-size: 14.5px; padding: 6px 0; }
+  .src .tr { height: 22px; background: var(--rule-2); border-radius: 3px; position: relative; overflow: hidden; }
+  .src .scan { position: absolute; left: 0; top: 0; bottom: 0; background: #C9D0CA; }
+  .src .kept { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ink); }
+  .src .v { text-align: right; font-variant-numeric: tabular-nums; font-size: 13.5px; color: var(--ink-2); }
+  .src .v b { color: var(--ink); }
+  .okdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--moss); margin-right: 6px; vertical-align: 1px; }
+  .okdot.down { background: var(--pen); }
+  .ring { display: flex; gap: 22px; align-items: center; }
+  .ring svg { flex: none; }
+  .runs td.al { color: var(--pen); font-weight: 700; }
+  footer { margin: 64px 0 40px; padding-top: 14px; border-top: 3px solid var(--ink); color: var(--ink-3); font-size: 13.5px; }
+  footer details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+  footer li { margin: 6px 0; color: var(--ink-2); max-width: 820px; }
+  #tip { position: fixed; z-index: 10; pointer-events: none; opacity: 0; background: var(--sheet); border: 1px solid var(--rule); box-shadow: 0 10px 26px rgba(28,35,31,.14); border-radius: 6px; padding: 8px 10px; font-size: 13px; transition: opacity .08s; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="band">
-  <div class="wrap">
-    <div class="top">
-      <span class="brand">Smart Internship Match · Adam Hassen</span>
-      <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="fresh"></span><span class="num" id="updated"></span></span>
-    </div>
-    <h1 id="headline">Chargement des données…</h1>
-    <p class="lede">Je cherche un stage de fin d'études de 6 mois (data, IA, développement) à partir de mars 2027. Ce tableau de bord récupère chaque semaine de vraies offres, les fait lire par une IA locale, les compare à mes compétences et me dit quoi faire. Il classe, c'est moi qui décide.</p>
-    <div class="steps">
-      <div class="step"><b>1. Collecte</b>5 API d'offres publiques et les pages carrières d'une vingtaine d'entreprises</div>
-      <div class="step"><b>2. Lecture par l'IA</b>un modèle local (Ollama) extrait les compétences demandées</div>
-      <div class="step"><b>3. Score</b>comparaison avec mon profil, pondérée par mon niveau</div>
-      <div class="step"><b>4. Contrôle</b>monitoring à chaque run et relecture des erreurs de l'IA</div>
-    </div>
+<header class="top">
+  <div class="kicker"><span>TP1 Business Intelligence · ENSIM 5A IPS · Adam Hassen</span><span id="fresh"></span></div>
+  <h1>Smart Internship Match</h1>
+  <p class="lede">Chaque semaine, ce tableau récupère de vraies offres de stage, les fait lire par une IA locale, les compare à mes compétences et me dit lesquelles ouvrir en premier. Il classe, c’est moi qui décide.</p>
+  <div class="funnel" id="funnel" aria-label="De toutes les offres lues à mes candidatures"></div>
+</header>
+
+<div class="todo" id="todo" aria-label="Ce que le monitoring me demande de faire"></div>
+
+<section class="block" aria-labelledby="h-list">
+  <div class="bh"><div><h2 id="h-list">La shortlist de la semaine</h2><p class="q">Les offres classées par score de correspondance sur 100. Surligné en jaune : au-dessus du seuil de <b id="thr">40</b>, ça vaut une candidature. En vert ce que j’ai déjà, en rouge ce qui me manque.</p></div></div>
+  <div class="list" id="short"></div>
+  <details class="all"><summary id="allSum">Voir toutes les offres</summary>
+    <div class="sheet"><input class="search" id="q" type="search" placeholder="Filtrer : titre, entreprise, compétence, ville…" aria-label="Filtrer les offres"><div class="scroll"><table id="all"></table></div></div>
+  </details>
+</section>
+
+<section class="block" aria-labelledby="h-mkt">
+  <div class="bh"><div><h2 id="h-mkt">Mon profil face au marché</h2><p class="q">Est-ce que mes recherches trouvent des offres qui me vont, et quoi apprendre ensuite ? Les deux listes du bas ne donnent pas le même classement : c’est celle de droite qui sert à décider.</p></div></div>
+  <div class="grid g21">
+    <div class="sheet"><h3>Répartition des scores</h3><p class="sub">Nombre d’offres par tranche de score. À droite du trait rouge : ça vaut le coup.</p><div id="hist"></div><div class="say" id="histSay"></div></div>
+    <div class="sheet"><h3>Mes points forts demandés</h3><p class="sub">Combien d’offres demandent mes compétences, et mon niveau sur 5.</p><div class="bars" id="strong"></div></div>
   </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="sheet"><h3>Ce qui me manque le plus souvent</h3><p class="sub">Nombre d’offres où la compétence est demandée et absente de mon profil.</p><div class="bars" id="gaps"></div></div>
+    <div class="sheet"><h3>Quoi apprendre ensuite</h3><p class="sub">Offres qui passeraient au-dessus du seuil si j’atteignais le niveau 3.</p><div class="bars" id="learn"></div><div class="say" id="learnSay"></div></div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-app">
+  <div class="bh"><div><h2 id="h-app">Mes candidatures</h2><p class="q">Un tableau de suivi que je remplis moi-même, sans IA. Seuls les totaux sont publiés : le nom des entreprises reste sur mon ordinateur.</p></div></div>
+  <div class="grid g3">
+    <div class="sheet"><h3>Envoyées</h3><p class="sub">depuis le début du suivi</p><div class="bigline num" id="nApp">0</div><div class="status" id="statusBar"></div><div class="legend" id="statusLeg"></div></div>
+    <div class="sheet"><h3>Les réponses</h3><p class="sub">Le taux de réponse compte plus que le volume.</p><div class="kv" id="appKv"></div></div>
+    <div class="sheet"><h3>Le rythme</h3><p class="sub">Candidatures par semaine.</p><div id="weeks"></div></div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="h-trust">
+  <div class="bh"><div><h2 id="h-trust">Est-ce que je peux faire confiance au classement ?</h2><p class="q">Avant de croire le classement, je vérifie ce qui l’a produit : les sources, les erreurs de l’IA quand je l’ai relue, et chaque passage du monitoring.</p></div></div>
+  <div class="grid g2">
+    <div class="sheet"><h3>Les sources</h3><p class="sub">Offres lues (gris clair) et stages tech gardés (noir), à la dernière collecte.</p><div id="sources"></div><div class="say" id="srcSay"></div></div>
+    <div class="sheet"><h3>Les erreurs de l’IA, relues au stylo rouge</h3><p class="sub">J’ai relu les compétences extraites à côté du texte des offres.</p><div class="ring" id="ring"></div><div class="bars" id="errTypes" style="margin-top:18px"></div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="sheet"><h3>Chaque passage du monitoring</h3><p class="sub">Les plus récents en haut. En rouge : alerte.</p><div style="overflow-x:auto"><table class="runs" id="runs"></table></div></div>
+    <div class="sheet"><h3>La lecture par l’IA</h3><p class="sub" id="exSub"></p><div class="kv" id="exKv"></div></div>
+  </div>
+</section>
+
+<footer>
+  <details><summary>Comment le score est calculé, et ses limites</summary>
+    <ul>
+      <li><b>Compétences demandées</b> : extraites du texte de l’offre par un modèle Qwen3 qui tourne en local (Ollama), puis normalisées (« ML » = « Machine learning ») et dédoublonnées. Les soft skills sont retirées.</li>
+      <li><b>Score</b> = somme de mon niveau/5 sur les compétences que j’ai, divisée par le nombre de compétences demandées, multipliée par la confiance min(1, compétences demandées ÷ 3). Exemple Swisscom : (3 + 4 + 4) ÷ 5 ÷ 3 = 0,73.</li>
+      <li><b>Limites</b> : mes niveaux sont auto-évalués ; l’IA prend parfois les sujets du stage ou les moyens fournis (« GPU ») pour des compétences, ce qui fait baisser le score ; une même offre publiée sur deux sites sous deux titres n’est pas reconnue comme doublon.</li>
+      <li><b>Sources</b> : Arbeitnow, Jobicy, Remotive, Remote OK et 22 pages carrières officielles (Greenhouse, Lever, Ashby, SmartRecruiters). L’API France Travail n’était pas accessible. Seuls le titre, l’entreprise, le lien, les compétences et le score sont publiés.</li>
+    </ul>
+  </details>
+  <p style="margin-top:14px">Données : docs/data/ (mis à jour chaque lundi par GitHub Actions, ou à la main depuis mon Mac) · <a href="https://github.com/adam-hassen-Bi/smart-internship-match-TP1">code et rapport</a> · <a href="index.html">données brutes</a></p>
+</footer>
 </div>
-
-<main class="wrap">
-
-  <!-- ================= EN BREF ================= -->
-  <section class="section">
-    <h2>En bref</h2>
-    <p class="why">Les quatre chiffres à regarder en premier, puis les alertes du monitoring : chacune dit ce qu'elle a vu et quoi faire.</p>
-    <div class="grid g4" id="kpis"></div>
-    <div class="grid g4 mt" id="checks"></div>
-  </section>
-
-  <!-- ================= OFFRES ================= -->
-  <section class="section">
-    <h2>Les offres à ouvrir en premier</h2>
-    <p class="why">Classées par score de correspondance sur 100. Au-dessus de <b id="thrTxt">40</b>, l'offre vaut le coup d'une candidature. Pour chaque offre : ce que j'ai déjà, ce qui me manque, et le lien pour postuler.</p>
-    <div class="offers" id="topOffers"></div>
-    <details class="all" id="allBox">
-      <summary>Voir toutes les offres <span class="num" id="allCount" style="color:var(--ink-3);font-weight:600"></span></summary>
-      <section class="card">
-        <div class="toolbar">
-          <input type="search" id="q" placeholder="Filtrer : titre, entreprise, compétence, ville…" aria-label="Filtrer les offres">
-          <span class="note num" id="count" style="margin:0"></span>
-        </div>
-        <div class="table-wrap"><table id="offers"></table></div>
-      </section>
-    </details>
-  </section>
-
-  <!-- ================= PROFIL ================= -->
-  <section class="section">
-    <h2>Mon profil face au marché</h2>
-    <p class="why">Est-ce que mes recherches trouvent des offres qui me vont, et qu'est-ce que je dois apprendre ensuite ? Le graphique du milieu compte ce qui manque le plus souvent ; celui de droite compte ce qui ferait vraiment passer des offres au-dessus du seuil. Ce n'est pas le même classement, et c'est le second qui sert à décider.</p>
-    <div class="grid g3">
-      <section class="card">
-        <h3>Répartition des scores</h3>
-        <p class="sub">Nombre d'offres par tranche de score. À droite de la ligne pointillée : ça vaut le coup.</p>
-        <div id="hist"></div>
-      </section>
-      <section class="card">
-        <h3>Ce qui me manque le plus souvent</h3>
-        <p class="sub">Compétences demandées que je n'ai pas, en nombre d'offres.</p>
-        <ul class="rows" id="gaps"></ul>
-      </section>
-      <section class="card">
-        <h3>Quoi apprendre ensuite</h3>
-        <p class="sub">Offres qui passeraient au-dessus du seuil si j'atteignais le niveau 3.</p>
-        <ul class="rows" id="learn"></ul>
-      </section>
-    </div>
-    <section class="card mt">
-      <h3>Mes points forts demandés par le marché</h3>
-      <p class="sub">Mes compétences, classées par nombre d'offres qui les demandent, avec mon niveau sur 5. Une compétence très demandée mais à un niveau bas est celle à mieux prouver sur mon CV.</p>
-      <ul class="rows" id="strengths"></ul>
-    </section>
-  </section>
-
-  <!-- ================= CANDIDATURES ================= -->
-  <section class="section">
-    <h2>Où en sont mes candidatures</h2>
-    <p class="why">Je remplis moi-même un simple tableau de suivi (aucune IA n'y touche). Seuls les totaux sont publiés : le nom des entreprises reste sur mon ordinateur.</p>
-    <div class="grid g2">
-      <section class="card">
-        <h3>Répartition par statut</h3>
-        <p class="sub" id="outSub"></p>
-        <div id="status"></div>
-        <div id="outKpis" style="margin-top:12px"></div>
-      </section>
-      <section class="card">
-        <h3>Candidatures par semaine</h3>
-        <p class="sub">Le rythme compte plus que le total : deux semaines sans candidature se voient tout de suite.</p>
-        <div id="weeks"></div>
-      </section>
-    </div>
-  </section>
-
-  <!-- ================= FIABILITÉ ================= -->
-  <section class="section">
-    <h2>Est-ce que je peux faire confiance au classement ?</h2>
-    <p class="why">Avant de croire un classement, je vérifie ce qui l'a produit : combien d'offres sont entrées, combien d'erreurs l'IA a faites quand j'ai relu ses extractions, et si le monitoring a bien tourné. Ce sont des chiffres exacts, donc des petits tableaux plutôt que des graphiques.</p>
-    <div class="grid g2">
-      <section class="card">
-        <h3>Données et lecture par l'IA</h3>
-        <p class="sub" id="pipeSub"></p>
-        <div id="pipe"></div>
-      </section>
-      <section class="card">
-        <h3>Historique du monitoring</h3>
-        <p class="sub">Chaque passage de <code>monitor.py</code>, le plus récent en haut. ▲ = alerte.</p>
-        <div class="table-wrap"><table id="runs"></table></div>
-      </section>
-    </div>
-    <section class="card mt">
-      <h3>Sources des offres</h3>
-      <p class="sub">Dernière collecte : offres lues et stages tech gardés par source. Une source à 0 reste vérifiée chaque semaine : c'est un fait du marché (surtout des postes seniors aux États-Unis), pas un bug.</p>
-      <div class="table-wrap"><table id="sources"></table></div>
-    </section>
-    <section class="card mt">
-      <details class="method">
-        <summary>Comment le score est calculé, et ses limites</summary>
-        <ul>
-          <li><b>Compétences demandées</b> : extraites du texte de l'offre par un modèle Qwen3 qui tourne en local (Ollama), puis normalisées (majuscules, accents, synonymes français/anglais comme « ML » = « Machine learning ») et dédoublonnées. Les soft skills sont retirées.</li>
-          <li><b>Score</b> = (somme de mon niveau/5 sur les compétences que j'ai) ÷ nombre de compétences demandées × confiance. La confiance vaut min(1, compétences demandées ÷ 3) : une offre qui ne cite qu'une ou deux compétences ne peut pas avoir un score élevé.</li>
-          <li>Mes niveaux sont auto-évalués. Un match veut dire « l'offre cite une compétence que j'ai », pas « j'ai le niveau demandé ».</li>
-          <li>Limite connue de l'IA : elle prend parfois les sujets du stage ou les moyens fournis (« GPU », « accès API ») pour des compétences demandées. Ça allonge la liste et fait baisser le score. Taux mesuré dans le tableau ci-dessus.</li>
-          <li>Sources : Arbeitnow, Jobicy, Remotive, Remote OK et les pages carrières officielles (Greenhouse, Lever, Ashby, SmartRecruiters). L'API France Travail n'était pas accessible. Seuls le titre, l'entreprise, le lien, les compétences et le score sont publiés, jamais le texte des offres.</li>
-        </ul>
-      </details>
-    </section>
-  </section>
-
-  <footer>Collecte et analyse automatiques chaque lundi (GitHub Actions) · relance possible en local sur mon Mac · <a href="https://github.com/adam-hassen-Bi/smart-internship-match-TP1">code et rapport</a> · <a href="index.html">données brutes</a></footer>
-</main>
 <div id="tip"></div>
 
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = (v, d = 0) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = v => v == null ? '—' : fmt(v * 100) + ' %';
-  const s100 = v => Math.round((v || 0) * 100);
-  const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
-  const dateFR = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-  const tip = $('tip');
-  const bindTip = (el, html) => {
-    el.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.opacity = 1;
-      const r = tip.getBoundingClientRect(); let l = e.clientX + 14, t = e.clientY + 14;
-      if (l + r.width > innerWidth - 8) l = e.clientX - r.width - 14; tip.style.left = l + 'px'; tip.style.top = t + 'px'; });
-    el.addEventListener('mouseleave', () => tip.style.opacity = 0);
-  };
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-
-  const SRC = { arbeitnow: 'Arbeitnow', company_boards: 'Page carrière', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK', indeed: 'Indeed', zip_recruiter: 'ZipRecruiter' };
-  const SRC_NAME = { arbeitnow: 'Arbeitnow', company_boards: 'Pages carrières d\'entreprises', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK' };
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fr = (v, d = 0) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const s100 = v => Math.round((v || 0) * 100);
+  const pl = (n, a, b) => `${fr(n)} ${n > 1 ? b : a}`;
+  const SRC = { arbeitnow: 'Arbeitnow', company_boards: 'Pages carrières', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK' };
   const CHECKS = {
-    stale:     { t: 'Candidatures sans réponse depuis plus de 10 jours', a: 'Envoyer une relance.' },
-    freshness: { t: 'Jours depuis la dernière collecte', a: 'Vérifier le workflow dans l\'onglet Actions, puis la source en panne.' },
-    new_match: { t: 'Nouvelles bonnes offres depuis le dernier contrôle', a: 'Élargir les mots-clés ou la zone de recherche.' },
-    backlog:   { t: 'Bonnes offres pas encore postulées', a: 'Les ouvrir dans le classement ci-dessous et postuler.' },
+    stale: ['Candidatures sans réponse depuis 10 jours', 'Envoyer une relance.'],
+    freshness: ['Jours depuis la dernière collecte', 'Vérifier le workflow dans l’onglet Actions.'],
+    new_match: ['Nouvelles bonnes offres depuis le dernier passage', 'Élargir les mots-clés ou la zone.'],
+    backlog: ['Bonnes offres pas encore postulées', 'Les ouvrir dans la shortlist et postuler.'],
   };
+  const ERR = { non_skill_phrase: 'Un sujet du stage pris pour une compétence', context_as_requirement: 'Un moyen fourni pris pour une exigence', possible_omission: 'Une compétence oubliée', filter_leak: 'Une offre hors tech passée', profile_gap: 'Un manque dans mon profil' };
 
   Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json')]).then(([m, o, log, sh]) => {
-    m = m || { offers: [], n_offers: 0 };
+    m = m || { offers: [] }; o = o || {}; const runs = (log && log.runs) || [];
     const thr = m.high_match_threshold ?? 0.4;
     const offers = (m.offers || []).slice().sort((a, b) => b.score - a.score);
-    const checks = (o && o.checks) || [];
-    const ck = id => checks.find(c => c.id === id);
     const high = offers.filter(x => x.score >= thr);
-    const learn = (m.next_skill_to_learn || [])[0];
-    $('thrTxt').textContent = s100(thr);
+    const src = (sh && sh.sources) || {};
+    const scanned = Object.values(src).reduce((s, v) => s + (v.n_scanned || 0), 0);
+    const nApp = o.n_applications || 0;
+    const ck = id => (o.checks || []).find(c => c.id === id);
+    const applied = new Set((runs.length && o.n_applications) ? [] : []);
+    $('thr').textContent = s100(thr);
+    const fa = (sh && sh.fetched_at) || m.fetched_at;
+    if (fa) { const days = Math.floor((Date.now() - new Date(fa)) / 864e5); $('fresh').innerHTML = `Offres récupérées le <b>${new Date(fa).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</b>${days > 8 ? ' · <span style="color:var(--pen)">données de plus de 8 jours</span>' : ''}`; }
 
-    // ---------- band
-    const fa = (sh && sh.fetched_at) || m.fetched_at, f = fa ? new Date(fa) : null;
-    const age = f ? (Date.now() - f) / 864e5 : Infinity;
-    $('fresh').className = 'pill ' + (age <= 8 ? 'ok' : 'alert');
-    $('fresh').textContent = f ? (age <= 8 ? '● Données de la semaine' : `▲ Données vieilles de ${fmt(age)} jours`) : '▲ Pas encore de données';
-    $('updated').textContent = f ? 'Offres récupérées le ' + dateFR(f) : '';
-    $('headline').innerHTML = offers.length
-      ? `Cette semaine, <span class="hl">${plural(high.length, 'offre vaut', 'offres valent')}</span> une candidature sur ${offers.length}.` +
-        (learn ? ` La compétence qui en débloquerait le plus : <span class="hl">${esc(learn.skill)}</span>.` : '')
-      : 'Aucune offre pour l\'instant.';
+    // ---------- entonnoir
+    const steps = [[scanned, 'offres lues sur 5 sources'], [offers.length, 'stages tech gardés'], [high.length, `valent une candidature (score ≥ ${s100(thr)})`], [nApp, nApp > 1 ? 'candidatures envoyées' : 'candidature envoyée']];
+    const mx = Math.log10(Math.max(10, scanned));
+    $('funnel').innerHTML = steps.map(([n, l], i) => { const w = n > 0 ? Math.max(2, Math.log10(n + 1) / mx * 100) : 0;
+      return `<div class="fr ${i === 3 ? 'last' : ''}"><div class="n num">${fr(n)}</div><div class="row"><div class="bar" style="width:${w * 0.62}%"></div><span class="lab">${l}</span></div></div>`; }).join('');
 
-    // ---------- KPIs
-    const backlog = ck('backlog'), stale = ck('stale');
-    const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v num">${v}</div><div class="d">${d}</div></div>`;
-    $('kpis').innerHTML =
-      tile('Offres qui valent le coup', `${high.length} <small>/ ${offers.length}</small>`, `score d'au moins ${s100(thr)} sur 100`) +
-      tile('Pas encore postulé', backlog ? backlog.value : '—', 'bonnes offres qui attendent') +
-      tile(`Sans réponse depuis ${o ? o.stale_days : 10} jours`, stale ? stale.value : '—', 'candidatures à relancer') +
-      tile('Taux de réponse', o && o.n_applications ? pct(o.response_rate) : '—', o && o.n_applications ? plural(o.n_applications, 'candidature envoyée', 'candidatures envoyées') : 'suivi pas encore rempli');
-    $('checks').innerHTML = checks.map(c => { const L = CHECKS[c.id] || { t: c.label, a: c.action };
-      return `<div class="check ${c.alert ? 'alert' : 'ok'}"><div class="h"><span class="tag">${c.alert ? '▲ À traiter' : '● Tout va bien'}</span><span class="val num">${c.value ?? '—'}</span></div>
-        <div class="t">${esc(L.t)}${/last local run/.test(c.label || '') ? ' <span style="font-weight:400;color:var(--ink-3)">(chiffre de mon dernier run local)</span>' : ''}</div>${c.alert ? `<div class="a">${esc(L.a)}</div>` : ''}</div>`; }).join('');
+    // ---------- à faire
+    $('todo').innerHTML = (o.checks || []).map(c => { const L = CHECKS[c.id] || [c.label, c.action];
+      return `<div class="td ${c.alert ? 'alert' : 'ok'}"><div class="st"><i></i>${c.alert ? 'À faire' : 'Rien à faire'}</div><div class="v num">${c.value ?? '—'}</div><div class="t">${L[0]}</div>${c.alert ? `<div class="a">${L[1]}</div>` : ''}</div>`; }).join('');
 
-    // ---------- top offers as cards
-    const gauge = sc => { const r = 32, C = 2 * Math.PI * r, col = sc >= thr ? 'var(--match)' : 'var(--neutral)';
-      return `<div class="gauge" aria-label="score ${s100(sc)} sur 100"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="8"/>
-        <circle cx="38" cy="38" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * Math.min(1, sc)} ${C}"/></svg>
-        <div class="lbl"><div><b class="num">${s100(sc)}</b><span>/ 100</span></div></div></div>`; };
-    const chips = (arr, cls, n) => (arr || []).slice(0, n).map(s => `<span class="chip ${cls}">${esc(s)}</span>`).join('') + ((arr || []).length > n ? `<span class="cc"> +${arr.length - n}</span>` : '');
-    const top = (high.length >= 4 ? high : offers).slice(0, 6);
-    $('topOffers').innerHTML = top.length ? top.map(x => `<article class="card offer">${gauge(x.score)}
-      <div><div class="t">${esc(x.title)}${x.is_apprenticeship ? '<span class="flag">alternance</span>' : ''}</div>
-        <div class="c">${esc(x.company || 'Entreprise non précisée')}${x.location ? ' — ' + esc(x.location) : ''}</div>
-        <div class="lines">
-          <div><span class="lab">J'ai</span><span>${(x.matched || []).length ? chips(x.matched, 'm', 6) : '<span class="cc">rien de listé</span>'}</span></div>
-          <div><span class="lab">Manque</span><span>${(x.gaps || []).length ? chips(x.gaps, 'g', 5) : '<span class="cc">rien, tout est couvert</span>'}</span></div>
-        </div>
-        ${x.url ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Voir l'offre</a>` : ''}</div></article>`).join('')
-      : '<div class="empty">Pas encore d\'offres : lancer le workflow « Analyze offers ».</div>';
+    // ---------- shortlist
+    const chips = (a, cls, n) => (a || []).slice(0, n).map(s => `<span class="chip ${cls}">${esc(s)}</span>`).join('') + ((a || []).length > n ? `<span style="color:var(--ink-3)">+${a.length - n}</span>` : '');
+    const place = x => [x.company, (x.location || '').split(',')[0], SRC[x.source] || x.source].filter(Boolean).map(esc).join(' · ');
+    const top = offers.slice(0, Math.max(8, high.length + 2));
+    let cutDone = false;
+    $('short').innerHTML = top.length ? top.map(x => { const pass = x.score >= thr; let cut = '';
+      if (!pass && !cutDone) { cutDone = true; cut = `<div class="cutline">seuil ${s100(thr)} : en dessous, je ne postule pas en priorité</div>`; }
+      return cut + `<div class="of ${pass ? 'pass' : ''}"><div class="sc num">${s100(x.score)}<small>/ 100</small></div>
+        <div><div class="tt">${esc(x.title)}${x.is_apprenticeship ? ' <span class="chip">alternance</span>' : ''}</div><div class="co">${place(x)}</div>
+        <div class="ch">${(x.matched || []).length ? `<span class="lab">J’ai</span>${chips(x.matched, 'm', 6)}` : ''}${(x.gaps || []).length ? `<span class="lab gap">Manque</span>${chips(x.gaps, 'g', 4)}` : '<span class="lab gap" style="color:var(--moss)">Rien ne manque</span>'}</div></div>
+        ${x.url ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Voir l’offre</a>` : '<span></span>'}</div>`; }).join('')
+      : '<div class="empty">Pas encore d’offres : lancer le workflow « Analyze offers ».</div>';
+    $('allSum').textContent = `Voir toutes les offres (${offers.length})`;
+    const renderAll = q => { q = (q || '').toLowerCase().trim();
+      const rows = offers.filter(x => !q || [x.title, x.company, x.location, ...(x.matched || []), ...(x.gaps || [])].join(' ').toLowerCase().includes(q));
+      $('all').innerHTML = `<thead><tr><th class="r">Score</th><th>Offre</th><th class="r">J’ai</th><th>Il me manque</th><th></th></tr></thead><tbody>` + (rows.length ? rows.map(x => `<tr class="${x.score >= thr ? 'pass' : ''}"><td class="r num">${s100(x.score)}</td><td><b>${esc(x.title)}</b><br><span style="color:var(--ink-3)">${place(x)}</span></td><td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '—'}</td><td>${chips(x.gaps, 'g', 4)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Aucune offre ne correspond.</div></td></tr>') + '</tbody>'; };
+    $('q').addEventListener('input', e => renderAll(e.target.value)); renderAll('');
 
-    // ---------- full table
-    let q = '';
-    $('allCount').textContent = `(${offers.length})`;
-    function renderOffers() {
-      const qq = q.trim().toLowerCase();
-      const rows = offers.filter(x => !qq || [x.title, x.company, x.location, ...(x.matched || []), ...(x.gaps || [])].join(' ').toLowerCase().includes(qq));
-      $('count').textContent = plural(rows.length, 'offre', 'offres');
-      $('offers').innerHTML = `<thead><tr><th>#</th><th>Offre</th><th>Score</th><th class="r">J'ai</th><th>Il me manque</th><th></th></tr></thead><tbody>` +
-        (rows.length ? rows.map((x, i) => `<tr>
-          <td class="num cc">${i + 1}</td>
-          <td><div class="tt">${esc(x.title)}</div><div class="cc">${esc(x.company || '')}${x.location ? ' — ' + esc(x.location) : ''} · ${esc(SRC[x.source] || x.source)}</div></td>
-          <td><div class="mini"><span class="tr"><span class="f" style="width:${Math.min(1, x.score) * 100}%;background:${x.score >= thr ? 'var(--match)' : 'var(--neutral)'}"></span><span class="thr" style="left:${thr * 100}%"></span></span><b class="num">${s100(x.score)}</b></div></td>
-          <td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '<span class="cc">—</span>'}</td>
-          <td>${chips(x.gaps, 'g', 4)}</td>
-          <td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td></tr>`).join('')
-          : `<tr><td colspan="6"><div class="empty">Aucune offre ne correspond à ce filtre.</div></td></tr>`) + '</tbody>';
-    }
-    $('q').addEventListener('input', e => { q = e.target.value; renderOffers(); });
-    renderOffers();
-
-    // ---------- histogram
+    // ---------- histogramme
     const H = m.score_histogram || [];
-    if (H.length && offers.length) {
-      const W = 360, Ht = 210, mg = { l: 28, r: 8, t: 12, b: 28 }, iw = W - mg.l - mg.r, ih = Ht - mg.t - mg.b;
-      const max = Math.max(1, ...H.map(b => b.offers)), bw = iw / H.length;
-      const step = max > 20 ? 10 : max > 10 ? 5 : max > 4 ? 2 : 1, top = Math.ceil(max / step) * step;
-      let g = '';
-      for (let v = 0; v <= top; v += step) { const y = mg.t + ih - v / top * ih; g += `<line class="gridline" x1="${mg.l}" x2="${W - mg.r}" y1="${y}" y2="${y}"/><text x="${mg.l - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
-      H.forEach((b, i) => {
-        const h = b.offers / top * ih, x = mg.l + i * bw;
-        g += `<rect x="${x + 2}" y="${mg.t + ih - h}" width="${bw - 4}" height="${h}" rx="3" fill="${b.from >= thr - 1e-9 ? 'var(--match)' : 'var(--neutral)'}"/>`;
-        if (b.offers) g += `<text x="${x + bw / 2}" y="${mg.t + ih - h - 4}" text-anchor="middle" style="fill:var(--ink-2);font-weight:600">${b.offers}</text>`;
-        g += `<rect class="hit" data-i="${i}" x="${x}" y="${mg.t}" width="${bw}" height="${ih}"/>`;
-        if (i % 2 === 0) g += `<text x="${x}" y="${Ht - 8}" text-anchor="middle">${s100(b.from)}</text>`;
-      });
-      g += `<text x="${W - mg.r}" y="${Ht - 8}" text-anchor="end">100</text>`;
-      const tx = mg.l + thr * iw;
-      g += `<line x1="${tx}" x2="${tx}" y1="${mg.t - 6}" y2="${mg.t + ih}" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="4 3"/><text x="${tx + 5}" y="${mg.t + 2}" style="fill:var(--ink-2);font-weight:600">seuil</text>`;
-      $('hist').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Répartition des scores">${g}</svg>` +
-        (m.n_unscorable ? `<p class="note">${plural(m.n_unscorable, 'offre sans compétence extraite est laissée', 'offres sans compétence extraite sont laissées')} de côté.</p>` : '');
-      $('hist').querySelectorAll('.hit').forEach(r => { const b = H[+r.dataset.i]; bindTip(r, `<b>Score ${s100(b.from)} à ${s100(b.to)}</b><br>${plural(b.offers, 'offre', 'offres')}`); });
-    } else $('hist').innerHTML = '<div class="empty">Pas encore d\'offres.</div>';
+    if (H.length) { const mxh = Math.max(1, ...H.map(b => b.offers)); const ti = H.findIndex(b => b.from >= thr - 1e-9);
+      $('hist').innerHTML = `<div class="hist">${H.map((b, i) => `<div class="col ${b.from >= thr - 1e-9 ? 'y' : ''}" title="score ${s100(b.from)} à ${s100(b.to)} : ${pl(b.offers, 'offre', 'offres')}"><span class="c num">${b.offers || ''}</span><div class="b" style="height:${b.offers / mxh * 100}%"></div></div>`).join('')}${ti >= 0 ? `<div class="thr" style="left:calc(${ti / H.length * 100}% - 3px)"><span>seuil ${s100(thr)}</span></div>` : ''}</div><div class="hist-x">${H.map(b => `<span>${s100(b.from)}</span>`).join('')}</div>`;
+      $('histSay').innerHTML = `<b>${pl(high.length, 'offre passe', 'offres passent')}</b> le seuil sur ${offers.length}. La grosse barre à gauche, ce sont surtout des offres où je n’ai presque rien : la recherche est large, c’est voulu, le tri fait le reste.`; }
 
-    // ---------- bar lists
-    function bars(el, items, val, lab, color, extra) {
-      if (!items.length) { $(el).innerHTML = '<li class="empty" style="display:block">Rien pour l\'instant.</li>'; return; }
-      const mx = Math.max(...items.map(val), 1);
-      $(el).innerHTML = items.map(it => `<li><span class="nm" title="${esc(it.skill)}">${esc(it.skill)}</span><span class="track"><span class="bar" style="width:${val(it) / mx * 100}%;background:${color}"></span></span><span class="val num">${lab(it)}</span></li>`).join('');
-      if (extra) $(el).querySelectorAll('li').forEach((li, i) => bindTip(li, extra(items[i])));
-    }
-    const nOff = offers.length || 1;
-    bars('gaps', (m.top_skill_gaps || []).slice(0, 8), x => x.count, x => `<b>${x.count}</b>`, 'var(--gap)', x => `<b>${esc(x.skill)}</b><br>manque dans ${x.count} offres sur ${offers.length} (${pct(x.count / nOff)})`);
-    bars('learn', (m.next_skill_to_learn || []).slice(0, 8), x => x.offers_unlocked, x => `<b>+${x.offers_unlocked}</b>`, 'var(--match)', x => `<b>${esc(x.skill)}</b><br>${plural(x.offers_unlocked, 'offre passerait', 'offres passeraient')} au-dessus de ${s100(thr)}`);
-    const st = (m.top_matched_skills || []).slice(0, 10);
-    if (st.length) {
-      const mx = Math.max(...st.map(s => s.count));
-      $('strengths').innerHTML = st.map(s => `<li><span class="nm">${esc(s.skill)}</span>
-        <span class="track"><span class="bar" style="width:${s.count / mx * 100}%;background:var(--match)"></span></span>
-        <span class="val num"><b>${s.count}</b> offres <span class="dots" aria-label="niveau ${s.level} sur 5" title="mon niveau : ${s.level}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= s.level ? 'on' : ''}"></i>`).join('')}</span></span></li>`).join('');
-    } else $('strengths').innerHTML = '<li class="empty" style="display:block">Rien pour l\'instant.</li>';
+    // ---------- barres
+    const bars = (id, items, val, lab, cls, extra) => { if (!items.length) { $(id).innerHTML = '<div class="empty">Rien pour l’instant.</div>'; return; } const mxv = Math.max(...items.map(val), 1);
+      $(id).innerHTML = items.map(it => `<div class="br"><span class="nm" title="${esc(it.skill)}">${esc(it.skill)}${extra ? extra(it) : ''}</span><span class="tr"><span class="f ${cls}" style="width:${val(it) / mxv * 100}%"></span></span><span class="v">${lab(it)}</span></div>`).join(''); };
+    bars('gaps', (m.top_skill_gaps || []).slice(0, 8), x => x.count, x => x.count, 'r');
+    bars('learn', (m.next_skill_to_learn || []).slice(0, 8), x => x.offers_unlocked, x => '+' + x.offers_unlocked, 'y');
+    bars('strong', (m.top_matched_skills || []).slice(0, 9), x => x.count, x => x.count, '', x => `<span class="lvl" aria-label="niveau ${x.level} sur 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= x.level ? 'on' : ''}"></i>`).join('')}</span>`);
+    const lrn = (m.next_skill_to_learn || [])[0], gp = (m.top_skill_gaps || [])[0];
+    if (lrn && gp) $('learnSay').innerHTML = `<b>${esc(gp.skill)}</b> manque dans ${gp.count} offres mais n’en débloquerait ${(m.next_skill_to_learn.find(x => x.skill === gp.skill) || { offers_unlocked: 0 }).offers_unlocked || 'aucune'}. <b>${esc(lrn.skill)}</b> en ferait passer ${lrn.offers_unlocked} au-dessus du seuil : c’est elle à apprendre.`;
 
-    // ---------- outcomes
-    if (o && o.n_applications) {
-      const order = [['sent', 'En attente', 'var(--neutral)'], ['callback', 'Rappel', 'var(--match)'], ['interview', 'Entretien', 'var(--match-ink)'], ['offer', 'Offre', 'var(--ok)'], ['rejected', 'Refus', 'var(--gap)'], ['withdrawn', 'Abandonnée', 'var(--sunk)']];
-      const tot = o.n_applications;
-      $('outSub').textContent = plural(tot, 'candidature', 'candidatures');
-      $('status').innerHTML = `<div style="display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden">` +
-        order.filter(([k]) => o.by_status[k]).map(([k, l, c]) => `<span title="${l} : ${o.by_status[k]}" style="width:${o.by_status[k] / tot * 100}%;background:${c}"></span>`).join('') + '</div>' +
-        `<div class="legend" style="margin-top:10px">` + order.filter(([k]) => o.by_status[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i>${l} <b class="num">${o.by_status[k]}</b></span>`).join('') + '</div>';
-      const row = (k, v) => `<div class="qrow"><span>${k}</span><b class="num">${v}</b></div>`;
-      $('outKpis').innerHTML = row('Taux de réponse (toute réponse)', pct(o.response_rate)) + row('Réponses positives (rappel, entretien, offre)', pct(o.positive_rate)) +
-        row('Délai médian avant réponse', o.median_days_to_answer == null ? '—' : fmt(o.median_days_to_answer) + ' jours');
-      const wk = o.by_week || [], W = 420, Ht = 180, mg = { l: 24, r: 6, t: 10, b: 30 };
-      const mx = Math.max(1, ...wk.map(w => w.applications)), bw = Math.min(48, (W - mg.l - mg.r) / Math.max(1, wk.length)), ih = Ht - mg.t - mg.b;
-      let g = '';
-      for (let v = 0; v <= mx; v += Math.max(1, Math.ceil(mx / 4))) { const y = mg.t + ih - v / mx * ih; g += `<line class="gridline" x1="${mg.l}" x2="${W - mg.r}" y1="${y}" y2="${y}"/><text x="${mg.l - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
-      wk.forEach((w, i) => { const h = w.applications / mx * ih, x = mg.l + i * bw;
-        g += `<rect x="${x + 3}" y="${mg.t + ih - h}" width="${Math.max(2, bw - 6)}" height="${h}" rx="3" fill="var(--match)"/>`;
-        if (wk.length <= 12 || i % 2 === 0) g += `<text x="${x + bw / 2}" y="${Ht - 12}" text-anchor="middle">S${esc(w.week.slice(6))}</text>`; });
-      $('weeks').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Candidatures par semaine">${g}</svg>`;
-    } else {
-      $('outSub').textContent = 'Aucune candidature suivie pour l\'instant.';
-      $('status').innerHTML = '<div class="empty">Le suivi se remplit dans data/tracker/applications.csv, sur mon ordinateur.</div>';
-      $('weeks').innerHTML = '<div class="empty">Pas encore de données.</div>';
-    }
+    // ---------- candidatures
+    $('nApp').textContent = fr(nApp);
+    const ST = [['sent', 'En attente', '#C9D0CA'], ['callback', 'Rappel', '#8FB39C'], ['interview', 'Entretien', '#3F6B55'], ['offer', 'Offre', '#FFE14A'], ['rejected', 'Refus', '#C2321C'], ['withdrawn', 'Abandon', '#848D87']];
+    const bs = o.by_status || {};
+    $('statusBar').innerHTML = nApp ? ST.filter(([k]) => bs[k]).map(([k, l, c]) => `<div style="width:${bs[k] / nApp * 100}%;background:${c};color:${k === 'rejected' || k === 'interview' ? '#fff' : 'var(--ink)'}">${bs[k]}</div>`).join('') : '<div style="flex:1;background:var(--rule-2);color:var(--ink-3)">aucune</div>';
+    $('statusLeg').innerHTML = ST.map(([k, l, c]) => `<span><i style="background:${c}"></i>${l} ${bs[k] || 0}</span>`).join('');
+    const pct = v => v == null ? '—' : fr(v * 100) + ' %';
+    $('appKv').innerHTML = `<div><span>Taux de réponse</span><b>${nApp ? pct(o.response_rate) : '—'}</b></div><div><span>Réponses positives</span><b>${nApp ? pct(o.positive_rate) : '—'}</b></div><div><span>Délai médian de réponse</span><b>${o.median_days_to_answer == null ? 'pas encore' : fr(o.median_days_to_answer) + ' j'}</b></div><div><span>Relance si pas de réponse après</span><b>${o.stale_days || 10} jours</b></div>`;
+    const wk = o.by_week || [];
+    if (wk.length) { const mw = Math.max(...wk.map(w => w.applications));
+      $('weeks').innerHTML = `<div class="hist" style="height:160px">${wk.map(w => `<div class="col y"><span class="c">${w.applications}</span><div class="b" style="height:${w.applications / mw * 100}%"></div></div>`).join('')}</div><div class="hist-x">${wk.map(w => `<span>sem. ${esc(w.week.slice(6))}</span>`).join('')}</div>`;
+    } else $('weeks').innerHTML = '<div class="empty">Aucune candidature encore.</div>';
 
-    // ---------- pipeline health
-    const row = (k, v) => `<div class="qrow"><span>${k}</span><b class="num">${v}</b></div>`;
-    const ex = m.extraction || {}, cr = o && o.critique;
-    $('pipeSub').textContent = ex.model ? `Modèle ${ex.model}${ex.avg_seconds_per_offer ? ' · ' + fmt(ex.avg_seconds_per_offer, 1) + ' s par offre' : ''}` : '';
-    $('pipe').innerHTML =
-      row('Offres affichées sur cette page', offers.length) +
-      row('Offres que l\'IA n\'a pas pu lire', `${m.n_extraction_errors || 0} erreur(s) · ${m.n_unscorable || 0} sans compétence`) +
-      row('Erreurs de l\'IA à ma relecture', cr && cr.error_rate != null ? `${pct(cr.error_rate)} (${cr.errors} sur ${cr.skills_checked} compétences, ${cr.n_offers_checked} offres)` : 'pas encore fait') +
-      row('Offres qui demandent de l\'expérience', `${m.n_with_experience_stated || 0} sur ${offers.length}`) +
-      row('Offres qui donnent une rémunération', `${m.n_offers_with_compensation || 0} sur ${offers.length}`) +
-      row('Lectures réutilisées du run précédent', ex.n_reused_from_cache ?? '—');
-    const S = Object.entries((sh && sh.sources) || {});
-    $('sources').innerHTML = S.length ? `<thead><tr><th>Source</th><th>État</th><th class="r">Offres lues</th><th class="r">Gardées</th><th>Publiée ici</th></tr></thead><tbody>` +
-      S.map(([k, v]) => `<tr><td>${v.home ? `<a href="${esc(v.home)}" target="_blank" rel="noopener">${esc(SRC_NAME[k] || v.attribution)}</a>` : esc(SRC_NAME[k] || v.attribution)}</td>
-        <td>${v.ok ? '<span style="color:var(--ok);font-weight:600">● répond</span>' : `<span style="color:var(--alert);font-weight:600" title="${esc(v.error)}">▲ en panne</span>`}</td><td class="r num">${fmt(v.n_scanned)}</td><td class="r num"><b>${fmt(v.n_kept)}</b></td>
-        <td>${v.publishable ? 'oui, avec lien' : 'non, local'}</td></tr>`).join('') +
-      `<tr><td colspan="3"><b>Total après suppression des doublons</b></td><td class="r num"><b>${fmt(sh.n_offers)}</b></td><td></td></tr></tbody>`
-      : '<tbody><tr><td><div class="empty">Pas encore de collecte.</div></td></tr></tbody>';
-    const runs = ((log && log.runs) || []).slice().reverse();
-    const cell = c => c ? `${c.alert ? '<span style="color:var(--alert)">▲</span> ' : ''}${c.value ?? '—'}` : '—';
-    $('runs').innerHTML = runs.length ? `<thead><tr><th>Date</th><th>Modèle</th><th class="r">Sans réponse</th><th class="r">Âge (j)</th><th class="r">Nouvelles</th><th class="r">À postuler</th></tr></thead><tbody>` +
-      runs.slice(0, 10).map(r => `<tr><td class="num">${new Date(r.run_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.model || '—')}</td>
-        <td class="r num">${cell(r.checks.stale)}</td><td class="r num">${cell(r.checks.freshness)}</td><td class="r num">${cell(r.checks.new_match)}</td><td class="r num">${cell(r.checks.backlog)}</td></tr>`).join('') + '</tbody>'
-      : '<tbody><tr><td><div class="empty">Pas encore de passage.</div></td></tr></tbody>';
+    // ---------- sources
+    const S = Object.entries(src), ms = Math.max(1, ...S.map(([, v]) => v.n_scanned || 0));
+    $('sources').innerHTML = S.length ? S.sort((a, b) => b[1].n_scanned - a[1].n_scanned).map(([k, v]) => `<div class="src"><span><span class="okdot ${v.ok ? '' : 'down'}" title="${v.ok ? 'répond' : 'en panne'}"></span>${esc(SRC[k] || v.attribution)}</span><span class="tr"><span class="scan" style="width:${v.n_scanned / ms * 100}%"></span><span class="kept" style="width:${Math.max(v.n_kept ? .8 : 0, v.n_kept / ms * 100)}%"></span></span><span class="v"><b>${fr(v.n_kept)}</b> / ${fr(v.n_scanned)}</span></div>`).join('') : '<div class="empty">Pas encore de collecte.</div>';
+    if (sh) $('srcSay').innerHTML = `<b>${fr(sh.n_offers)}</b> offres après ${pl(sh.n_duplicates_removed || 0, 'doublon retiré', 'doublons retirés')}. Les sites de télétravail ne gardent rien : surtout des postes seniors aux États-Unis. Ils restent surveillés pour voir une source tomber.`;
+
+    // ---------- erreurs de l'IA
+    const cr = o.critique;
+    if (cr && cr.error_rate != null) { const r = 46, C = 2 * Math.PI * r, f = cr.error_rate;
+      $('ring').innerHTML = `<svg width="120" height="120" viewBox="0 0 120 120" aria-label="${fr(f * 100, 1)} % d’erreurs"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E7EBE7" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#C2321C" stroke-width="14" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 60 60)"/></svg><div><div class="bigline" style="color:var(--pen)">${fr(f * 100, 1)} %</div><div style="color:var(--ink-2);font-size:14.5px;margin-top:6px">${fr(cr.errors)} erreurs sur ${fr(cr.skills_checked)} compétences relues, dans ${cr.n_offers_checked} offres choisies parce qu’elles avaient l’air suspectes.</div></div>`;
+      const bt = Object.entries(cr.by_type || {}).sort((a, b) => b[1] - a[1]), mb = Math.max(1, ...bt.map(x => x[1]));
+      $('errTypes').innerHTML = bt.map(([k, v]) => `<div class="br" style="grid-template-columns:minmax(150px,280px) 1fr 40px"><span class="nm" style="white-space:normal" title="${esc(ERR[k] || k)}">${esc(ERR[k] || k)}</span><span class="tr"><span class="f r" style="width:${v / mb * 100}%"></span></span><span class="v">${v}</span></div>`).join('');
+    } else $('ring').innerHTML = '<div class="empty">Relecture pas encore faite.</div>';
+
+    // ---------- monitoring
+    const cell = c => c ? `<td class="r ${c.alert ? 'al' : ''}">${c.value ?? '—'}${c.alert ? ' !' : ''}</td>` : '<td class="r">—</td>';
+    $('runs').innerHTML = runs.length ? `<thead><tr><th>Passage</th><th>Modèle</th><th class="r">Nouvelles</th><th class="r">À postuler</th><th class="r">Relances</th></tr></thead><tbody>` + runs.slice().reverse().slice(0, 10).map(r => `<tr><td>${new Date(r.run_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.model || '—')}</td>${cell(r.checks.new_match)}${cell(r.checks.backlog)}${cell(r.checks.stale)}</tr>`).join('') + '</tbody>' : '<tbody><tr><td><div class="empty">Pas encore de passage.</div></td></tr></tbody>';
+    const ex = m.extraction || {};
+    $('exSub').textContent = ex.model ? `Modèle ${ex.model}, qui tourne en local avec Ollama.` : '';
+    $('exKv').innerHTML = `<div><span>Temps moyen par offre</span><b>${ex.avg_seconds_per_offer ? fr(ex.avg_seconds_per_offer, 1) + ' s' : '—'}</b></div><div><span>Offres lues à ce passage</span><b>${ex.n_extracted_this_run ?? '—'}</b></div><div><span>Reprises du passage d’avant (cache)</span><b>${ex.n_reused_from_cache ?? '—'}</b></div><div><span>Offres sans compétence extraite</span><b>${m.n_unscorable ?? 0}</b></div><div><span>Offres qui demandent de l’expérience</span><b>${m.n_with_experience_stated ?? 0} sur ${offers.length}</b></div><div><span>Offres qui donnent un salaire</span><b>${m.n_offers_with_compensation ?? 0} sur ${offers.length}</b></div>`;
   });
 })();
 </script>
