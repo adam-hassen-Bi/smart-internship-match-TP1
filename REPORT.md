@@ -92,10 +92,32 @@ J'ai relu les extractions du premier run (`qwen3:4b`) et noté chaque erreur dan
 Erreurs du modèle relevées :
 
 - **Pennylane, Machine Learning & AI Internship** : 16 compétences extraites, dont 5 qui sont des sujets du projet, pas des compétences (« Calibrated confidence », « Non-regression guarantees », « Model routing », « Data evaluation », « Data monitoring »). Effet sur le KPI : le dénominateur passe de 11 à 16 et le score tombe de 0,20 à 0,14, alors que c'est un stage ML qui me correspond. C'est l'erreur la plus intéressante : une extraction trop généreuse fait baisser le score sans que rien ne paraisse anormal.
-- **Pennylane (page Ashby)** : « GPU », « API access to frontier models » et « GDPR-compliant data » ressemblent à ce que l'équipe fournit ou manipule, pas à ce que le stagiaire doit savoir. Elles remontent même dans *Next skill to learn*. Sans ces trois faux manques, l'offre aurait 0,47 au lieu de 0,28 et passerait au-dessus du seuil : l'erreur me fait rater une offre à ouvrir. À confirmer sur le texte au prochain run local.
+- **Pennylane (page Ashby)** : « GPU », « API access to frontier models » et « GDPR-compliant data » ressemblent à ce que l'équipe fournit ou manipule, pas à ce que le stagiaire doit savoir. Elles remontent même dans *Next skill to learn*. Sans ces trois faux manques, l'offre aurait 0,47 au lieu de 0,28 et passerait au-dessus du seuil : l'erreur me fait rater une offre à ouvrir. Vérifié le 30 novembre sur le texte complet : ces trois éléments sont dans la ligne « Resources » de l'offre, c'est ce que Pennylane fournit au stagiaire.
 - **Agile Robots, DevOps intern** : seulement « Git » et « AI Coding Agents » pour un poste DevOps. Sûrement incomplet. Avec 2 compétences, la confiance tombe à 0,67 et l'offre recule dans le classement. Le texte de l'offre a changé entre les deux runs, elle a donc été ré-extraite au run 2 : même résultat. Le modèle se trompe de façon stable, relancer ne corrige rien.
 
-Au total j'ai relu 6 offres et 41 compétences : 9 erreurs du modèle, soit 22 % (c'est le chiffre affiché dans le dashboard). Sur un échantillon choisi parce qu'il avait l'air suspect, ce taux surestime l'erreur moyenne, mais il montre le type de faute du petit modèle : il confond le sujet du stage avec les compétences demandées.
+### Est-ce que le gros modèle fait mieux ?
+
+Le 30 novembre, j'ai relancé tout le pipeline sur mon Mac avec `qwen3:8b`, sans cache : 79 offres en 31 min, 23,2 s par offre. J'ai relu les deux offres Pennylane avec leur texte complet.
+
+| | `qwen3:4b` (Actions) | `qwen3:8b` (Mac) |
+|---|---|---|
+| Compétences extraites (offre Ashby) | 5 | 18 |
+| dont erreurs | 3 | 7 |
+| Offres au-dessus du seuil | 9 | 6 |
+| Offres sous 0,1 | 32 | 39 |
+
+Le gros modèle ne corrige pas l'erreur, il l'amplifie : il extrait plus d'éléments, donc il ramasse aussi plus de sujets de stage (« model routing », « confidence calibration ») et toujours les ressources (« GPU », « API access »). Une offre Dataiku sort même avec 38 « compétences ». Comme mon KPI divise par le nombre de compétences demandées, des listes plus longues font baisser tous les scores : 6 offres au-dessus du seuil au lieu de 9. Le vrai problème est donc le prompt, pas la taille du modèle : il faudrait demander uniquement les outils et langages de la section « profil recherché », et plafonner la liste.
+
+Au total j'ai relu 6 offres et 78 compétences extraites sur les deux modèles : 23 erreurs, soit 29,5 % (le chiffre affiché dans le dashboard). Sur un échantillon choisi parce qu'il avait l'air suspect, ce taux surestime l'erreur moyenne, mais le type de faute est clair et le même pour les deux modèles : ils confondent le sujet du stage et les moyens fournis avec les compétences demandées.
+
+### Les brouillons de lettre
+
+Le run local a écrit les ouvertures de lettre pour le top 3 (environ 12 s chacune), relues dans le même journal :
+
+- **Swisscom, Agentic AI in Billing** : les trois affirmations (JavaScript, Python, ML) correspondent à mes preuves. À corriger seulement « un(e) élève ».
+- **Intescia, Data Scientist** : deux affirmations sans preuve. Il parle d'une expérience en « gestion de bases de données » alors que ma preuve se limite à SQLite dans une app Android, et dit que mes compétences correspondent à la rédaction d'états de l'art, ce que mon profil ne dit pas. Je réécrirais ce passage avant d'envoyer.
+
+C'est pour ça que chaque brouillon se termine par la liste des preuves à vérifier : le modèle écrit bien, mais il généralise vite.
 
 Erreurs qui ne viennent pas du modèle, notées aussi pour être honnête :
 
@@ -115,16 +137,20 @@ Erreurs qui ne viennent pas du modèle, notées aussi pour être honnête :
 
 Run 1 (29 nov., 11:54 UTC) : stale 0, freshness 0 jour, 8 nouvelles offres au-dessus du seuil, et une alerte backlog : 8 offres à fort match sans candidature. C'est exactement ce que le check doit attraper : le pipeline trouve des offres, c'est moi qui n'ai pas encore agi.
 
-Run 2 (29 nov., 12:26 UTC), après la relecture du run 1, la correction du filtre et la mise à jour du profil : 80 offres (les deux offres marketing ont disparu, d'autres ont été retirées ou ajoutées par les sites). Le cache a servi : 58 extractions réutilisées, 22 offres nouvelles ou modifiées envoyées au modèle (36,6 s par offre), le run a duré environ 35 min au lieu de 1 h 35.
+Run 2 (29 nov., 12:26 UTC, Actions), après la relecture du run 1, la correction du filtre et la mise à jour du profil : 80 offres (les deux offres marketing ont disparu, d'autres ont été retirées ou ajoutées par les sites). Le cache a servi : 58 extractions réutilisées, 22 offres nouvelles ou modifiées envoyées au modèle (36,6 s par offre), le run a duré environ 35 min au lieu de 1 h 35.
 
-| Check | Run 1 | Run 2 |
-|---|---|---|
-| stale | 0 | 0 |
-| freshness (jours) | 0 | 0 |
-| new_match | 8 | 2 |
-| backlog | ▲ 8 | ▲ 9 |
+Run 3 (30 nov., 08:06 UTC, sur mon Mac avec `qwen3:8b`) : 79 offres.
+
+| Check | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| stale | 0 | 0 | 0 |
+| freshness (jours) | 0 | 0 | 0 |
+| new_match | 8 | 2 | ▲ 0 |
+| backlog | ▲ 8 | ▲ 9 | ▲ 6 |
 
 Ce que le run 2 a montré : new_match ne tombe pas à zéro (2 nouvelles offres au-dessus du seuil, un stage fullstack chez Jobexit et la deuxième offre Swisscom), donc la recherche trouve encore des offres. Une offre du run 1 (Metyis, Data Engineering) n'est plus publiée. L'alerte backlog grimpe à 9 : le pipeline marche, c'est la partie candidature qui est en retard. La prochaine action est de postuler et de remplir `applications.csv`, pas de modifier le pipeline. Le check stale ne pourra rien dire tant que ce fichier est vide.
+
+Ce que le run 3 a montré : new_match passe en alerte pour la première fois (0 nouvelle offre au-dessus du seuil). Mais en regardant de près, ce n'est pas le marché qui s'est tari : le run 3 utilise l'autre modèle, qui fait des listes plus longues et baisse les scores (voir section 6). Le check a donc attrapé un changement de modèle, pas un changement du marché. Leçon : le monitoring doit noter le modèle avec chaque run pour qu'on puisse comparer les runs entre eux. C'est fait : `monitor.py` enregistre maintenant le modèle à chaque run, et j'ai complété les trois runs déjà dans le journal.
 
 ## 8. Données personnelles
 
@@ -136,5 +162,6 @@ Ce que le run 2 a montré : new_match ne tombe pas à zéro (2 nouvelles offres 
 ## 9. Limites et suite
 
 - Le suivi des candidatures est encore vide : les KPI de résultat (taux de réponse, rythme) se rempliront quand j'aurai saisi mes candidatures.
-- `qwen3:4b` fait plus d'erreurs d'extraction que ce que j'attends de `qwen3:8b`. Le prochain run local permettra de comparer les deux sur les mêmes offres.
+- Le prompt d'extraction est le vrai point faible (section 6) : il faut lui faire lire seulement la partie « profil recherché » et plafonner le nombre de compétences.
+- Pennylane publie la même offre sur Arbeitnow et sur sa page Ashby avec deux titres différents : ma déduplication, qui compare entreprise et titre, ne l'a pas vue. Comparer aussi le début du texte réglerait ça.
 - Les sources de télétravail ne donnent presque rien pour un stage en France. Il faudrait ajouter d'autres pages carrières d'entreprises françaises, c'est la source la plus utile après Arbeitnow.

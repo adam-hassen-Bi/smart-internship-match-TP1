@@ -4,6 +4,7 @@
       "run_at": "2026-11-29T11:54:35Z",
       "n_applications": 0,
       "n_offers": 83,
+      "model": "qwen3:4b",
       "checks": {
         "stale": {
           "value": 0,
@@ -37,6 +38,7 @@
       "run_at": "2026-11-29T12:26:18Z",
       "n_applications": 0,
       "n_offers": 80,
+      "model": "qwen3:4b",
       "checks": {
         "stale": {
           "value": 0,
@@ -65,6 +67,38 @@
         "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
         "arbeitnow_working-student-flight-log-analysis-software-munich-380432",
         "company_boards_greenhouse_dataiku_5339585004"
+      ]
+    },
+    {
+      "run_at": "2026-11-30T08:06:09Z",
+      "n_applications": 0,
+      "n_offers": 79,
+      "model": "qwen3:8b",
+      "checks": {
+        "stale": {
+          "value": 0,
+          "alert": false
+        },
+        "freshness": {
+          "value": 0,
+          "alert": false
+        },
+        "new_match": {
+          "value": 0,
+          "alert": true
+        },
+        "backlog": {
+          "value": 6,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_full-stack-software-engineer-berlin-121950",
+        "arbeitnow_intescia-data-scientist-h-f-stage-master-ii-6-mois-carquefou-238178",
+        "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959",
+        "arbeitnow_it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
+        "arbeitnow_praktikum-product-engineering-wuppertal-187359",
+        "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457"
       ]
     }
   ]

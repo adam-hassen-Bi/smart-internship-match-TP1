@@ -387,8 +387,8 @@
       : '<tbody><tr><td class="empty">No fetch yet.</td></tr></tbody>';
     const runs = ((log && log.runs) || []).slice().reverse();
     const cell = c => c ? `${c.alert ? '▲ ' : ''}${c.value ?? '—'}` : '—';
-    $('runs').innerHTML = runs.length ? `<thead><tr><th>Run</th><th class="r">Stale</th><th class="r">Fetch age</th><th class="r">New matches</th><th class="r">Backlog</th></tr></thead><tbody>` +
-      runs.slice(0, 10).map(r => `<tr><td class="num">${new Date(r.run_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</td>
+    $('runs').innerHTML = runs.length ? `<thead><tr><th>Run</th><th>Model</th><th class="r">Stale</th><th class="r">Fetch age</th><th class="r">New matches</th><th class="r">Backlog</th></tr></thead><tbody>` +
+      runs.slice(0, 10).map(r => `<tr><td class="num">${new Date(r.run_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</td><td>${esc(r.model || '—')}</td>
         <td class="r num">${cell(r.checks.stale)}</td><td class="r num">${cell(r.checks.freshness)}</td><td class="r num">${cell(r.checks.new_match)}</td><td class="r num">${cell(r.checks.backlog)}</td></tr>`).join('') + '</tbody>'
       : '<tbody><tr><td class="empty">No monitoring run yet.</td></tr></tbody>';
   });

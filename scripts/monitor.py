@@ -93,7 +93,9 @@ def load_critique():
     if not os.path.exists(CRITIQUE):
         return None
     with open(CRITIQUE, encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if (r.get("offer_id") or "").strip()]
+        # Cover-letter drafts are reviewed in the same log but are not extraction errors.
+        rows = [r for r in csv.DictReader(f) if (r.get("offer_id") or "").strip()
+                and (r.get("field") or "").strip() != "cover_letter_draft"]
     if not rows:
         return None
     checked = sum(int(r.get("skills_checked") or 0) for r in rows)
@@ -179,6 +181,7 @@ def main():
         "run_at": outcomes["generated_at"],
         "n_applications": n,
         "n_offers": matches.get("n_offers", 0),
+        "model": (matches.get("extraction") or {}).get("model"),   # runs with different models are not comparable
         "checks": {c["id"]: {"value": c["value"], "alert": c["alert"]} for c in checks},
         "high_match_ids": high_ids,     # publishable offer ids only; needed for check 3
     })

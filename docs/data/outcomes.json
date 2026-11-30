@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T12:26:18Z",
+  "generated_at": "2026-11-30T08:06:09Z",
   "n_applications": 0,
   "by_status": {
     "sent": 0,
@@ -34,26 +34,26 @@
     {
       "id": "new_match",
       "label": "New high-match offers since the previous check",
-      "value": 2,
-      "alert": false,
+      "value": 0,
+      "alert": true,
       "action": "Widen the keywords or the region"
     },
     {
       "id": "backlog",
       "label": "High-match offers not applied to yet",
-      "value": 9,
+      "value": 6,
       "alert": true,
       "action": "Review them in the ranking"
     }
   ],
   "critique": {
     "n_offers_checked": 6,
-    "skills_checked": 41,
-    "errors": 9,
-    "error_rate": 0.22,
+    "skills_checked": 78,
+    "errors": 23,
+    "error_rate": 0.295,
     "by_type": {
-      "non_skill_phrase": 5,
-      "context_as_requirement": 3,
+      "non_skill_phrase": 12,
+      "context_as_requirement": 10,
       "possible_omission": 1
     }
   }
