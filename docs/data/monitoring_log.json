@@ -132,6 +132,40 @@
         "arbeitnow_praktikum-product-engineering-wuppertal-187359",
         "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457"
       ]
+    },
+    {
+      "run_at": "2026-11-30T22:13:04Z",
+      "n_applications": 1,
+      "n_offers": 78,
+      "model": "qwen3:4b",
+      "checks": {
+        "stale": {
+          "value": 0,
+          "alert": false
+        },
+        "freshness": {
+          "value": 0,
+          "alert": false
+        },
+        "new_match": {
+          "value": 2,
+          "alert": false
+        },
+        "backlog": {
+          "value": 5,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_full-stack-software-engineer-berlin-121950",
+        "arbeitnow_intescia-data-scientist-h-f-stage-master-ii-6-mois-carquefou-238178",
+        "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959",
+        "arbeitnow_it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
+        "arbeitnow_praktikum-product-engineering-wuppertal-187359",
+        "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
+        "arbeitnow_working-student-data-engineering-amsterdam-378632",
+        "company_boards_greenhouse_dataiku_5339585004"
+      ]
     }
   ]
 }
