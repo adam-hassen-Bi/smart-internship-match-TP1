@@ -367,7 +367,7 @@
       tile('Taux de réponse', o && o.n_applications ? pct(o.response_rate) : '—', o && o.n_applications ? plural(o.n_applications, 'candidature envoyée', 'candidatures envoyées') : 'suivi pas encore rempli');
     $('checks').innerHTML = checks.map(c => { const L = CHECKS[c.id] || { t: c.label, a: c.action };
       return `<div class="check ${c.alert ? 'alert' : 'ok'}"><div class="h"><span class="tag">${c.alert ? '▲ À traiter' : '● Tout va bien'}</span><span class="val num">${c.value ?? '—'}</span></div>
-        <div class="t">${esc(L.t)}</div>${c.alert ? `<div class="a">${esc(L.a)}</div>` : ''}</div>`; }).join('');
+        <div class="t">${esc(L.t)}${/last local run/.test(c.label || '') ? ' <span style="font-weight:400;color:var(--ink-3)">(chiffre de mon dernier run local)</span>' : ''}</div>${c.alert ? `<div class="a">${esc(L.a)}</div>` : ''}</div>`; }).join('');
 
     // ---------- top offers as cards
     const gauge = sc => { const r = 32, C = 2 * Math.PI * r, col = sc >= thr ? 'var(--match)' : 'var(--neutral)';

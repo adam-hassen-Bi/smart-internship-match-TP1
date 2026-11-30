@@ -159,6 +159,18 @@ def main():
          "value": len(backlog), "alert": len(backlog) > 0, "action": "Review them in the ranking"},
     ]
 
+    # On the GitHub runner my tracker does not exist (it never leaves my Mac). Rather
+    # than publishing "0 applications", keep the counts from my last local run and
+    # mark the two checks that need the tracker as coming from that run.
+    old = load_json(OUTCOMES, {})
+    tracker_here = os.path.exists(TRACKER)
+    if not tracker_here and old.get("n_applications"):
+        prev_checks = {c["id"]: c for c in old.get("checks", [])}
+        for c in checks:
+            if c["id"] in ("stale", "backlog") and c["id"] in prev_checks:
+                c.update({k: prev_checks[c["id"]][k] for k in ("value", "alert")})
+                c["label"] += " (from my last local run)"
+
     outcomes = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "n_applications": n,
@@ -173,13 +185,20 @@ def main():
         "checks": checks,
         "critique": load_critique(),
     }
+    if not tracker_here and old.get("n_applications"):
+        for k in ("n_applications", "by_status", "response_rate", "positive_rate", "median_days_to_answer",
+                  "n_answers_with_date", "by_country", "by_week"):
+            outcomes[k] = old.get(k)
+        outcomes["applications_from"] = old.get("applications_from") or old.get("generated_at")
+    elif tracker_here:
+        outcomes["applications_from"] = outcomes["generated_at"]
     os.makedirs("docs/data", exist_ok=True)
     with open(OUTCOMES, "w", encoding="utf-8") as f:
         json.dump(outcomes, f, indent=2, ensure_ascii=False)
 
     log["runs"].append({
         "run_at": outcomes["generated_at"],
-        "n_applications": n,
+        "n_applications": outcomes["n_applications"],
         "n_offers": matches.get("n_offers", 0),
         "model": (matches.get("extraction") or {}).get("model"),   # runs with different models are not comparable
         "checks": {c["id"]: {"value": c["value"], "alert": c["alert"]} for c in checks},

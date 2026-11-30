@@ -1,20 +1,27 @@
 {
-  "generated_at": "2026-11-30T08:06:09Z",
-  "n_applications": 0,
+  "generated_at": "2026-11-30T09:22:28Z",
+  "n_applications": 1,
   "by_status": {
-    "sent": 0,
+    "sent": 1,
     "callback": 0,
     "interview": 0,
     "rejected": 0,
     "offer": 0,
     "withdrawn": 0
   },
-  "response_rate": null,
-  "positive_rate": null,
+  "response_rate": 0.0,
+  "positive_rate": 0.0,
   "median_days_to_answer": null,
   "n_answers_with_date": 0,
-  "by_country": {},
-  "by_week": [],
+  "by_country": {
+    "Netherlands": 1
+  },
+  "by_week": [
+    {
+      "week": "2026-W49",
+      "applications": 1
+    }
+  ],
   "stale_days": 10,
   "checks": [
     {
@@ -41,7 +48,7 @@
     {
       "id": "backlog",
       "label": "High-match offers not applied to yet",
-      "value": 6,
+      "value": 5,
       "alert": true,
       "action": "Review them in the ranking"
     }
