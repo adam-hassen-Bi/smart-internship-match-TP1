@@ -1,248 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Internship Match</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
     color-scheme: light;
-    --bg: #f4f3ef; --surface: #fcfcfb; --border: #e4e2dc; --grid: #ebe9e3;
-    --text: #0b0b0b; --text-2: #52514e; --text-3: #7d7c77;
-    --accent: #2a78d6; --accent-soft: #cde2fb; --gap: #eb6834; --neutral: #c9c7c0;
-    --good: #0f7a3a; --good-bg: #e3f3e8; --warn: #8a5a00; --warn-bg: #fdf0d2;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+    --bg: #f5f6f8; --surface: #ffffff; --sunk: #eef0f4; --border: #e1e4ea;
+    --ink: #121722; --ink-2: #4a5263; --ink-3: #7a8191;
+    --match: #2446d6; --match-soft: #e3e8fd; --match-ink: #1a339c;
+    --gap: #d9622b; --gap-soft: #fcebe2;
+    --ok: #0f7a52; --ok-soft: #e1f3ea; --alert: #9a5b00; --alert-soft: #fdf1d8;
+    --neutral: #c5cad3;
+    --band: #121722; --band-ink: #f5f6f8; --band-2: #a9b1c2;
+    --radius: 14px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --bg: #121211; --surface: #1a1a19; --border: #2c2c2a; --grid: #262624;
-      --text: #f0efec; --text-2: #c3c2b7; --text-3: #8e8d86;
-      --accent: #5598e7; --accent-soft: #1c3350; --gap: #d95926; --neutral: #55544f;
-      --good: #6fd391; --good-bg: #16301f; --warn: #f1c25b; --warn-bg: #352a10; --shadow: none;
+      --bg: #0f1218; --surface: #161a22; --sunk: #1d222c; --border: #272d39;
+      --ink: #eef0f4; --ink-2: #b4bac6; --ink-3: #848b9a;
+      --match: #7d95ff; --match-soft: #1f2a52; --match-ink: #b9c6ff;
+      --gap: #ee8250; --gap-soft: #3a2316;
+      --ok: #5fd3a0; --ok-soft: #12301f; --alert: #f2c15a; --alert-soft: #352810;
+      --neutral: #3c4350;
+      --band: #1b2130; --band-ink: #eef0f4; --band-2: #9aa3b5;
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #121211; --surface: #1a1a19; --border: #2c2c2a; --grid: #262624;
-    --text: #f0efec; --text-2: #c3c2b7; --text-3: #8e8d86;
-    --accent: #5598e7; --accent-soft: #1c3350; --gap: #d95926; --neutral: #55544f;
-    --good: #6fd391; --good-bg: #16301f; --warn: #f1c25b; --warn-bg: #352a10; --shadow: none;
+    --bg: #0f1218; --surface: #161a22; --sunk: #1d222c; --border: #272d39;
+    --ink: #eef0f4; --ink-2: #b4bac6; --ink-3: #848b9a;
+    --match: #7d95ff; --match-soft: #1f2a52; --match-ink: #b9c6ff;
+    --gap: #ee8250; --gap-soft: #3a2316;
+    --ok: #5fd3a0; --ok-soft: #12301f; --alert: #f2c15a; --alert-soft: #352810;
+    --neutral: #3c4350;
+    --band: #1b2130; --band-ink: #eef0f4; --band-2: #9aa3b5;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 16px 48px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: var(--match); }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--match); outline-offset: 2px; border-radius: 6px; }
   .num { font-variant-numeric: tabular-nums; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
-  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 0 0 6px; }
-  h1 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin: 0; letter-spacing: -.01em; }
-  .lede { margin: 8px 0 0; color: var(--text-2); max-width: 680px; }
-  .status { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; font-size: 13px; color: var(--text-3); }
-  .badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
-  .badge.good { color: var(--good); background: var(--good-bg); }
-  .badge.warn { color: var(--warn); background: var(--warn-bg); }
-  h2.section { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 23px; margin: 34px 0 4px; }
-  p.why { color: var(--text-2); margin: 0 0 14px; max-width: 840px; font-size: 14px; }
-  p.why b { color: var(--text); }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
-  .card h3 { font-size: 15px; font-weight: 600; margin: 0; }
-  .card .sub { font-size: 13px; color: var(--text-3); margin: 2px 0 14px; }
-  .grid { display: grid; gap: 16px; }
-  .kpis { grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .g2 { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-  .g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } .g2, .g3 { grid-template-columns: 1fr; } }
-  @media (max-width: 460px) { .kpis { grid-template-columns: 1fr; } }
-  .mt { margin-top: 16px; }
-  .kpi .k { font-size: 13px; color: var(--text-3); }
-  .kpi .v { font-size: 30px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
-  .kpi .v small { font-size: 15px; font-weight: 500; color: var(--text-2); }
-  .kpi .d { font-size: 13px; color: var(--text-2); margin-top: 4px; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
 
-  /* checks */
-  .checks { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
-  @media (max-width: 900px) { .checks { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 460px) { .checks { grid-template-columns: 1fr; } }
-  .check { border-radius: 12px; padding: 12px 14px; font-size: 13px; }
-  .check.ok { background: var(--good-bg); }
-  .check.alert { background: var(--warn-bg); }
-  .check .h { font-weight: 700; display: flex; gap: 6px; align-items: center; }
-  .check.ok .h { color: var(--good); }
-  .check.alert .h { color: var(--warn); }
-  .check .t { color: var(--text); margin: 4px 0 2px; }
-  .check .a { color: var(--text-2); }
+  /* ---------- top band: the one bold move */
+  .band { background: var(--band); color: var(--band-ink); padding: 36px 0 40px; }
+  .band .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--band-2); }
+  .band .brand { font-weight: 700; color: var(--band-ink); letter-spacing: -.01em; font-size: 15px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .pill.ok { background: rgba(95,211,160,.16); color: #7fe0b4; }
+  .pill.alert { background: rgba(242,193,90,.16); color: #f2c15a; }
+  .band h1 { font-size: clamp(26px, 4.2vw, 44px); line-height: 1.15; font-weight: 800; letter-spacing: -.025em; margin: 22px 0 0; max-width: 900px; }
+  .band h1 .hl { color: #9fb2ff; }
+  .band .lede { color: var(--band-2); max-width: 720px; margin: 14px 0 0; font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+  .step { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--band-2); }
+  .step b { display: block; color: var(--band-ink); font-size: 14px; margin-bottom: 2px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 440px) { .steps { grid-template-columns: 1fr; } }
 
-  /* offers table */
+  /* ---------- layout */
+  main { padding: 28px 0 56px; }
+  .section { margin-top: 44px; }
+  .section:first-child { margin-top: 0; }
+  .section > h2 { font-size: 22px; font-weight: 800; letter-spacing: -.015em; margin: 0; }
+  .section > p.why { color: var(--ink-2); margin: 6px 0 16px; max-width: 760px; font-size: 14.5px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; min-width: 0; }
+  .card h3 { font-size: 15.5px; font-weight: 700; margin: 0; }
+  .card .sub { font-size: 13.5px; color: var(--ink-3); margin: 3px 0 16px; }
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 920px) { .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .g3, .g4 { grid-template-columns: 1fr; } }
+  .mt { margin-top: 14px; }
+
+  /* ---------- KPI tiles */
+  .kpi .k { font-size: 13.5px; color: var(--ink-2); font-weight: 600; }
+  .kpi .v { font-size: 34px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 6px; }
+  .kpi .v small { font-size: 15px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+  .kpi .d { font-size: 13px; color: var(--ink-3); margin-top: 6px; }
+
+  /* ---------- monitoring checks */
+  .check { border-radius: 12px; padding: 14px 16px; font-size: 13.5px; border: 1px solid transparent; }
+  .check.ok { background: var(--ok-soft); }
+  .check.alert { background: var(--alert-soft); }
+  .check .h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .check .tag { font-weight: 700; font-size: 12.5px; }
+  .check.ok .tag { color: var(--ok); }
+  .check.alert .tag { color: var(--alert); }
+  .check .val { font-size: 22px; font-weight: 800; }
+  .check .t { color: var(--ink); margin: 6px 0 0; font-weight: 600; }
+  .check .a { color: var(--ink-2); margin-top: 4px; }
+
+  /* ---------- offer cards */
+  .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .offers { grid-template-columns: 1fr; } }
+  .offer { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; }
+  .gauge { position: relative; width: 76px; height: 76px; }
+  .gauge svg { width: 76px; height: 76px; transform: rotate(-90deg); }
+  .gauge .lbl { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; line-height: 1; }
+  .gauge .lbl b { font-size: 22px; font-weight: 800; }
+  .gauge .lbl span { display: block; font-size: 10.5px; color: var(--ink-3); margin-top: 2px; }
+  .offer > div { min-width: 0; }
+  .offer .lines > div > span:last-child { min-width: 0; }
+  @media (max-width: 440px) { .offer { grid-template-columns: 1fr; gap: 10px; } }
+  .offer .t { font-weight: 700; font-size: 15px; line-height: 1.35; }
+  .offer .c { color: var(--ink-3); font-size: 13px; margin-top: 2px; }
+  .offer .lines { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; }
+  .offer .lines > div { display: flex; gap: 8px; align-items: baseline; }
+  .offer .lines .lab { flex: 0 0 64px; color: var(--ink-2); font-weight: 600; }
+  .offer .go { display: inline-block; margin-top: 12px; font-size: 13.5px; font-weight: 700; text-decoration: none; background: var(--match); color: #fff; padding: 7px 14px; border-radius: 999px; }
+  .offer .go:hover { filter: brightness(1.08); }
+  .chip { display: inline-block; font-size: 12px; padding: 1px 9px; border-radius: 999px; margin: 1px 3px 2px 0; white-space: normal; }
+  .chip.m { background: var(--match-soft); color: var(--match-ink); font-weight: 600; }
+  .chip.g { background: var(--gap-soft); color: var(--ink); }
+  .flag { font-size: 11px; font-weight: 700; color: var(--alert); background: var(--alert-soft); padding: 1px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+
+  /* ---------- full table */
+  details.all { margin-top: 14px; }
+  details.all > summary { cursor: pointer; font-weight: 700; font-size: 14.5px; list-style: none; display: inline-flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+  details.all > summary::-webkit-details-marker { display: none; }
+  details.all[open] > summary { margin-bottom: 12px; }
   .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
-  .toolbar input[type=search] { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); min-width: 220px; }
-  .seg-ctrl { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
-  .seg-ctrl button { font: inherit; font-size: 13px; border: 0; background: transparent; color: var(--text-2); padding: 5px 12px; border-radius: 999px; cursor: pointer; }
-  .seg-ctrl button.on { background: var(--text); color: var(--surface); }
+  .toolbar input[type=search] { font: inherit; font-size: 14px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); min-width: 0; flex: 1 1 240px; max-width: 380px; }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--grid); vertical-align: top; }
-  th { font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 700; color: var(--ink-2); white-space: nowrap; font-size: 12.5px; }
   th.r, td.r { text-align: right; }
-  tbody tr:hover { background: var(--grid); }
-  td .t { font-weight: 600; }
-  td .c { color: var(--text-3); }
-  .scorebar { display: flex; align-items: center; gap: 8px; min-width: 120px; }
-  .scorebar .tr { flex: 1; height: 8px; background: var(--grid); border-radius: 999px; position: relative; }
-  .scorebar .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--accent); }
-  .scorebar .thr { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--text-3); }
-  .chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; margin: 1px 2px 1px 0; white-space: nowrap; }
-  .chip.m { background: var(--accent-soft); color: var(--text); }
-  .chip.g { border: 1px solid var(--gap); color: var(--text); }
-  .flag { font-size: 11px; font-weight: 600; color: var(--warn); background: var(--warn-bg); padding: 1px 6px; border-radius: 999px; margin-left: 4px; }
+  tbody tr:hover { background: var(--sunk); }
+  td .tt { font-weight: 600; }
+  td .cc { color: var(--ink-3); font-size: 12.5px; }
+  .mini { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+  .mini .tr { flex: 1; height: 7px; background: var(--sunk); border-radius: 999px; position: relative; }
+  .mini .f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+  .mini .thr { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--ink-3); }
 
-  /* bars */
+  /* ---------- bar lists */
   .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { display: grid; grid-template-columns: 130px 1fr 64px; gap: 10px; align-items: center; min-height: 26px; font-size: 13px; border-radius: 6px; padding: 0 4px; }
-  .rows li:hover { background: var(--grid); }
+  .rows li { display: grid; grid-template-columns: minmax(90px, 140px) 1fr auto; gap: 10px; align-items: center; min-height: 28px; font-size: 13.5px; padding: 0 4px; border-radius: 6px; }
+  .rows li:hover { background: var(--sunk); }
   .rows .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rows .track { height: 12px; }
-  .rows .bar { height: 100%; border-radius: 0 4px 4px 0; }
-  .rows .val { text-align: right; color: var(--text-2); white-space: nowrap; }
-  .rows .val b { color: var(--text); }
-  .dots { display: inline-flex; gap: 3px; }
-  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--grid); display: inline-block; }
-  .dots i.on { background: var(--accent); }
+  .rows .track { height: 12px; background: var(--sunk); border-radius: 4px; overflow: hidden; }
+  .rows .bar { display: block; height: 100%; border-radius: 4px; }
+  .rows .val { text-align: right; color: var(--ink-2); white-space: nowrap; min-width: 34px; }
+  .rows .val b { color: var(--ink); }
+  .dots { display: inline-flex; gap: 3px; vertical-align: 1px; margin-left: 6px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--sunk); border: 1px solid var(--border); display: inline-block; }
+  .dots i.on { background: var(--match); border-color: var(--match); }
 
   svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-  svg text { font-family: inherit; font-size: 11px; fill: var(--text-2); }
-  svg .gridline { stroke: var(--grid); }
+  svg text { font-family: inherit; font-size: 11px; fill: var(--ink-3); }
+  svg .gridline { stroke: var(--border); }
   svg .hit { fill: transparent; }
-  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-2); margin-bottom: 10px; flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 0 0 10px; flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-  .qrow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--grid); font-size: 14px; }
+  .qrow { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
   .qrow:last-child { border-bottom: 0; }
-  .qrow span:first-child { color: var(--text-2); }
-  .empty { color: var(--text-3); font-size: 14px; padding: 18px 0; text-align: center; }
-  .note { font-size: 13px; color: var(--text-3); margin-top: 10px; }
-  details.method summary { cursor: pointer; font-weight: 600; }
-  details.method li { color: var(--text-2); font-size: 14px; margin: 4px 0; }
-  #tip { position: fixed; pointer-events: none; z-index: 1000; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.15); padding: 8px 10px; font-size: 13px; opacity: 0; transition: opacity .1s; max-width: 260px; }
-  footer { margin-top: 28px; font-size: 12px; color: var(--text-3); text-align: center; }
+  .qrow span:first-child { color: var(--ink-2); }
+  .qrow b { text-align: right; }
+  .empty { color: var(--ink-3); font-size: 14px; padding: 18px 8px; text-align: center; background: var(--sunk); border-radius: 10px; }
+  .note { font-size: 13px; color: var(--ink-3); margin: 10px 0 0; }
+  .callout { background: var(--match-soft); color: var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14px; margin-top: 14px; }
+  .callout b { color: var(--match-ink); }
+  details.method summary { cursor: pointer; font-weight: 700; }
+  details.method li { color: var(--ink-2); font-size: 14px; margin: 6px 0; max-width: 820px; }
+  #tip { position: fixed; pointer-events: none; z-index: 1000; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); padding: 8px 10px; font-size: 13px; opacity: 0; transition: opacity .1s; max-width: 260px; }
+  footer { margin-top: 36px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <p class="eyebrow">Smart Internship Match · my end-of-studies internship search</p>
-      <h1>What should I apply to this week — and is my search working?</h1>
-      <p class="lede">Real internship offers from several public job APIs and company career sites, structured by a local LLM, scored against my own skills, plus the outcome of the applications I actually sent. The dashboard ranks; I decide.</p>
+
+<div class="band">
+  <div class="wrap">
+    <div class="top">
+      <span class="brand">Smart Internship Match · Adam Hassen</span>
+      <span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="fresh"></span><span class="num" id="updated"></span></span>
     </div>
-    <div class="status"><span class="badge" id="fresh"></span><span class="num" id="updated"></span></div>
-  </header>
-
-  <!-- ================= ACT ================= -->
-  <div class="grid kpis" id="kpis"></div>
-  <div class="checks" id="checks"></div>
-
-  <h2 class="section">Best matches right now</h2>
-  <p class="why">The decision here is <b>which offers to open first</b>, so this is a <b>ranked table</b>: I need the exact title, company and link to act, and the matched / missing skills to judge each score — a chart would hide all three. The dashed tick is my "worth applying" threshold.</p>
-  <section class="card">
-    <div class="toolbar">
-      <div class="seg-ctrl" id="filter"><button data-f="high" class="on">Worth applying</button><button data-f="all">All offers</button></div>
-      <input type="search" id="q" placeholder="Filter by title, company, skill, city…" aria-label="Filter offers">
-      <span class="note" id="count" style="margin:0"></span>
+    <h1 id="headline">Chargement des données…</h1>
+    <p class="lede">Je cherche un stage de fin d'études de 6 mois (data, IA, développement) à partir de mars 2027. Ce tableau de bord récupère chaque semaine de vraies offres, les fait lire par une IA locale, les compare à mes compétences et me dit quoi faire. Il classe, c'est moi qui décide.</p>
+    <div class="steps">
+      <div class="step"><b>1. Collecte</b>5 API d'offres publiques et les pages carrières d'une vingtaine d'entreprises</div>
+      <div class="step"><b>2. Lecture par l'IA</b>un modèle local (Ollama) extrait les compétences demandées</div>
+      <div class="step"><b>3. Score</b>comparaison avec mon profil, pondérée par mon niveau</div>
+      <div class="step"><b>4. Contrôle</b>monitoring à chaque run et relecture des erreurs de l'IA</div>
     </div>
-    <div class="table-wrap"><table id="offers"></table></div>
-    <p class="note" id="kpiDef"></p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ================= EN BREF ================= -->
+  <section class="section">
+    <h2>En bref</h2>
+    <p class="why">Les quatre chiffres à regarder en premier, puis les alertes du monitoring : chacune dit ce qu'elle a vu et quoi faire.</p>
+    <div class="grid g4" id="kpis"></div>
+    <div class="grid g4 mt" id="checks"></div>
   </section>
 
-  <!-- ================= SEARCH EFFECTIVENESS ================= -->
-  <h2 class="section">Is my profile what the market asks for?</h2>
-  <p class="why">Three different questions, three charts. The <b>histogram</b> answers "are my keywords finding offers I fit?" — a distribution, not a list. The two <b>ranked bars</b> answer "what should I learn next?" twice on purpose: by how <b>often</b> a skill is missing, and by how many offers learning it would actually <b>unlock</b> — the two rankings do not agree, and the second one is the decision-grade one.</p>
-  <div class="grid g3">
-    <section class="card">
-      <h3>Match-score distribution</h3>
-      <p class="sub">Number of offers per score band. Right of the dashed line = worth applying.</p>
-      <div id="hist"></div>
-    </section>
-    <section class="card">
-      <h3>Most frequent gaps</h3>
-      <p class="sub">Skills asked for that I don't list, by number of offers.</p>
-      <ul class="rows" id="gaps"></ul>
-    </section>
-    <section class="card">
-      <h3>Next skill to learn</h3>
-      <p class="sub">Offers that would cross the threshold if I reached level 3 in it.</p>
-      <ul class="rows" id="learn"></ul>
-    </section>
-  </div>
-  <section class="card mt">
-    <h3>My strengths the market asks for</h3>
-    <p class="sub">Matched skills by number of offers asking for them, with my self-assessed level (1–5). A frequent skill at a low level is the one to prove better on my CV.</p>
-    <ul class="rows" id="strengths"></ul>
-  </section>
-
-  <!-- ================= OUTCOMES ================= -->
-  <h2 class="section">What happens to my applications</h2>
-  <p class="why">The tracker is a plain table I fill in myself — no AI writes it. Only counts are published; company names stay on my laptop. A <b>status bar</b> shows where applications stand at a glance; <b>weekly bars</b> show my rhythm, because a gap of two weeks matters more than the total.</p>
-  <div class="grid g2">
-    <section class="card">
-      <h3>Where my applications stand</h3>
-      <p class="sub" id="outSub"></p>
-      <div id="status"></div>
-      <div id="outKpis" style="margin-top:12px"></div>
-    </section>
-    <section class="card">
-      <h3>Applications per week</h3>
-      <p class="sub">ISO weeks, by date sent.</p>
-      <div id="weeks"></div>
-    </section>
-  </div>
-
-  <!-- ================= PIPELINE HEALTH ================= -->
-  <h2 class="section">Can I trust the pipeline?</h2>
-  <p class="why">Before believing a ranking, check what fed it: how many offers came in, how many the model could not structure, how often my own re-reading caught a model error — and whether the monitoring checks really ran. Exact numbers, so <b>small tables</b>, not charts.</p>
-  <div class="grid g2">
-    <section class="card">
-      <h3>Data and extraction</h3>
-      <p class="sub" id="pipeSub"></p>
-      <div id="pipe"></div>
-    </section>
-    <section class="card">
-      <h3>Monitoring runs</h3>
-      <p class="sub">Every run of <code>monitor.py</code>, newest first. ▲ = the check raised an alert.</p>
-      <div class="table-wrap"><table id="runs"></table></div>
-    </section>
-  </div>
-
-  <section class="card mt">
-      <h3>Sources</h3>
-      <p class="sub" id="srcSub">Last weekly fetch, per source: jobs scanned, tech internships kept, and whether they can appear on this page. A source that keeps 0 is still checked every week — it shows the job market, not a bug.</p>
-      <div class="table-wrap"><table id="sources"></table></div>
-  </section>
-
-  <section class="card mt">
-    <details class="method">
-      <summary>How the match score is computed — and its limits</summary>
-      <ul>
-        <li><b>Required skills</b>: extracted from the offer text by qwen3:8b running locally, then normalized (case, spelling, French/English aliases) and de-duplicated; soft skills removed.</li>
-        <li><b>Coverage</b> = matched skills / required skills. <b>Score</b> = (sum of my level / 5 over matched skills) / required skills × min(1, required / 3). A skill I rate 2/5 counts less than one I rate 5/5, and an offer naming only one or two skills cannot score high.</li>
-        <li>Levels are my own self-assessment; a match means "the offer names a skill I list", not "I meet the offer's level".</li>
-        <li>Offers come from public job APIs (Arbeitnow, Jobicy, Remotive, Remote OK) and the official career-site APIs of companies hiring in France. Only sources that allow showing their jobs with a link back are published, and only title, company, link, extracted skills and score — never the offer text. Remotive and anything scraped with jobspy stay on my laptop.</li>
-        <li>Compensation is rarely stated in internship offers, so it is reported as a count, not charted.</li>
-      </ul>
+  <!-- ================= OFFRES ================= -->
+  <section class="section">
+    <h2>Les offres à ouvrir en premier</h2>
+    <p class="why">Classées par score de correspondance sur 100. Au-dessus de <b id="thrTxt">40</b>, l'offre vaut le coup d'une candidature. Pour chaque offre : ce que j'ai déjà, ce qui me manque, et le lien pour postuler.</p>
+    <div class="offers" id="topOffers"></div>
+    <details class="all" id="allBox">
+      <summary>Voir toutes les offres <span class="num" id="allCount" style="color:var(--ink-3);font-weight:600"></span></summary>
+      <section class="card">
+        <div class="toolbar">
+          <input type="search" id="q" placeholder="Filtrer : titre, entreprise, compétence, ville…" aria-label="Filtrer les offres">
+          <span class="note num" id="count" style="margin:0"></span>
+        </div>
+        <div class="table-wrap"><table id="offers"></table></div>
+      </section>
     </details>
   </section>
-  <footer>Weekly fetch by GitHub Actions · extraction and matching run locally · <a href="index.html">raw data sanity check</a></footer>
-</div>
+
+  <!-- ================= PROFIL ================= -->
+  <section class="section">
+    <h2>Mon profil face au marché</h2>
+    <p class="why">Est-ce que mes recherches trouvent des offres qui me vont, et qu'est-ce que je dois apprendre ensuite ? Le graphique du milieu compte ce qui manque le plus souvent ; celui de droite compte ce qui ferait vraiment passer des offres au-dessus du seuil. Ce n'est pas le même classement, et c'est le second qui sert à décider.</p>
+    <div class="grid g3">
+      <section class="card">
+        <h3>Répartition des scores</h3>
+        <p class="sub">Nombre d'offres par tranche de score. À droite de la ligne pointillée : ça vaut le coup.</p>
+        <div id="hist"></div>
+      </section>
+      <section class="card">
+        <h3>Ce qui me manque le plus souvent</h3>
+        <p class="sub">Compétences demandées que je n'ai pas, en nombre d'offres.</p>
+        <ul class="rows" id="gaps"></ul>
+      </section>
+      <section class="card">
+        <h3>Quoi apprendre ensuite</h3>
+        <p class="sub">Offres qui passeraient au-dessus du seuil si j'atteignais le niveau 3.</p>
+        <ul class="rows" id="learn"></ul>
+      </section>
+    </div>
+    <section class="card mt">
+      <h3>Mes points forts demandés par le marché</h3>
+      <p class="sub">Mes compétences, classées par nombre d'offres qui les demandent, avec mon niveau sur 5. Une compétence très demandée mais à un niveau bas est celle à mieux prouver sur mon CV.</p>
+      <ul class="rows" id="strengths"></ul>
+    </section>
+  </section>
+
+  <!-- ================= CANDIDATURES ================= -->
+  <section class="section">
+    <h2>Où en sont mes candidatures</h2>
+    <p class="why">Je remplis moi-même un simple tableau de suivi (aucune IA n'y touche). Seuls les totaux sont publiés : le nom des entreprises reste sur mon ordinateur.</p>
+    <div class="grid g2">
+      <section class="card">
+        <h3>Répartition par statut</h3>
+        <p class="sub" id="outSub"></p>
+        <div id="status"></div>
+        <div id="outKpis" style="margin-top:12px"></div>
+      </section>
+      <section class="card">
+        <h3>Candidatures par semaine</h3>
+        <p class="sub">Le rythme compte plus que le total : deux semaines sans candidature se voient tout de suite.</p>
+        <div id="weeks"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= FIABILITÉ ================= -->
+  <section class="section">
+    <h2>Est-ce que je peux faire confiance au classement ?</h2>
+    <p class="why">Avant de croire un classement, je vérifie ce qui l'a produit : combien d'offres sont entrées, combien d'erreurs l'IA a faites quand j'ai relu ses extractions, et si le monitoring a bien tourné. Ce sont des chiffres exacts, donc des petits tableaux plutôt que des graphiques.</p>
+    <div class="grid g2">
+      <section class="card">
+        <h3>Données et lecture par l'IA</h3>
+        <p class="sub" id="pipeSub"></p>
+        <div id="pipe"></div>
+      </section>
+      <section class="card">
+        <h3>Historique du monitoring</h3>
+        <p class="sub">Chaque passage de <code>monitor.py</code>, le plus récent en haut. ▲ = alerte.</p>
+        <div class="table-wrap"><table id="runs"></table></div>
+      </section>
+    </div>
+    <section class="card mt">
+      <h3>Sources des offres</h3>
+      <p class="sub">Dernière collecte : offres lues et stages tech gardés par source. Une source à 0 reste vérifiée chaque semaine : c'est un fait du marché (surtout des postes seniors aux États-Unis), pas un bug.</p>
+      <div class="table-wrap"><table id="sources"></table></div>
+    </section>
+    <section class="card mt">
+      <details class="method">
+        <summary>Comment le score est calculé, et ses limites</summary>
+        <ul>
+          <li><b>Compétences demandées</b> : extraites du texte de l'offre par un modèle Qwen3 qui tourne en local (Ollama), puis normalisées (majuscules, accents, synonymes français/anglais comme « ML » = « Machine learning ») et dédoublonnées. Les soft skills sont retirées.</li>
+          <li><b>Score</b> = (somme de mon niveau/5 sur les compétences que j'ai) ÷ nombre de compétences demandées × confiance. La confiance vaut min(1, compétences demandées ÷ 3) : une offre qui ne cite qu'une ou deux compétences ne peut pas avoir un score élevé.</li>
+          <li>Mes niveaux sont auto-évalués. Un match veut dire « l'offre cite une compétence que j'ai », pas « j'ai le niveau demandé ».</li>
+          <li>Limite connue de l'IA : elle prend parfois les sujets du stage ou les moyens fournis (« GPU », « accès API ») pour des compétences demandées. Ça allonge la liste et fait baisser le score. Taux mesuré dans le tableau ci-dessus.</li>
+          <li>Sources : Arbeitnow, Jobicy, Remotive, Remote OK et les pages carrières officielles (Greenhouse, Lever, Ashby, SmartRecruiters). L'API France Travail n'était pas accessible. Seuls le titre, l'entreprise, le lien, les compétences et le score sont publiés, jamais le texte des offres.</li>
+        </ul>
+      </details>
+    </section>
+  </section>
+
+  <footer>Collecte et analyse automatiques chaque lundi (GitHub Actions) · relance possible en local sur mon Mac · <a href="https://github.com/adam-hassen-Bi/smart-internship-match-TP1">code et rapport</a> · <a href="index.html">données brutes</a></footer>
+</main>
 <div id="tip"></div>
 
 <script>
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fmt = (v, d = 0) => Number(v).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const fmt = (v, d = 0) => Number(v).toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const pct = v => v == null ? '—' : fmt(v * 100) + ' %';
+  const s100 = v => Math.round((v || 0) * 100);
+  const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
+  const dateFR = d => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
   const tip = $('tip');
   const bindTip = (el, html) => {
     el.addEventListener('mousemove', e => { tip.innerHTML = html; tip.style.opacity = 1;
@@ -252,145 +327,175 @@
   };
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
 
-  const SRC = { arbeitnow: 'Arbeitnow', company_boards: 'Career site', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK', indeed: 'Indeed', zip_recruiter: 'ZipRecruiter' };
+  const SRC = { arbeitnow: 'Arbeitnow', company_boards: 'Page carrière', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK', indeed: 'Indeed', zip_recruiter: 'ZipRecruiter' };
+  const SRC_NAME = { arbeitnow: 'Arbeitnow', company_boards: 'Pages carrières d\'entreprises', jobicy: 'Jobicy', remotive: 'Remotive', remoteok: 'Remote OK' };
+  const CHECKS = {
+    stale:     { t: 'Candidatures sans réponse depuis plus de 10 jours', a: 'Envoyer une relance.' },
+    freshness: { t: 'Jours depuis la dernière collecte', a: 'Vérifier le workflow dans l\'onglet Actions, puis la source en panne.' },
+    new_match: { t: 'Nouvelles bonnes offres depuis le dernier contrôle', a: 'Élargir les mots-clés ou la zone de recherche.' },
+    backlog:   { t: 'Bonnes offres pas encore postulées', a: 'Les ouvrir dans le classement ci-dessous et postuler.' },
+  };
+
   Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json')]).then(([m, o, log, sh]) => {
     m = m || { offers: [], n_offers: 0 };
     const thr = m.high_match_threshold ?? 0.4;
-    const offers = m.offers || [];
+    const offers = (m.offers || []).slice().sort((a, b) => b.score - a.score);
     const checks = (o && o.checks) || [];
     const ck = id => checks.find(c => c.id === id);
+    const high = offers.filter(x => x.score >= thr);
+    const learn = (m.next_skill_to_learn || [])[0];
+    $('thrTxt').textContent = s100(thr);
 
-    // ---------- header
+    // ---------- band
     const fa = (sh && sh.fetched_at) || m.fetched_at, f = fa ? new Date(fa) : null;
     const age = f ? (Date.now() - f) / 864e5 : Infinity;
-    $('fresh').className = 'badge ' + (age <= 8 ? 'good' : 'warn');
-    $('fresh').textContent = f ? (age <= 8 ? '● Offers fetched this week' : `▲ Offers ${fmt(age)} days old`) : '▲ No offers yet';
-    $('updated').textContent = f ? 'Fetched ' + f.toLocaleDateString('en-GB', { dateStyle: 'medium' }) + (o ? ' · checked ' + new Date(o.generated_at).toLocaleDateString('en-GB', { dateStyle: 'medium' }) : '') : '';
+    $('fresh').className = 'pill ' + (age <= 8 ? 'ok' : 'alert');
+    $('fresh').textContent = f ? (age <= 8 ? '● Données de la semaine' : `▲ Données vieilles de ${fmt(age)} jours`) : '▲ Pas encore de données';
+    $('updated').textContent = f ? 'Offres récupérées le ' + dateFR(f) : '';
+    $('headline').innerHTML = offers.length
+      ? `Cette semaine, <span class="hl">${plural(high.length, 'offre vaut', 'offres valent')}</span> une candidature sur ${offers.length}.` +
+        (learn ? ` La compétence qui en débloquerait le plus : <span class="hl">${esc(learn.skill)}</span>.` : '')
+      : 'Aucune offre pour l\'instant.';
 
     // ---------- KPIs
-    const high = offers.filter(x => x.score >= thr);
     const backlog = ck('backlog'), stale = ck('stale');
-    $('kpis').innerHTML = `
-      <div class="card kpi"><div class="k">Offers worth applying to</div><div class="v num">${high.length} <small>of ${offers.length}</small></div><div class="d">score ≥ ${thr}</div></div>
-      <div class="card kpi"><div class="k">Not applied to yet</div><div class="v num">${backlog ? backlog.value : '—'}</div><div class="d">high-match offers to review</div></div>
-      <div class="card kpi"><div class="k">Waiting more than ${o ? o.stale_days : 10} days</div><div class="v num">${stale ? stale.value : '—'}</div><div class="d">applications to follow up</div></div>
-      <div class="card kpi"><div class="k">Response rate</div><div class="v num">${o ? pct(o.response_rate) : '—'}</div><div class="d">${o ? `${o.n_applications} applications sent` : 'no tracker yet'}</div></div>`;
-    $('checks').innerHTML = checks.map(c => `<div class="check ${c.alert ? 'alert' : 'ok'}"><div class="h">${c.alert ? '▲ Alert' : '● OK'}</div>
-      <div class="t">${esc(c.label)}: <b class="num">${c.value ?? '—'}</b></div>${c.alert ? `<div class="a">→ ${esc(c.action)}</div>` : ''}</div>`).join('');
+    const tile = (k, v, d) => `<div class="card kpi"><div class="k">${k}</div><div class="v num">${v}</div><div class="d">${d}</div></div>`;
+    $('kpis').innerHTML =
+      tile('Offres qui valent le coup', `${high.length} <small>/ ${offers.length}</small>`, `score d'au moins ${s100(thr)} sur 100`) +
+      tile('Pas encore postulé', backlog ? backlog.value : '—', 'bonnes offres qui attendent') +
+      tile(`Sans réponse depuis ${o ? o.stale_days : 10} jours`, stale ? stale.value : '—', 'candidatures à relancer') +
+      tile('Taux de réponse', o && o.n_applications ? pct(o.response_rate) : '—', o && o.n_applications ? plural(o.n_applications, 'candidature envoyée', 'candidatures envoyées') : 'suivi pas encore rempli');
+    $('checks').innerHTML = checks.map(c => { const L = CHECKS[c.id] || { t: c.label, a: c.action };
+      return `<div class="check ${c.alert ? 'alert' : 'ok'}"><div class="h"><span class="tag">${c.alert ? '▲ À traiter' : '● Tout va bien'}</span><span class="val num">${c.value ?? '—'}</span></div>
+        <div class="t">${esc(L.t)}</div>${c.alert ? `<div class="a">${esc(L.a)}</div>` : ''}</div>`; }).join('');
 
-    // ---------- offers table
-    let mode = 'high', q = '';
+    // ---------- top offers as cards
+    const gauge = sc => { const r = 32, C = 2 * Math.PI * r, col = sc >= thr ? 'var(--match)' : 'var(--neutral)';
+      return `<div class="gauge" aria-label="score ${s100(sc)} sur 100"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="8"/>
+        <circle cx="38" cy="38" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C * Math.min(1, sc)} ${C}"/></svg>
+        <div class="lbl"><div><b class="num">${s100(sc)}</b><span>/ 100</span></div></div></div>`; };
+    const chips = (arr, cls, n) => (arr || []).slice(0, n).map(s => `<span class="chip ${cls}">${esc(s)}</span>`).join('') + ((arr || []).length > n ? `<span class="cc"> +${arr.length - n}</span>` : '');
+    const top = (high.length >= 4 ? high : offers).slice(0, 6);
+    $('topOffers').innerHTML = top.length ? top.map(x => `<article class="card offer">${gauge(x.score)}
+      <div><div class="t">${esc(x.title)}${x.is_apprenticeship ? '<span class="flag">alternance</span>' : ''}</div>
+        <div class="c">${esc(x.company || 'Entreprise non précisée')}${x.location ? ' — ' + esc(x.location) : ''}</div>
+        <div class="lines">
+          <div><span class="lab">J'ai</span><span>${(x.matched || []).length ? chips(x.matched, 'm', 6) : '<span class="cc">rien de listé</span>'}</span></div>
+          <div><span class="lab">Manque</span><span>${(x.gaps || []).length ? chips(x.gaps, 'g', 5) : '<span class="cc">rien, tout est couvert</span>'}</span></div>
+        </div>
+        ${x.url ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Voir l'offre</a>` : ''}</div></article>`).join('')
+      : '<div class="empty">Pas encore d\'offres : lancer le workflow « Analyze offers ».</div>';
+
+    // ---------- full table
+    let q = '';
+    $('allCount').textContent = `(${offers.length})`;
     function renderOffers() {
       const qq = q.trim().toLowerCase();
-      const rows = offers.filter(x => (mode === 'all' || x.score >= thr) && (!qq ||
-        [x.title, x.company, x.location, ...(x.matched || []), ...(x.gaps || [])].join(' ').toLowerCase().includes(qq)));
-      $('count').textContent = `${rows.length} offer${rows.length === 1 ? '' : 's'}`;
-      $('offers').innerHTML = `<thead><tr><th>#</th><th>Offer</th><th>Score</th><th class="r">Covered</th><th>I have</th><th>I'm missing</th><th></th></tr></thead><tbody>` +
-        (rows.length ? rows.slice(0, 60).map((x, i) => `<tr>
-          <td class="num c">${i + 1}</td>
-          <td><div class="t">${esc(x.title)}${x.is_apprenticeship ? '<span class="flag">alternance</span>' : ''}</div><div class="c">${esc(x.company || 'Company not stated')} · ${esc(x.location || '')}${x.date_posted ? ' · ' + esc(String(x.date_posted).slice(0, 10)) : ''} · <span title="source">via ${esc(SRC[x.source] || x.source)}</span></div></td>
-          <td><div class="scorebar"><span class="tr"><span class="f" style="width:${Math.min(1, x.score) * 100}%"></span><span class="thr" style="left:${thr * 100}%"></span></span><b class="num">${fmt(x.score, 2)}</b></div></td>
-          <td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '<span class="c">no skill found</span>'}</td>
-          <td>${(x.matched || []).map(s => `<span class="chip m">${esc(s)}</span>`).join('')}</td>
-          <td>${(x.gaps || []).slice(0, 6).map(s => `<span class="chip g">${esc(s)}</span>`).join('')}${(x.gaps || []).length > 6 ? `<span class="c"> +${x.gaps.length - 6}</span>` : ''}</td>
-          <td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</td></tr>`).join('')
-          : `<tr><td colspan="7" class="empty">${offers.length ? 'No offer matches this filter.' : 'No offers yet — run the weekly workflow, then ./run_local.sh.'}</td></tr>`) + '</tbody>';
+      const rows = offers.filter(x => !qq || [x.title, x.company, x.location, ...(x.matched || []), ...(x.gaps || [])].join(' ').toLowerCase().includes(qq));
+      $('count').textContent = plural(rows.length, 'offre', 'offres');
+      $('offers').innerHTML = `<thead><tr><th>#</th><th>Offre</th><th>Score</th><th class="r">J'ai</th><th>Il me manque</th><th></th></tr></thead><tbody>` +
+        (rows.length ? rows.map((x, i) => `<tr>
+          <td class="num cc">${i + 1}</td>
+          <td><div class="tt">${esc(x.title)}</div><div class="cc">${esc(x.company || '')}${x.location ? ' — ' + esc(x.location) : ''} · ${esc(SRC[x.source] || x.source)}</div></td>
+          <td><div class="mini"><span class="tr"><span class="f" style="width:${Math.min(1, x.score) * 100}%;background:${x.score >= thr ? 'var(--match)' : 'var(--neutral)'}"></span><span class="thr" style="left:${thr * 100}%"></span></span><b class="num">${s100(x.score)}</b></div></td>
+          <td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '<span class="cc">—</span>'}</td>
+          <td>${chips(x.gaps, 'g', 4)}</td>
+          <td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td></tr>`).join('')
+          : `<tr><td colspan="6"><div class="empty">Aucune offre ne correspond à ce filtre.</div></td></tr>`) + '</tbody>';
     }
-    document.querySelectorAll('#filter button').forEach(b => b.addEventListener('click', () => {
-      mode = b.dataset.f; document.querySelectorAll('#filter button').forEach(x => x.classList.toggle('on', x === b)); renderOffers(); }));
     $('q').addEventListener('input', e => { q = e.target.value; renderOffers(); });
     renderOffers();
-    $('kpiDef').textContent = m.kpi_definition ? 'Score: ' + m.kpi_definition + '.' : '';
 
     // ---------- histogram
     const H = m.score_histogram || [];
     if (H.length && offers.length) {
-      const W = 360, Ht = 200, mg = { l: 28, r: 8, t: 10, b: 26 }, iw = W - mg.l - mg.r, ih = Ht - mg.t - mg.b;
+      const W = 360, Ht = 210, mg = { l: 28, r: 8, t: 12, b: 28 }, iw = W - mg.l - mg.r, ih = Ht - mg.t - mg.b;
       const max = Math.max(1, ...H.map(b => b.offers)), bw = iw / H.length;
+      const step = max > 20 ? 10 : max > 10 ? 5 : max > 4 ? 2 : 1, top = Math.ceil(max / step) * step;
       let g = '';
-      const step = max > 10 ? Math.ceil(max / 4) : max > 4 ? 2 : 1;
-      for (let v = 0; v <= max; v += step) { const y = mg.t + ih - v / max * ih; g += `<line class="gridline" x1="${mg.l}" x2="${W - mg.r}" y1="${y}" y2="${y}"/><text x="${mg.l - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
+      for (let v = 0; v <= top; v += step) { const y = mg.t + ih - v / top * ih; g += `<line class="gridline" x1="${mg.l}" x2="${W - mg.r}" y1="${y}" y2="${y}"/><text x="${mg.l - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
       H.forEach((b, i) => {
-        const h = b.offers / max * ih, x = mg.l + i * bw;
-        g += `<rect x="${x + 1}" y="${mg.t + ih - h}" width="${bw - 2}" height="${h}" rx="3" fill="${b.from >= thr - 1e-9 ? 'var(--accent)' : 'var(--neutral)'}"/>`;
+        const h = b.offers / top * ih, x = mg.l + i * bw;
+        g += `<rect x="${x + 2}" y="${mg.t + ih - h}" width="${bw - 4}" height="${h}" rx="3" fill="${b.from >= thr - 1e-9 ? 'var(--match)' : 'var(--neutral)'}"/>`;
+        if (b.offers) g += `<text x="${x + bw / 2}" y="${mg.t + ih - h - 4}" text-anchor="middle" style="fill:var(--ink-2);font-weight:600">${b.offers}</text>`;
         g += `<rect class="hit" data-i="${i}" x="${x}" y="${mg.t}" width="${bw}" height="${ih}"/>`;
-        if (i % 2 === 0) g += `<text x="${x}" y="${Ht - 8}" text-anchor="middle">${fmt(b.from, 1)}</text>`;
+        if (i % 2 === 0) g += `<text x="${x}" y="${Ht - 8}" text-anchor="middle">${s100(b.from)}</text>`;
       });
-      g += `<text x="${W - mg.r}" y="${Ht - 8}" text-anchor="end">1.0</text>`;
+      g += `<text x="${W - mg.r}" y="${Ht - 8}" text-anchor="end">100</text>`;
       const tx = mg.l + thr * iw;
-      g += `<line x1="${tx}" x2="${tx}" y1="${mg.t - 4}" y2="${mg.t + ih}" stroke="var(--text-3)" stroke-width="2" stroke-dasharray="4 3"/>`;
-      $('hist').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Match-score distribution">${g}</svg>` +
-        `<p class="note">${m.n_unscorable || 0} offer(s) without any extracted skill are left out.</p>`;
-      $('hist').querySelectorAll('.hit').forEach(r => { const b = H[+r.dataset.i]; bindTip(r, `<b>Score ${fmt(b.from, 1)}–${fmt(b.to, 1)}</b><br>${b.offers} offer(s)`); });
-    } else $('hist').innerHTML = '<div class="empty">No offers yet.</div>';
+      g += `<line x1="${tx}" x2="${tx}" y1="${mg.t - 6}" y2="${mg.t + ih}" stroke="var(--ink-2)" stroke-width="2" stroke-dasharray="4 3"/><text x="${tx + 5}" y="${mg.t + 2}" style="fill:var(--ink-2);font-weight:600">seuil</text>`;
+      $('hist').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Répartition des scores">${g}</svg>` +
+        (m.n_unscorable ? `<p class="note">${plural(m.n_unscorable, 'offre sans compétence extraite est laissée', 'offres sans compétence extraite sont laissées')} de côté.</p>` : '');
+      $('hist').querySelectorAll('.hit').forEach(r => { const b = H[+r.dataset.i]; bindTip(r, `<b>Score ${s100(b.from)} à ${s100(b.to)}</b><br>${plural(b.offers, 'offre', 'offres')}`); });
+    } else $('hist').innerHTML = '<div class="empty">Pas encore d\'offres.</div>';
 
-    // ---------- bars helper
+    // ---------- bar lists
     function bars(el, items, val, lab, color, extra) {
-      if (!items.length) { $(el).innerHTML = '<li class="empty" style="display:block">Nothing yet.</li>'; return; }
+      if (!items.length) { $(el).innerHTML = '<li class="empty" style="display:block">Rien pour l\'instant.</li>'; return; }
       const mx = Math.max(...items.map(val), 1);
-      $(el).innerHTML = items.map(it => `<li><span class="nm">${esc(it.skill)}</span><span class="track"><span class="bar" style="display:block;width:${val(it) / mx * 100}%;background:${color}"></span></span><span class="val num">${lab(it)}</span></li>`).join('');
+      $(el).innerHTML = items.map(it => `<li><span class="nm" title="${esc(it.skill)}">${esc(it.skill)}</span><span class="track"><span class="bar" style="width:${val(it) / mx * 100}%;background:${color}"></span></span><span class="val num">${lab(it)}</span></li>`).join('');
       if (extra) $(el).querySelectorAll('li').forEach((li, i) => bindTip(li, extra(items[i])));
     }
     const nOff = offers.length || 1;
-    bars('gaps', (m.top_skill_gaps || []).slice(0, 8), x => x.count, x => `<b>${x.count}</b>`, 'var(--gap)', x => `<b>${esc(x.skill)}</b><br>missing in ${x.count} of ${offers.length} offers (${pct(x.count / nOff)})`);
-    bars('learn', (m.next_skill_to_learn || []).slice(0, 8), x => x.offers_unlocked, x => `<b>+${x.offers_unlocked}</b>`, 'var(--accent)', x => `<b>${esc(x.skill)}</b><br>${x.offers_unlocked} offer(s) would cross ${thr}`);
-    const st = m.top_matched_skills || [];
+    bars('gaps', (m.top_skill_gaps || []).slice(0, 8), x => x.count, x => `<b>${x.count}</b>`, 'var(--gap)', x => `<b>${esc(x.skill)}</b><br>manque dans ${x.count} offres sur ${offers.length} (${pct(x.count / nOff)})`);
+    bars('learn', (m.next_skill_to_learn || []).slice(0, 8), x => x.offers_unlocked, x => `<b>+${x.offers_unlocked}</b>`, 'var(--match)', x => `<b>${esc(x.skill)}</b><br>${plural(x.offers_unlocked, 'offre passerait', 'offres passeraient')} au-dessus de ${s100(thr)}`);
+    const st = (m.top_matched_skills || []).slice(0, 10);
     if (st.length) {
       const mx = Math.max(...st.map(s => s.count));
-      $('strengths').innerHTML = st.map(s => `<li style="grid-template-columns:150px 1fr 150px"><span class="nm">${esc(s.skill)}</span>
-        <span class="track"><span class="bar" style="display:block;width:${s.count / mx * 100}%;background:var(--accent)"></span></span>
-        <span class="val num"><b>${s.count}</b> offers · <span class="dots" aria-label="level ${s.level} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= s.level ? 'on' : ''}"></i>`).join('')}</span></span></li>`).join('');
-    } else $('strengths').innerHTML = '<li class="empty" style="display:block">Nothing yet.</li>';
+      $('strengths').innerHTML = st.map(s => `<li><span class="nm">${esc(s.skill)}</span>
+        <span class="track"><span class="bar" style="width:${s.count / mx * 100}%;background:var(--match)"></span></span>
+        <span class="val num"><b>${s.count}</b> offres <span class="dots" aria-label="niveau ${s.level} sur 5" title="mon niveau : ${s.level}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= s.level ? 'on' : ''}"></i>`).join('')}</span></span></li>`).join('');
+    } else $('strengths').innerHTML = '<li class="empty" style="display:block">Rien pour l\'instant.</li>';
 
     // ---------- outcomes
     if (o && o.n_applications) {
-      const order = [['sent', 'Waiting', 'var(--neutral)'], ['callback', 'Called back', 'var(--accent)'], ['interview', 'Interview', 'var(--accent)'], ['offer', 'Offer', 'var(--good)'], ['rejected', 'Rejected', 'var(--gap)'], ['withdrawn', 'Withdrawn', 'var(--grid)']];
+      const order = [['sent', 'En attente', 'var(--neutral)'], ['callback', 'Rappel', 'var(--match)'], ['interview', 'Entretien', 'var(--match-ink)'], ['offer', 'Offre', 'var(--ok)'], ['rejected', 'Refus', 'var(--gap)'], ['withdrawn', 'Abandonnée', 'var(--sunk)']];
       const tot = o.n_applications;
-      $('outSub').textContent = `${tot} applications · ${Object.entries(o.by_country || {}).map(([c, n]) => `${n} ${c}`).join(' · ')}`;
-      $('status').innerHTML = `<div style="display:flex;gap:2px;height:30px;border-radius:6px;overflow:hidden">` +
-        order.filter(([k]) => o.by_status[k]).map(([k, l, c]) => `<span title="${l}: ${o.by_status[k]}" style="width:${o.by_status[k] / tot * 100}%;background:${c}"></span>`).join('') + '</div>' +
+      $('outSub').textContent = plural(tot, 'candidature', 'candidatures');
+      $('status').innerHTML = `<div style="display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden">` +
+        order.filter(([k]) => o.by_status[k]).map(([k, l, c]) => `<span title="${l} : ${o.by_status[k]}" style="width:${o.by_status[k] / tot * 100}%;background:${c}"></span>`).join('') + '</div>' +
         `<div class="legend" style="margin-top:10px">` + order.filter(([k]) => o.by_status[k]).map(([k, l, c]) => `<span><i style="background:${c}"></i>${l} <b class="num">${o.by_status[k]}</b></span>`).join('') + '</div>';
       const row = (k, v) => `<div class="qrow"><span>${k}</span><b class="num">${v}</b></div>`;
-      $('outKpis').innerHTML = row('Response rate (any answer)', pct(o.response_rate)) + row('Positive answers (callback, interview, offer)', pct(o.positive_rate)) +
-        row('Median days to an answer', o.median_days_to_answer == null ? '—' : fmt(o.median_days_to_answer) + ` days (${o.n_answers_with_date} dated)`);
+      $('outKpis').innerHTML = row('Taux de réponse (toute réponse)', pct(o.response_rate)) + row('Réponses positives (rappel, entretien, offre)', pct(o.positive_rate)) +
+        row('Délai médian avant réponse', o.median_days_to_answer == null ? '—' : fmt(o.median_days_to_answer) + ' jours');
       const wk = o.by_week || [], W = 420, Ht = 180, mg = { l: 24, r: 6, t: 10, b: 30 };
       const mx = Math.max(1, ...wk.map(w => w.applications)), bw = Math.min(48, (W - mg.l - mg.r) / Math.max(1, wk.length)), ih = Ht - mg.t - mg.b;
       let g = '';
       for (let v = 0; v <= mx; v += Math.max(1, Math.ceil(mx / 4))) { const y = mg.t + ih - v / mx * ih; g += `<line class="gridline" x1="${mg.l}" x2="${W - mg.r}" y1="${y}" y2="${y}"/><text x="${mg.l - 6}" y="${y + 4}" text-anchor="end">${v}</text>`; }
       wk.forEach((w, i) => { const h = w.applications / mx * ih, x = mg.l + i * bw;
-        g += `<rect x="${x + 3}" y="${mg.t + ih - h}" width="${Math.max(2, bw - 6)}" height="${h}" rx="3" fill="var(--accent)"/>`;
-        if (wk.length <= 12 || i % 2 === 0) g += `<text x="${x + bw / 2}" y="${Ht - 12}" text-anchor="middle">${esc(w.week.slice(5))}</text>`; });
-      $('weeks').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Applications per week">${g}</svg>`;
+        g += `<rect x="${x + 3}" y="${mg.t + ih - h}" width="${Math.max(2, bw - 6)}" height="${h}" rx="3" fill="var(--match)"/>`;
+        if (wk.length <= 12 || i % 2 === 0) g += `<text x="${x + bw / 2}" y="${Ht - 12}" text-anchor="middle">S${esc(w.week.slice(6))}</text>`; });
+      $('weeks').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Candidatures par semaine">${g}</svg>`;
     } else {
-      $('outSub').textContent = 'No application tracked yet.';
-      $('status').innerHTML = '<div class="empty">Fill in data/tracker/applications.csv, then run monitor.py.</div>';
-      $('weeks').innerHTML = '<div class="empty">No data yet.</div>';
+      $('outSub').textContent = 'Aucune candidature suivie pour l\'instant.';
+      $('status').innerHTML = '<div class="empty">Le suivi se remplit dans data/tracker/applications.csv, sur mon ordinateur.</div>';
+      $('weeks').innerHTML = '<div class="empty">Pas encore de données.</div>';
     }
 
     // ---------- pipeline health
     const row = (k, v) => `<div class="qrow"><span>${k}</span><b class="num">${v}</b></div>`;
     const ex = m.extraction || {}, cr = o && o.critique;
-    $('pipeSub').textContent = ex.model ? `Model ${ex.model}${ex.avg_seconds_per_offer ? ' · ' + ex.avg_seconds_per_offer + ' s per new offer' : ''}` : '';
+    $('pipeSub').textContent = ex.model ? `Modèle ${ex.model}${ex.avg_seconds_per_offer ? ' · ' + fmt(ex.avg_seconds_per_offer, 1) + ' s par offre' : ''}` : '';
     $('pipe').innerHTML =
-      row('Offers on this page (publishable sources)', offers.length) +
-      row('Offers the model could not structure', `${m.n_extraction_errors || 0} errors · ${m.n_unscorable || 0} with no skill`) +
-      row('Extraction error rate from my own re-reading', cr && cr.error_rate != null ? `${pct(cr.error_rate)} (${cr.errors}/${cr.skills_checked} skills, ${cr.n_offers_checked} offers)` : 'not done yet') +
-      row('Offers stating an experience requirement', `${m.n_with_experience_stated || 0} of ${offers.length}`) +
-      row('Offers stating a compensation figure', `${m.n_offers_with_compensation || 0} of ${offers.length}`) +
-      row('Offers re-used from cache this run', ex.n_reused_from_cache ?? '—');
+      row('Offres affichées sur cette page', offers.length) +
+      row('Offres que l\'IA n\'a pas pu lire', `${m.n_extraction_errors || 0} erreur(s) · ${m.n_unscorable || 0} sans compétence`) +
+      row('Erreurs de l\'IA à ma relecture', cr && cr.error_rate != null ? `${pct(cr.error_rate)} (${cr.errors} sur ${cr.skills_checked} compétences, ${cr.n_offers_checked} offres)` : 'pas encore fait') +
+      row('Offres qui demandent de l\'expérience', `${m.n_with_experience_stated || 0} sur ${offers.length}`) +
+      row('Offres qui donnent une rémunération', `${m.n_offers_with_compensation || 0} sur ${offers.length}`) +
+      row('Lectures réutilisées du run précédent', ex.n_reused_from_cache ?? '—');
     const S = Object.entries((sh && sh.sources) || {});
-    $('sources').innerHTML = S.length ? `<thead><tr><th>Source</th><th>Status</th><th class="r">Scanned</th><th class="r">Kept</th><th>On this page</th></tr></thead><tbody>` +
-      S.map(([k, v]) => `<tr><td>${v.home ? `<a href="${esc(v.home)}" target="_blank" rel="noopener">${esc(v.attribution)}</a>` : esc(v.attribution)}</td>
-        <td>${v.ok ? '● up' : `<span title="${esc(v.error)}">▲ down</span>`}</td><td class="r num">${fmt(v.n_scanned)}</td><td class="r num"><b>${fmt(v.n_kept)}</b></td>
-        <td>${v.publishable ? 'yes, with link' : 'local only'}</td></tr>`).join('') +
-      `<tr><td colspan="3"><b>Total after removing duplicates</b></td><td class="r num"><b>${fmt(sh.n_offers)}</b></td><td></td></tr></tbody>`
-      : '<tbody><tr><td class="empty">No fetch yet.</td></tr></tbody>';
+    $('sources').innerHTML = S.length ? `<thead><tr><th>Source</th><th>État</th><th class="r">Offres lues</th><th class="r">Gardées</th><th>Publiée ici</th></tr></thead><tbody>` +
+      S.map(([k, v]) => `<tr><td>${v.home ? `<a href="${esc(v.home)}" target="_blank" rel="noopener">${esc(SRC_NAME[k] || v.attribution)}</a>` : esc(SRC_NAME[k] || v.attribution)}</td>
+        <td>${v.ok ? '<span style="color:var(--ok);font-weight:600">● répond</span>' : `<span style="color:var(--alert);font-weight:600" title="${esc(v.error)}">▲ en panne</span>`}</td><td class="r num">${fmt(v.n_scanned)}</td><td class="r num"><b>${fmt(v.n_kept)}</b></td>
+        <td>${v.publishable ? 'oui, avec lien' : 'non, local'}</td></tr>`).join('') +
+      `<tr><td colspan="3"><b>Total après suppression des doublons</b></td><td class="r num"><b>${fmt(sh.n_offers)}</b></td><td></td></tr></tbody>`
+      : '<tbody><tr><td><div class="empty">Pas encore de collecte.</div></td></tr></tbody>';
     const runs = ((log && log.runs) || []).slice().reverse();
-    const cell = c => c ? `${c.alert ? '▲ ' : ''}${c.value ?? '—'}` : '—';
-    $('runs').innerHTML = runs.length ? `<thead><tr><th>Run</th><th>Model</th><th class="r">Stale</th><th class="r">Fetch age</th><th class="r">New matches</th><th class="r">Backlog</th></tr></thead><tbody>` +
-      runs.slice(0, 10).map(r => `<tr><td class="num">${new Date(r.run_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</td><td>${esc(r.model || '—')}</td>
+    const cell = c => c ? `${c.alert ? '<span style="color:var(--alert)">▲</span> ' : ''}${c.value ?? '—'}` : '—';
+    $('runs').innerHTML = runs.length ? `<thead><tr><th>Date</th><th>Modèle</th><th class="r">Sans réponse</th><th class="r">Âge (j)</th><th class="r">Nouvelles</th><th class="r">À postuler</th></tr></thead><tbody>` +
+      runs.slice(0, 10).map(r => `<tr><td class="num">${new Date(r.run_at).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</td><td>${esc(r.model || '—')}</td>
         <td class="r num">${cell(r.checks.stale)}</td><td class="r num">${cell(r.checks.freshness)}</td><td class="r num">${cell(r.checks.new_match)}</td><td class="r num">${cell(r.checks.backlog)}</td></tr>`).join('') + '</tbody>'
-      : '<tbody><tr><td class="empty">No monitoring run yet.</td></tr></tbody>';
+      : '<tbody><tr><td><div class="empty">Pas encore de passage.</div></td></tr></tbody>';
   });
 })();
 </script>

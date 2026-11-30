@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pipeline sanity check</title>
+<html lang="fr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Données brutes</title>
 <style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem}pre{background:#f4f3ef;padding:1rem;border-radius:8px;overflow:auto;font-size:12px}a.go{display:inline-block;margin:.5rem 0 1rem;font-weight:600}</style></head>
 <body>
-  <h1>Pipeline sanity check — not my dashboard</h1>
-  <p>This page only confirms that the pipeline produced real, well-formed data. The decision dashboard is a separate page:</p>
-  <a class="go" href="dashboard.html">→ Open the dashboard</a>
-  <pre id="out">Loading...</pre>
+  <h1>Données brutes du pipeline</h1>
+  <p>Cette page sert seulement à vérifier que le pipeline produit de vraies données bien formées (le fichier <code>matches.json</code> tel quel). Le tableau de bord est ici :</p>
+  <a class="go" href="dashboard.html">Ouvrir le tableau de bord</a>
+  <pre id="out">Chargement…</pre>
 <script>
 fetch('data/matches.json')
   .then(r => r.json())
   .then(data => { document.getElementById('out').textContent = JSON.stringify(data, null, 2); })
-  .catch(err => { document.getElementById('out').textContent = 'Could not load data: ' + err; });
+  .catch(err => { document.getElementById('out').textContent = 'Impossible de charger les données : ' + err; });
 </script>
 </body>
 </html>

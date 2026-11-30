@@ -15,7 +15,7 @@ a first cover-letter paragraph — and never to decide or to record what I did. 
 application tracker is a plain table I fill in myself; the dashboard ranks, I decide.
 
 The written report, with the KPI design, the chart choices and the review of the
-model's errors, is in [REPORT.md](REPORT.md) (in French).
+model's errors, is in [REPORT.md](REPORT.md) (in French; the dashboard is in French too).
 
 ---
 
