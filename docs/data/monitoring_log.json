@@ -205,6 +205,47 @@
         "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
         "arbeitnow_working-student-data-ai-cologne-397080"
       ]
+    },
+    {
+      "run_at": "2026-12-01T09:03:35Z",
+      "n_applications": 1,
+      "n_offers": 79,
+      "model": "qwen3:8b",
+      "checks": {
+        "stale": {
+          "value": 0,
+          "alert": false
+        },
+        "freshness": {
+          "value": 1,
+          "alert": false
+        },
+        "new_match": {
+          "value": 2,
+          "alert": false
+        },
+        "backlog": {
+          "value": 14,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_full-stack-software-engineer-berlin-121950",
+        "arbeitnow_intescia-data-scientist-h-f-stage-master-ii-6-mois-carquefou-238178",
+        "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959",
+        "arbeitnow_it-internship-fullstack-engineer-intelligent-next-gen-invoice-validation-platform-rotterdam-342340",
+        "arbeitnow_praktikum-kunstliche-intelligenz-automatisierung-ai-innovation-biberach-347996",
+        "arbeitnow_praktikum-product-engineering-wuppertal-187359",
+        "arbeitnow_product-data-analyst-midcore-puzzle-games-internship-paris-342759",
+        "arbeitnow_programmatic-analyst-alternance-paris-163099",
+        "arbeitnow_stage-ai-developer-amsterdam-308062",
+        "arbeitnow_stage-data-scientist-ai-engineer-genai-retail-nantes-loire-atlantique-paris-paris-villeneuve-dascq-nord-193620",
+        "arbeitnow_stage-data-scientist-forecast-foundation-models-nantes-loire-atlantique-paris-paris-villeneuve-dascq-nord-60527",
+        "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
+        "arbeitnow_working-student-data-ai-cologne-397080",
+        "company_boards_smartrecruiters_Devoteam_744000154641809",
+        "company_boards_smartrecruiters_Ubisoft2_744000152183679"
+      ]
     }
   ]
 }

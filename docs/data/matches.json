@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T06:29:26Z",
+  "generated_at": "2026-12-01T09:03:29Z",
   "fetched_at": "2026-11-30T07:35:05Z",
   "kpi_definition": "score = (sum of level/5 over matched skills / number of required skills) x min(1, required/3)",
   "high_match_threshold": 0.4,
@@ -66,6 +66,81 @@
       "gaps": [],
       "n_required": 3,
       "weighted_coverage": 0.733,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "company_boards_smartrecruiters_Devoteam_744000154641809",
+      "source": "company_boards",
+      "title": "Stage – Développeur Web (ServiceNow) F/H",
+      "company": "Devoteam",
+      "location": "Toulouse, fr",
+      "url": "https://jobs.smartrecruiters.com/Devoteam/744000154641809-stage-developpeur-web-servicenow-f-h",
+      "date_posted": "2026-10-09T10:23:17.465Z",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "extraction_error": false,
+      "score": 0.733,
+      "coverage": 1.0,
+      "matched": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "gaps": [],
+      "n_required": 3,
+      "weighted_coverage": 0.733,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "company_boards_smartrecruiters_Ubisoft2_744000152183679",
+      "source": "company_boards",
+      "title": "Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest",
+      "company": "Ubisoft",
+      "location": "Lyon, fr",
+      "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000152183679-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-",
+      "date_posted": "2026-09-28T13:48:18.929Z",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "HTML",
+        "CSS",
+        "C++",
+        "JavaScript",
+        "React",
+        "Angular",
+        "Node.js",
+        "bases de données relationnelles",
+        "SQL"
+      ],
+      "extraction_error": false,
+      "score": 0.625,
+      "coverage": 1.0,
+      "matched": [
+        "HTML",
+        "CSS",
+        "C++",
+        "JavaScript",
+        "React",
+        "Angular",
+        "Node.js",
+        "SQL"
+      ],
+      "gaps": [],
+      "n_required": 8,
+      "weighted_coverage": 0.625,
       "confidence": 1.0,
       "scorable": true
     },
@@ -547,50 +622,6 @@
       "scorable": true
     },
     {
-      "id": "company_boards_smartrecruiters_Ubisoft2_744000152183679",
-      "source": "company_boards",
-      "title": "Web & Online Programmer Assistant (F/H/NB) – Stage 6 mois – The Crew Motorfest",
-      "company": "Ubisoft",
-      "location": "Lyon, fr",
-      "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000152183679-web-online-programmer-assistant-f-h-nb-stage-6-mois-the-crew-motorfest-",
-      "date_posted": "2026-09-28T13:48:18.929Z",
-      "contract_type": "Internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "HTML",
-        "CSS",
-        "C++",
-        "JavaScript",
-        "React",
-        "Angular",
-        "Node.js",
-        "bases de données relationnelles",
-        "SQL"
-      ],
-      "extraction_error": false,
-      "score": 0.375,
-      "coverage": 0.625,
-      "matched": [
-        "JavaScript",
-        "React",
-        "Angular",
-        "Node.js",
-        "SQL"
-      ],
-      "gaps": [
-        "HTML",
-        "CSS",
-        "C++"
-      ],
-      "n_required": 8,
-      "weighted_coverage": 0.375,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_ai-engineer-intern-paris-levallois-perret-132709",
       "source": "arbeitnow",
       "title": "AI Engineer Intern (x/f/m) - Paris",
@@ -1036,6 +1067,47 @@
       "scorable": true
     },
     {
+      "id": "arbeitnow_engineering-intern-zurich-91341",
+      "source": "arbeitnow",
+      "title": "Engineering Intern",
+      "company": "The Robotics Company",
+      "location": "Zurich",
+      "url": "https://www.arbeitnow.ch/jobs/companies/the-robotics-company/engineering-intern-zurich-91341",
+      "date_posted": "2026-11-27",
+      "contract_type": "Full Time",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "C++",
+        "PyTorch",
+        "JAX",
+        "ROS/ROS2",
+        "Isaac Sim",
+        "MuJoCo"
+      ],
+      "extraction_error": false,
+      "score": 0.257,
+      "coverage": 0.429,
+      "matched": [
+        "Python",
+        "C++",
+        "PyTorch"
+      ],
+      "gaps": [
+        "JAX",
+        "ROS/ROS2",
+        "Isaac Sim",
+        "MuJoCo"
+      ],
+      "n_required": 7,
+      "weighted_coverage": 0.257,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
       "id": "company_boards_ashby_pennylane_250ffce4-8a0d-4c3c-b2d9-165397f89b31",
       "source": "company_boards",
       "title": "Machine Learning & AI Internship (FullTime)",
@@ -1250,47 +1322,6 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_engineering-intern-zurich-91341",
-      "source": "arbeitnow",
-      "title": "Engineering Intern",
-      "company": "The Robotics Company",
-      "location": "Zurich",
-      "url": "https://www.arbeitnow.ch/jobs/companies/the-robotics-company/engineering-intern-zurich-91341",
-      "date_posted": "2026-11-27",
-      "contract_type": "Full Time",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "C++",
-        "PyTorch",
-        "JAX",
-        "ROS/ROS2",
-        "Isaac Sim",
-        "MuJoCo"
-      ],
-      "extraction_error": false,
-      "score": 0.2,
-      "coverage": 0.286,
-      "matched": [
-        "Python",
-        "PyTorch"
-      ],
-      "gaps": [
-        "C++",
-        "JAX",
-        "ROS/ROS2",
-        "Isaac Sim",
-        "MuJoCo"
-      ],
-      "n_required": 7,
-      "weighted_coverage": 0.2,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
       "id": "arbeitnow_wo-stage-economie-data-analyse-onderzoek-naar-omzetverwachting-den-haag-391165",
       "source": "arbeitnow",
       "title": "wo-stage Economie & Data-analyse: onderzoek naar omzetverwachting",
@@ -1403,39 +1434,6 @@
         "Calendly"
       ],
       "n_required": 7,
-      "weighted_coverage": 0.2,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "company_boards_smartrecruiters_Devoteam_744000154641809",
-      "source": "company_boards",
-      "title": "Stage – Développeur Web (ServiceNow) F/H",
-      "company": "Devoteam",
-      "location": "Toulouse, fr",
-      "url": "https://jobs.smartrecruiters.com/Devoteam/744000154641809-stage-developpeur-web-servicenow-f-h",
-      "date_posted": "2026-10-09T10:23:17.465Z",
-      "contract_type": "Internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "JavaScript",
-        "HTML",
-        "CSS"
-      ],
-      "extraction_error": false,
-      "score": 0.2,
-      "coverage": 0.333,
-      "matched": [
-        "JavaScript"
-      ],
-      "gaps": [
-        "HTML",
-        "CSS"
-      ],
-      "n_required": 3,
       "weighted_coverage": 0.2,
       "confidence": 1.0,
       "scorable": true
@@ -1558,6 +1556,68 @@
       ],
       "n_required": 5,
       "weighted_coverage": 0.16,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "source": "arbeitnow",
+      "title": "Stage Développement C++ & Intelligence Artificielle générative",
+      "company": "Sogeclair",
+      "location": "Toulouse, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/sogeclair/stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "date_posted": "2026-11-26",
+      "contract_type": null,
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "C++",
+        "programmation orientée objet",
+        "conception et architecture logicielle",
+        "algorithmes et structures de données",
+        "Git/SVN",
+        "tests unitaires",
+        "Qt",
+        "QGIS",
+        "SIG",
+        "XML/XSD",
+        "GeoPackage/SQLite",
+        "Python",
+        "CI/CD",
+        "Intelligence Artificielle générative",
+        "LLM",
+        "prompt engineering",
+        "analyse statique de code",
+        "conception de systèmes logiciels complexes"
+      ],
+      "extraction_error": false,
+      "score": 0.153,
+      "coverage": 0.235,
+      "matched": [
+        "C++",
+        "Python",
+        "CI/CD",
+        "LLM"
+      ],
+      "gaps": [
+        "programmation orientée objet",
+        "conception et architecture logicielle",
+        "algorithmes et structures de données",
+        "Git/SVN",
+        "tests unitaires",
+        "Qt",
+        "QGIS",
+        "SIG",
+        "XML/XSD",
+        "GeoPackage/SQLite",
+        "Intelligence Artificielle générative",
+        "analyse statique de code",
+        "conception de systèmes logiciels complexes"
+      ],
+      "n_required": 17,
+      "weighted_coverage": 0.153,
       "confidence": 1.0,
       "scorable": true
     },
@@ -1791,64 +1851,49 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
+      "id": "arbeitnow_mechatronics-engineer-intern-automated-uav-calibration-lausanne-315668",
       "source": "arbeitnow",
-      "title": "Stage Développement C++ & Intelligence Artificielle générative",
-      "company": "Sogeclair",
-      "location": "Toulouse, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/sogeclair/stage-developpement-c-intelligence-artificielle-generative-toulouse-370501",
-      "date_posted": "2026-11-26",
-      "contract_type": null,
+      "title": "Mechatronics Engineer Intern - Automated UAV Calibration",
+      "company": "Harmattan Ai",
+      "location": "Lausanne",
+      "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/mechatronics-engineer-intern-automated-uav-calibration-lausanne-315668",
+      "date_posted": "2026-11-24",
+      "contract_type": "Intern",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "C++",
-        "programmation orientée objet",
-        "conception et architecture logicielle",
-        "algorithmes et structures de données",
-        "Git/SVN",
-        "tests unitaires",
-        "Qt",
-        "QGIS",
-        "SIG",
-        "XML/XSD",
-        "GeoPackage/SQLite",
         "Python",
-        "CI/CD",
-        "Intelligence Artificielle générative",
-        "LLM",
-        "prompt engineering",
-        "analyse statique de code",
-        "conception de systèmes logiciels complexes"
+        "C++",
+        "camera models",
+        "IMUs",
+        "mechanical parts design",
+        "test setups",
+        "drone",
+        "Formula Student",
+        "rocketry",
+        "robotics"
       ],
       "extraction_error": false,
-      "score": 0.129,
-      "coverage": 0.176,
+      "score": 0.12,
+      "coverage": 0.2,
       "matched": [
         "Python",
-        "CI/CD",
-        "LLM"
+        "C++"
       ],
       "gaps": [
-        "C++",
-        "programmation orientée objet",
-        "conception et architecture logicielle",
-        "algorithmes et structures de données",
-        "Git/SVN",
-        "tests unitaires",
-        "Qt",
-        "QGIS",
-        "SIG",
-        "XML/XSD",
-        "GeoPackage/SQLite",
-        "Intelligence Artificielle générative",
-        "analyse statique de code",
-        "conception de systèmes logiciels complexes"
+        "camera models",
+        "IMUs",
+        "mechanical parts design",
+        "test setups",
+        "drone",
+        "Formula Student",
+        "rocketry",
+        "robotics"
       ],
-      "n_required": 17,
-      "weighted_coverage": 0.129,
+      "n_required": 10,
+      "weighted_coverage": 0.12,
       "confidence": 1.0,
       "scorable": true
     },
@@ -2308,53 +2353,6 @@
       ],
       "n_required": 17,
       "weighted_coverage": 0.082,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_mechatronics-engineer-intern-automated-uav-calibration-lausanne-315668",
-      "source": "arbeitnow",
-      "title": "Mechatronics Engineer Intern - Automated UAV Calibration",
-      "company": "Harmattan Ai",
-      "location": "Lausanne",
-      "url": "https://www.arbeitnow.ch/jobs/companies/harmattan-ai/mechatronics-engineer-intern-automated-uav-calibration-lausanne-315668",
-      "date_posted": "2026-11-24",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "C++",
-        "camera models",
-        "IMUs",
-        "mechanical parts design",
-        "test setups",
-        "drone",
-        "Formula Student",
-        "rocketry",
-        "robotics"
-      ],
-      "extraction_error": false,
-      "score": 0.08,
-      "coverage": 0.1,
-      "matched": [
-        "Python"
-      ],
-      "gaps": [
-        "C++",
-        "camera models",
-        "IMUs",
-        "mechanical parts design",
-        "test setups",
-        "drone",
-        "Formula Student",
-        "rocketry",
-        "robotics"
-      ],
-      "n_required": 10,
-      "weighted_coverage": 0.08,
       "confidence": 1.0,
       "scorable": true
     },
@@ -3256,10 +3254,6 @@
       "count": 4
     },
     {
-      "skill": "C++",
-      "count": 4
-    },
-    {
       "skill": "Powerpoint",
       "count": 4
     },
@@ -3281,6 +3275,10 @@
     },
     {
       "skill": "Tableau",
+      "count": 3
+    },
+    {
+      "skill": "data quality",
       "count": 3
     }
   ],
@@ -3331,13 +3329,13 @@
       "level": 3
     },
     {
-      "skill": "API REST",
+      "skill": "C++",
       "count": 4,
-      "level": 3
+      "level": 2
     }
   ],
   "n_offers_with_compensation": 31,
-  "n_high_match": 13,
+  "n_high_match": 15,
   "n_unscorable": 3,
   "n_extraction_errors": 0,
   "n_with_experience_stated": 74,
@@ -3349,22 +3347,22 @@
     {
       "from": 0,
       "to": 0.1,
-      "offers": 26
+      "offers": 25
     },
     {
       "from": 0.1,
       "to": 0.2,
-      "offers": 14
+      "offers": 15
     },
     {
       "from": 0.2,
       "to": 0.3,
-      "offers": 17
+      "offers": 16
     },
     {
       "from": 0.3,
       "to": 0.4,
-      "offers": 6
+      "offers": 5
     },
     {
       "from": 0.4,
@@ -3379,12 +3377,12 @@
     {
       "from": 0.6,
       "to": 0.7,
-      "offers": 0
+      "offers": 1
     },
     {
       "from": 0.7,
       "to": 0.8,
-      "offers": 2
+      "offers": 3
     },
     {
       "from": 0.8,
@@ -3399,14 +3397,6 @@
   ],
   "next_skill_to_learn": [
     {
-      "skill": "HTML",
-      "offers_unlocked": 2
-    },
-    {
-      "skill": "CSS",
-      "offers_unlocked": 2
-    },
-    {
       "skill": "Power BI",
       "offers_unlocked": 2
     },
@@ -3415,7 +3405,7 @@
       "offers_unlocked": 2
     },
     {
-      "skill": "OpenTelemetry",
+      "skill": "Kubernetes",
       "offers_unlocked": 1
     },
     {
@@ -3423,19 +3413,27 @@
       "offers_unlocked": 1
     },
     {
-      "skill": "Kubernetes",
-      "offers_unlocked": 1
-    },
-    {
       "skill": "MCP",
       "offers_unlocked": 1
     },
     {
-      "skill": "C++",
+      "skill": "OpenTelemetry",
+      "offers_unlocked": 1
+    },
+    {
+      "skill": "documentation",
       "offers_unlocked": 1
     },
     {
       "skill": "agentic frameworks",
+      "offers_unlocked": 1
+    },
+    {
+      "skill": "testing",
+      "offers_unlocked": 1
+    },
+    {
+      "skill": "AI APIs",
       "offers_unlocked": 1
     }
   ],
