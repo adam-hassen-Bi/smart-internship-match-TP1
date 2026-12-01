@@ -53,7 +53,7 @@ The Muse (404 sur toutes les requêtes) et 43 slugs d'entreprises sans page publ
 
 ## 4. Le KPI de match
 
-Profil mis à jour le 1er décembre (`data/profile/my_skills.csv`) pour refléter mon orientation IA / data science : analyse de données, statistiques (année actuariat à ESPRIT), PyTorch, Jupyter, Spark, pipelines de données, Azure, Excel, et des alias (« AI agents », « prompt engineering », « scikit-learn »…) pour que les mêmes compétences écrites autrement soient reconnues. Résultat : 13 offres au-dessus du seuil au lieu de 6, avec les stages data science et IA en tête.
+Profil mis à jour le 1er décembre (`data/profile/my_skills.csv`) pour refléter mon orientation IA / data science : analyse de données, statistiques (année actuariat à ESPRIT), PyTorch, Jupyter, Spark, pipelines de données, Azure, Excel, et des alias (« AI agents », « prompt engineering », « scikit-learn »…) pour que les mêmes compétences écrites autrement soient reconnues. Le classement ne garde ensuite que ma cible, les stages data / IA : `match_offers.py` filtre sur le titre (data, IA, machine learning, scientist, analyst, NLP, LLM…, sans les postes business). Sur 79 stages tech, 39 sont data / IA, et 9 passent le seuil de 40.
 
 Pour chaque offre, l'IA extrait la liste des compétences demandées. `match_offers.py` les normalise (casse, accents, alias : « ML » = « Machine learning », « nodejs » = « Node.js »…), retire les soft skills, puis compare avec `data/profile/my_skills.csv` (compétence, niveau de 1 à 5, preuve).
 
