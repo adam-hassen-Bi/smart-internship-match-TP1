@@ -173,6 +173,11 @@
   <div class="funnel" id="funnel" aria-label="De toutes les offres lues à mes candidatures"></div>
 </header>
 
+<section class="block" aria-labelledby="h-src">
+  <div class="bh"><div><h2 id="h-src">Les sources de données</h2><p class="q">Des API publiques et gratuites, sans clé, appelées chaque lundi par <code>fetch_offers.py</code>. Chaque source a son format : tout est converti dans un format commun de 13 champs, puis fusionné et dédoublonné par <code>merge_offer_sources.py</code> (clé : titre + entreprise).</p></div></div>
+  <div class="sheet"><table id="srcTable"></table><p class="sub" id="srcFoot" style="margin-top:14px"></p></div>
+</section>
+
 <div class="todo" id="todo" aria-label="Ce que le monitoring me demande de faire"></div>
 
 <section class="block" aria-labelledby="h-list">
@@ -214,11 +219,6 @@
     <div class="sheet"><h3>Chaque passage du monitoring</h3><p class="sub">Les plus récents en haut. En rouge : alerte.</p><div style="overflow-x:auto"><table class="runs" id="runs"></table></div></div>
     <div class="sheet"><h3>La lecture par l’IA</h3><p class="sub" id="exSub"></p><div class="kv" id="exKv"></div></div>
   </div>
-</section>
-
-<section class="block" aria-labelledby="h-src">
-  <div class="bh"><div><h2 id="h-src">Les sources de données</h2><p class="q">Des API publiques et gratuites, sans clé, appelées chaque lundi par <code>fetch_offers.py</code>. Chaque source a son format : tout est converti dans un format commun de 13 champs, puis fusionné et dédoublonné par <code>merge_offer_sources.py</code> (clé : titre + entreprise).</p></div></div>
-  <div class="sheet"><table id="srcTable"></table><p class="sub" id="srcFoot" style="margin-top:14px"></p></div>
 </section>
 
 <footer>
