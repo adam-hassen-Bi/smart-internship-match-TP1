@@ -245,7 +245,7 @@
   Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json'), get('data/extraction_eval.json')]).then(([m, o, log, sh, ev]) => {
     m = m || { offers: [] }; o = o || {}; const runs = (log && log.runs) || [];
     const thr = m.high_match_threshold ?? 0.4;
-    const HIDE = new Set(['vue']);   // compétences que je ne veux pas afficher
+    const HIDE = new Set([]);   // compétences que je ne veux pas afficher
     const keep = arr => (arr || []).filter(g => !HIDE.has(String(g.skill ?? g).toLowerCase()));
     (m.offers || []).forEach(o => { o.gaps = keep(o.gaps); });
     m.top_skill_gaps = keep(m.top_skill_gaps);
@@ -261,10 +261,10 @@
     if (fa) { const days = Math.floor((Date.now() - new Date(fa)) / 864e5); $('fresh').innerHTML = `Offres récupérées le <b>${new Date(fa).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</b>${days > 8 ? ' · <span style="color:var(--pen)">données de plus de 8 jours</span>' : ''}`; }
 
     // ---------- entonnoir
-    const steps = [[scanned, 'offres lues sur 5 sources'], [offers.length, 'stages tech gardés'], [high.length, `valent une candidature (score ≥ ${s100(thr)})`], [nApp, nApp > 1 ? 'candidatures envoyées' : 'candidature envoyée']];
+    const steps = [[scanned, 'offres lues sur 5 sources'], ...(m.n_tech_offers ? [[m.n_tech_offers, 'stages tech']] : []), [offers.length, 'stages data / IA, ma cible'], [high.length, `valent une candidature (score ≥ ${s100(thr)})`], [nApp, nApp > 1 ? 'candidatures envoyées' : 'candidature envoyée']];
     const mx = Math.log10(Math.max(10, scanned));
     $('funnel').innerHTML = steps.map(([n, l], i) => { const w = n > 0 ? Math.max(2, Math.log10(n + 1) / mx * 100) : 0;
-      return `<div class="fr ${i === 3 ? 'last' : ''}"><div class="n num">${fr(n)}</div><div class="row"><div class="bar" style="width:${w * 0.62}%"></div><span class="lab">${l}</span></div></div>`; }).join('');
+      return `<div class="fr ${i === steps.length - 1 ? 'last' : ''}"><div class="n num">${fr(n)}</div><div class="row"><div class="bar" style="width:${w * 0.62}%"></div><span class="lab">${l}</span></div></div>`; }).join('');
 
     // ---------- à faire
     $('todo').innerHTML = (o.checks || []).map(c => { const L = CHECKS[c.id] || [c.label, c.action];

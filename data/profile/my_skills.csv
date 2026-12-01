@@ -29,6 +29,3 @@ Spark,3,PySpark big-data coursework at ESPRIT,pyspark|apache spark
 Data pipelines,4,"scheduled ingestion pipelines on GitHub Actions (stock data, Open-Meteo, GTFS-RT, job boards) feeding dashboards",etl|data pipeline|pipelines de données|data engineering|data ingestion
 Azure,2,Azure coursework at ESPRIT,microsoft azure
 Excel,3,actuarial and finance coursework at ESPRIT,microsoft excel|google sheets
-HTML,4,"web front-ends: Angular at Aman Bank, Next.js projects",html5
-CSS,4,"web front-ends: Angular at Aman Bank, Next.js projects",css3|scss|sass|tailwind|tailwind css
-C++,2,programming coursework at ESPRIT,cpp|c/c++

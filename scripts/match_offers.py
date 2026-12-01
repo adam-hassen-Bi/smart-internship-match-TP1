@@ -24,12 +24,29 @@ and draft_cv.py quotes the evidence of every matched skill.
 import csv
 import json
 import os
+import re
 import time
 
 from skills import NOT_A_SKILL, profile_index, skill_key
 
 MIN_REQUIRED_FOR_FULL_CONFIDENCE = 3
 PRIVATE_FIELDS = {"description", "responsibilities", "experience_required", "compensation_mentioned", "text_hash"}
+# My target: data science / AI internships. Web, embedded or IT-ops internships are
+# tech but not my track, so they are left out of the ranking (counted separately).
+TARGET_RE = re.compile(r"\b(data|donn[ée]es|ai|ia|ki|artificial intelligence|intelligence artificielle|"
+                       r"k[üu]nstliche intelligenz|machine learning|ml|mlops|deep learning|nlp|llm|genai|agentic|"
+                       r"scientist|science|analyst|analyste|analytics|bi|business intelligence|computer vision)\b", re.I)
+BUSINESS_RE = re.compile(r"\b(business development|corporate development|investment|marketing|programmatic|"
+                         r"entrepreneurship|founder)\b", re.I)
+STRONG_DS_RE = re.compile(r"\b(data|scientist|machine learning|ml|mlops|nlp|llm|deep learning|analytics|"
+                          r"computer vision|ai engineer|ai developer)\b", re.I)
+
+
+def is_target(title):
+    title = title or ""
+    return bool(TARGET_RE.search(title)) and (not BUSINESS_RE.search(title) or bool(STRONG_DS_RE.search(title)))
+
+
 HIGH_MATCH_SCORE = 0.4        # "worth applying" threshold, used by the dashboard and the monitor
 SCORE_BINS = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
 
@@ -134,6 +151,7 @@ def build_output(results, profile, meta=None):
         "kpi_definition": "score = (sum of level/5 over matched skills / number of required skills) x min(1, required/3)",
         "high_match_threshold": HIGH_MATCH_SCORE,
         "n_offers": len(results),
+        "n_tech_offers": meta.get("n_tech_offers"),
         "offers": results,
         "top_skill_gaps": [{"skill": gap_names[k], "count": c} for k, c in top_gaps],
         "top_matched_skills": [{"skill": s, "count": c, "level": profile[s]["level"]} for s, c in top_matched],
@@ -155,6 +173,10 @@ def main():
     with open("data/offers/structured_offers.json", encoding="utf-8") as f:
         data = json.load(f)
 
+    n_tech = len(data["offers"])
+    data["offers"] = [o for o in data["offers"] if is_target(o.get("title"))]
+    data["n_tech_offers"] = n_tech
+    print(f"Data / AI internships: {len(data['offers'])} of {n_tech} tech internships")
     results = []
     for offer in data["offers"]:
         m = score_offer(profile, offer.get("required_skills", []))
