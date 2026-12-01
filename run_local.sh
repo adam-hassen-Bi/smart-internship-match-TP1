@@ -26,6 +26,7 @@ fi
 echo; echo "== 2. Merge sources ==";            python3 scripts/merge_offer_sources.py
 echo; echo "== 3. Extract with the local LLM =="; python3 -W ignore scripts/extract_offers.py
 echo; echo "== 4. Match against my profile ==";  python3 scripts/match_offers.py
+echo; echo "== 4b. Automatic check of the extraction =="; python3 scripts/evaluate_extraction.py
 echo; echo "== 5. Outcomes and monitoring ==";   python3 scripts/monitor.py
 
 if [[ " $* " == *" --drafts "* ]]; then

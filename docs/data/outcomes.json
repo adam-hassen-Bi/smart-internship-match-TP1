@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:13:04Z",
+  "generated_at": "2026-12-01T06:29:27Z",
   "n_applications": 1,
   "by_status": {
     "sent": 1,
@@ -26,7 +26,7 @@
   "checks": [
     {
       "id": "stale",
-      "label": "Applications with no answer after 10 days (from my last local run)",
+      "label": "Applications with no answer after 10 days",
       "value": 0,
       "alert": false,
       "action": "Send a follow-up e-mail"
@@ -34,21 +34,21 @@
     {
       "id": "freshness",
       "label": "Days since the last fetch",
-      "value": 0,
+      "value": 1,
       "alert": false,
       "action": "Check the weekly workflow in the Actions tab, then the failing source"
     },
     {
       "id": "new_match",
       "label": "New high-match offers since the previous check",
-      "value": 2,
+      "value": 7,
       "alert": false,
       "action": "Widen the keywords or the region"
     },
     {
       "id": "backlog",
-      "label": "High-match offers not applied to yet (from my last local run)",
-      "value": 5,
+      "label": "High-match offers not applied to yet",
+      "value": 12,
       "alert": true,
       "action": "Review them in the ranking"
     }
@@ -64,5 +64,5 @@
       "possible_omission": 1
     }
   },
-  "applications_from": "2026-11-30T09:22:28Z"
+  "applications_from": "2026-12-01T06:29:27Z"
 }

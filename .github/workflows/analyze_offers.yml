@@ -51,12 +51,13 @@ jobs:
           key: extractions-${{ github.run_id }}
           restore-keys: extractions-
 
-      - name: Fetch, merge, extract, match, monitor
+      - name: Fetch, merge, extract, match, evaluate, monitor
         run: |
           python scripts/fetch_offers.py
           python scripts/merge_offer_sources.py
           python -W ignore scripts/extract_offers.py
           python scripts/match_offers.py
+          python scripts/evaluate_extraction.py
           python scripts/monitor.py
 
       - name: Cover-letter drafts for the top 3

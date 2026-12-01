@@ -23,6 +23,7 @@ Le dashboard aide à décider, il ne décide pas à ma place. L'IA ne sert qu'à
 | Fusion | `merge_offer_sources.py` | Actions / local | rien |
 | Structuration (LLM) | `extract_offers.py` | Actions (`qwen3:4b`) / local (`qwen3:8b`) | rien |
 | KPI de match | `match_offers.py` | Actions / local | `docs/data/matches.json`, sans le texte des offres |
+| Évaluation automatique du LLM | `evaluate_extraction.py` | Actions / local | `docs/data/extraction_eval.json`, agrégats seulement |
 | Brouillons de lettre | `draft_cv.py` | Actions / local | rien (artefact privé 3 jours, ou disque local) |
 | Monitoring | `monitor.py` | Actions / local | agrégats seulement |
 
@@ -51,6 +52,8 @@ Les filtres : un mot de stage dans le titre ou le type de contrat (stage, intern
 The Muse (404 sur toutes les requêtes) et 43 slugs d'entreprises sans page publique ont été retirés. JobSpy (Indeed, ZipRecruiter) reste optionnel et local : c'est du scraping, interdit par leurs conditions d'utilisation, donc jamais publié.
 
 ## 4. Le KPI de match
+
+Profil mis à jour le 1er décembre (`data/profile/my_skills.csv`) pour refléter mon orientation IA / data science : analyse de données, statistiques (année actuariat à ESPRIT), PyTorch, Jupyter, Spark, pipelines de données, Azure, Excel, et des alias (« AI agents », « prompt engineering », « scikit-learn »…) pour que les mêmes compétences écrites autrement soient reconnues. Résultat : 13 offres au-dessus du seuil au lieu de 6, avec les stages data science et IA en tête.
 
 Pour chaque offre, l'IA extrait la liste des compétences demandées. `match_offers.py` les normalise (casse, accents, alias : « ML » = « Machine learning », « nodejs » = « Node.js »…), retire les soft skills, puis compare avec `data/profile/my_skills.csv` (compétence, niveau de 1 à 5, preuve).
 
@@ -87,6 +90,21 @@ Une page en français, quatre blocs, dans l'ordre où je les utilise. Pour chaqu
 Les trois catégories de KPI demandées sont couvertes : santé du pipeline (offres par source, erreurs d'extraction, taux d'erreur mesuré à la relecture), efficacité de la recherche (distribution des scores, manques, compétence à apprendre), résultats (statuts, taux de réponse, rythme).
 
 ## 6. Critique de l'IA
+
+### Mesures automatiques (toutes les compétences extraites)
+
+`evaluate_extraction.py` mesure deux choses sur toutes les sorties du modèle, sans relecture :
+
+| Métrique | Calcul | Résultat (`qwen3:8b`, 79 offres) |
+|---|---|---|
+| Ancrage | compétences extraites retrouvées dans le texte de l'offre ÷ compétences extraites | **99,7 %** (583 / 585) |
+| Rappel | compétences d'une liste de référence (42 compétences tech courantes) écrites dans l'offre ET ressorties par le modèle ÷ celles écrites dans l'offre | **82,4 %** (150 / 182) |
+
+L'ancrage dit que le modèle n'invente pas de compétences. Le rappel dit qu'il en oublie environ une sur cinq, surtout « machine learning » (8 fois), « LLM » (4) et « AWS » (3). Le rappel est une approximation : un mot de la liste peut être écrit dans l'offre sans être exigé (« notre infra tourne sur AWS »).
+
+Ce que ces deux mesures ne voient pas : un mot bien présent dans l'offre mais qui n'est pas une exigence. Pour ça, il faut lire le contexte, c'est le contrôle ci-dessous.
+
+### Erreurs de contexte (contrôle)
 
 J'ai relu les extractions du premier run (`qwen3:4b`) et noté chaque erreur dans `data/quality/critique_log.csv`. Le dashboard calcule le taux d'erreur à partir de ce fichier.
 

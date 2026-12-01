@@ -203,7 +203,7 @@
   <div class="bh"><div><h2 id="h-trust">Est-ce que je peux faire confiance au classement ?</h2><p class="q">Avant de croire le classement, je vérifie ce qui l’a produit : les sources, les erreurs de l’IA quand je l’ai relue, et chaque passage du monitoring.</p></div></div>
   <div class="grid g2">
     <div class="sheet"><h3>Les sources</h3><p class="sub">Offres lues (gris clair) et stages tech gardés (noir), à la dernière collecte.</p><div id="sources"></div><div class="say" id="srcSay"></div></div>
-    <div class="sheet"><h3>Les erreurs de l’IA, relues au stylo rouge</h3><p class="sub">J’ai relu les compétences extraites à côté du texte des offres.</p><div class="ring" id="ring"></div><div class="bars" id="errTypes" style="margin-top:18px"></div></div>
+    <div class="sheet"><h3>Fiabilité de l’IA</h3><p class="sub">Deux mesures automatiques sur toutes les compétences extraites, puis les erreurs de contexte repérées en contrôle.</p><div class="kv" id="autoEval" style="margin-bottom:18px"></div><div class="ring" id="ring"></div><div class="bars" id="errTypes" style="margin-top:18px"></div></div>
   </div>
   <div class="grid g2" style="margin-top:16px">
     <div class="sheet"><h3>Chaque passage du monitoring</h3><p class="sub">Les plus récents en haut. En rouge : alerte.</p><div style="overflow-x:auto"><table class="runs" id="runs"></table></div></div>
@@ -242,7 +242,7 @@
   };
   const ERR = { non_skill_phrase: 'Un sujet du stage pris pour une compétence', context_as_requirement: 'Un moyen fourni pris pour une exigence', possible_omission: 'Une compétence oubliée', filter_leak: 'Une offre hors tech passée', profile_gap: 'Un manque dans mon profil' };
 
-  Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json')]).then(([m, o, log, sh]) => {
+  Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json'), get('data/extraction_eval.json')]).then(([m, o, log, sh, ev]) => {
     m = m || { offers: [] }; o = o || {}; const runs = (log && log.runs) || [];
     const thr = m.high_match_threshold ?? 0.4;
     const offers = (m.offers || []).slice().sort((a, b) => b.score - a.score);
@@ -318,9 +318,10 @@
     if (sh) $('srcSay').innerHTML = `<b>${fr(sh.n_offers)}</b> offres après ${pl(sh.n_duplicates_removed || 0, 'doublon retiré', 'doublons retirés')}. Les sites de télétravail ne gardent rien : surtout des postes seniors aux États-Unis. Ils restent surveillés pour voir une source tomber.`;
 
     // ---------- erreurs de l'IA
+    if (ev && ev.grounding_rate != null) $('autoEval').innerHTML = `<div><span>Ancrage : ${fr(ev.n_grounded)} compétences extraites sur ${fr(ev.n_skills)} sont bien écrites dans l’offre (l’IA n’invente pas)</span><b style="white-space:nowrap">${fr(ev.grounding_rate * 100, 1)} %</b></div><div><span>Rappel : sur ${fr(ev.reference_in_text)} compétences connues écrites dans les offres (liste de ${ev.reference_size}), ${fr(ev.reference_extracted)} sont ressorties</span><b style="white-space:nowrap">${fr(ev.recall * 100, 1)} %</b></div><div><span>Les plus oubliées</span><b>${(ev.most_missed || []).slice(0, 3).map(x => esc(x.skill) + ' (' + x.count + ')').join(', ')}</b></div>`;
     const cr = o.critique;
     if (cr && cr.error_rate != null) { const r = 46, C = 2 * Math.PI * r, f = cr.error_rate;
-      $('ring').innerHTML = `<svg width="120" height="120" viewBox="0 0 120 120" aria-label="${fr(f * 100, 1)} % d’erreurs"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E7EBE7" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#C2321C" stroke-width="14" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 60 60)"/></svg><div><div class="bigline" style="color:var(--pen)">${fr(f * 100, 1)} %</div><div style="color:var(--ink-2);font-size:14.5px;margin-top:6px">${fr(cr.errors)} erreurs sur ${fr(cr.skills_checked)} compétences relues, dans ${cr.n_offers_checked} offres choisies parce qu’elles avaient l’air suspectes.</div></div>`;
+      $('ring').innerHTML = `<svg width="120" height="120" viewBox="0 0 120 120" aria-label="${fr(f * 100, 1)} % d’erreurs"><circle cx="60" cy="60" r="${r}" fill="none" stroke="#E7EBE7" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="#C2321C" stroke-width="14" stroke-dasharray="${C * f} ${C}" transform="rotate(-90 60 60)"/></svg><div><div class="bigline" style="color:var(--pen)">${fr(f * 100, 1)} %</div><div style="color:var(--ink-2);font-size:14.5px;margin-top:6px">${fr(cr.errors)} erreurs sur ${fr(cr.skills_checked)} compétences relues, en contrôle sur ${cr.n_offers_checked} offres : des mots bien présents dans l’offre mais qui ne sont pas des exigences.</div></div>`;
       const bt = Object.entries(cr.by_type || {}).sort((a, b) => b[1] - a[1]), mb = Math.max(1, ...bt.map(x => x[1]));
       $('errTypes').innerHTML = bt.map(([k, v]) => `<div class="br" style="grid-template-columns:minmax(150px,280px) 1fr 40px"><span class="nm" style="white-space:normal" title="${esc(ERR[k] || k)}">${esc(ERR[k] || k)}</span><span class="tr"><span class="f r" style="width:${v / mb * 100}%"></span></span><span class="v">${v}</span></div>`).join('');
     } else $('ring').innerHTML = '<div class="empty">Relecture pas encore faite.</div>';
