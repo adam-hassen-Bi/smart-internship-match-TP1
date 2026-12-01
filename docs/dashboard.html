@@ -196,7 +196,7 @@
 </section>
 
 <section class="block" aria-labelledby="h-app">
-  <div class="bh"><div><h2 id="h-app">Mes candidatures</h2><p class="q">Un tableau de suivi que je remplis moi-même, sans IA. Seuls les totaux sont publiés : le nom des entreprises reste sur mon ordinateur.</p></div></div>
+  <div class="bh"><div><h2 id="h-app">Mes candidatures</h2><p class="q">Quand je postule, je clique sur « J’ai postulé » dans la shortlist et un workflow l’enregistre. Les réponses (entretien, refus) restent dans mon suivi privé, sur mon ordinateur.</p></div></div>
   <div class="grid g3">
     <div class="sheet"><h3>Envoyées</h3><p class="sub">depuis le début du suivi</p><div class="bigline num" id="nApp">0</div><div class="status" id="statusBar"></div><div class="legend" id="statusLeg"></div></div>
     <div class="sheet"><h3>Les réponses</h3><p class="sub">Le taux de réponse compte plus que le volume.</p><div class="kv" id="appKv"></div></div>
@@ -214,6 +214,11 @@
     <div class="sheet"><h3>Chaque passage du monitoring</h3><p class="sub">Les plus récents en haut. En rouge : alerte.</p><div style="overflow-x:auto"><table class="runs" id="runs"></table></div></div>
     <div class="sheet"><h3>La lecture par l’IA</h3><p class="sub" id="exSub"></p><div class="kv" id="exKv"></div></div>
   </div>
+</section>
+
+<section class="block" aria-labelledby="h-src">
+  <div class="bh"><div><h2 id="h-src">Les sources de données</h2><p class="q">Des API publiques et gratuites, sans clé, appelées chaque lundi par <code>fetch_offers.py</code>. Chaque source a son format : tout est converti dans un format commun de 13 champs, puis fusionné et dédoublonné par <code>merge_offer_sources.py</code> (clé : titre + entreprise).</p></div></div>
+  <div class="sheet"><table id="srcTable"></table><p class="sub" id="srcFoot" style="margin-top:14px"></p></div>
 </section>
 
 <footer>
@@ -329,6 +334,21 @@
     const S = Object.entries(src), ms = Math.max(1, ...S.map(([, v]) => v.n_scanned || 0));
     $('sources').innerHTML = S.length ? S.sort((a, b) => b[1].n_scanned - a[1].n_scanned).map(([k, v]) => `<div class="src"><span><span class="okdot ${v.ok ? '' : 'down'}" title="${v.ok ? 'répond' : 'en panne'}"></span>${esc(SRC[k] || v.attribution)}</span><span class="tr"><span class="scan" style="width:${v.n_scanned / ms * 100}%"></span><span class="kept" style="width:${Math.max(v.n_kept ? .8 : 0, v.n_kept / ms * 100)}%"></span></span><span class="v"><b>${fr(v.n_kept)}</b> / ${fr(v.n_scanned)}</span></div>`).join('') : '<div class="empty">Pas encore de collecte.</div>';
     if (sh) $('srcSay').innerHTML = `<b>${fr(sh.n_offers)}</b> offres après ${pl(sh.n_duplicates_removed || 0, 'doublon retiré', 'doublons retirés')}. Les sites de télétravail ne gardent rien : surtout des postes seniors aux États-Unis. Ils restent surveillés pour voir une source tomber.`;
+
+    // ---------- sources (fin de page)
+    const SRCINFO = {
+      arbeitnow: ['Arbeitnow', 'Site d’offres européen (surtout Allemagne)', 'arbeitnow.com/api/job-board-api', 'https://www.arbeitnow.com'],
+      company_boards: ['Pages carrières de 22 entreprises', 'Greenhouse : Datadog, Dataiku, Mirakl, Algolia · Lever : Ekimetrics, Malt, Contentsquare, Swile, Qonto · Ashby : Alan, Ledger, Pennylane, Dust, Owkin, Photoroom, Poolside · SmartRecruiters : Ubisoft, Devoteam, Capgemini, Sopra Steria, Thales, Atos', 'API Greenhouse, Lever, Ashby, SmartRecruiters', null],
+      jobicy: ['Jobicy', 'Offres en télétravail', 'jobicy.com/api/v2/remote-jobs', 'https://jobicy.com'],
+      remoteok: ['Remote OK', 'Offres en télétravail', 'remoteok.com/api', 'https://remoteok.com'],
+      remotive: ['Remotive', 'Offres en télétravail', 'remotive.com/api/remote-jobs', 'https://remotive.com'],
+    };
+    const srcRows = Object.entries(src).sort((a, b) => (b[1].n_scanned || 0) - (a[1].n_scanned || 0));
+    $('srcTable').innerHTML = `<thead><tr><th>Source</th><th>Ce que c’est</th><th>Adresse appelée</th><th class="r">Lues</th><th class="r">Gardées</th><th>État</th></tr></thead><tbody>` +
+      srcRows.map(([k, v]) => { const I = SRCINFO[k] || [k, '', '', null];
+        return `<tr><td><b>${I[3] ? `<a href="${I[3]}" target="_blank" rel="noopener">${I[0]}</a>` : I[0]}</b></td><td style="color:var(--ink-2)">${I[1]}</td><td><code style="font-size:12.5px">${I[2]}</code></td><td class="r num">${fr(v.n_scanned || 0)}</td><td class="r num"><b>${fr(v.n_kept || 0)}</b></td><td>${v.ok ? '<span style="color:var(--moss);font-weight:700">OK</span>' : '<span style="color:var(--pen);font-weight:700">En panne</span>'}</td></tr>`; }).join('') +
+      `<tr><td colspan="3"><b>Total</b></td><td class="r num"><b>${fr(scanned)}</b></td><td class="r num"><b>${fr(srcRows.reduce((s, [, v]) => s + (v.n_kept || 0), 0))}</b></td><td></td></tr></tbody>`;
+    if (sh) $('srcFoot').innerHTML = `Après fusion : <b>${fr(sh.n_offers)}</b> stages tech uniques (${pl(sh.n_duplicates_removed || 0, 'doublon retiré', 'doublons retirés')}), dont <b>${fr(offers.length)}</b> stages data / IA. Dernière collecte le ${new Date(sh.fetched_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}. L’API France Travail, prévue par le sujet, n’était pas accessible.`;
 
     // ---------- erreurs de l'IA
     if (ev && ev.grounding_rate != null) $('autoEval').innerHTML = `<div><span>Ancrage : ${fr(ev.n_grounded)} compétences extraites sur ${fr(ev.n_skills)} sont bien écrites dans l’offre (l’IA n’invente pas)</span><b style="white-space:nowrap">${fr(ev.grounding_rate * 100, 1)} %</b></div><div><span>Rappel : sur ${fr(ev.reference_in_text)} compétences connues écrites dans les offres (liste de ${ev.reference_size}), ${fr(ev.reference_extracted)} sont ressorties</span><b style="white-space:nowrap">${fr(ev.recall * 100, 1)} %</b></div><div><span>Les plus oubliées</span><b>${(ev.most_missed || []).slice(0, 3).map(x => esc(x.skill) + ' (' + x.count + ')').join(', ')}</b></div>`;
