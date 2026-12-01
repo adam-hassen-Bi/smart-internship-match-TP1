@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:05:17Z",
+  "generated_at": "2026-12-01T09:09:54Z",
   "n_applications": 1,
   "by_status": {
     "sent": 1,
@@ -64,5 +64,8 @@
       "possible_omission": 1
     }
   },
-  "applications_from": "2026-12-01T09:05:17Z"
+  "applied_ids": [
+    "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959"
+  ],
+  "applications_from": "2026-12-01T09:09:54Z"
 }

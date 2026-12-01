@@ -30,6 +30,8 @@ from datetime import date, datetime
 
 TRACKER = "data/tracker/applications.csv"
 TEMPLATE = "data/tracker/applications.template.csv"
+# Offers I marked with the dashboard button "J'ai postulé" (public: date, id, company, title).
+APPLIED = "data/tracker/applied.csv"
 MATCHES = "docs/data/matches.json"
 OUTCOMES = "docs/data/outcomes.json"
 LOG = "docs/data/monitoring_log.json"
@@ -63,11 +65,20 @@ def parse_date(s):
 
 
 def load_tracker():
-    if not os.path.exists(TRACKER):
-        print(f"{TRACKER} not found -- copy {TEMPLATE} to it and fill it in. Outcome KPIs will be empty.")
-        return []
-    with open(TRACKER, encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
+    rows = []
+    if os.path.exists(TRACKER):
+        with open(TRACKER, encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+    # Applications recorded with the dashboard button: added as "sent" unless my
+    # private tracker already has them (with a more precise status).
+    known = {(r.get("offer_id") or "").strip() for r in rows}
+    if os.path.exists(APPLIED):
+        with open(APPLIED, encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r.get("offer_id") and r["offer_id"].strip() not in known:
+                    rows.append({**r, "status": "sent", "country": ""})
+    if not rows:
+        print(f"No application yet ({TRACKER} or {APPLIED}). Outcome KPIs will be empty.")
     apps = []
     for r in rows:
         d = parse_date(r.get("date_applied"))
@@ -163,7 +174,7 @@ def main():
     # than publishing "0 applications", keep the counts from my last local run and
     # mark the two checks that need the tracker as coming from that run.
     old = load_json(OUTCOMES, {})
-    tracker_here = os.path.exists(TRACKER)
+    tracker_here = os.path.exists(TRACKER) or os.path.exists(APPLIED)
     if not tracker_here and old.get("n_applications"):
         prev_checks = {c["id"]: c for c in old.get("checks", [])}
         for c in checks:
@@ -184,6 +195,7 @@ def main():
         "stale_days": STALE_DAYS,
         "checks": checks,
         "critique": load_critique(),
+        "applied_ids": sorted(i for i in applied_ids if i),
     }
     if not tracker_here and old.get("n_applications"):
         for k in ("n_applications", "by_status", "response_rate", "positive_rate", "median_days_to_answer",
@@ -196,6 +208,18 @@ def main():
     with open(OUTCOMES, "w", encoding="utf-8") as f:
         json.dump(outcomes, f, indent=2, ensure_ascii=False)
 
+    if os.environ.get("MONITOR_NO_LOG"):
+        # Run from the "J'ai postulé" button: only the application counts changed.
+        # Keep the "new offers" check of the last real run and do not log a run.
+        prev_new = {c["id"]: c for c in old.get("checks", [])}.get("new_match")
+        if prev_new:
+            for c in outcomes["checks"]:
+                if c["id"] == "new_match":
+                    c.update({k: prev_new[k] for k in ("value", "alert")})
+            with open(OUTCOMES, "w", encoding="utf-8") as f:
+                json.dump(outcomes, f, indent=2, ensure_ascii=False)
+        print(f"Wrote {OUTCOMES} (no monitoring run logged)")
+        return
     log["runs"].append({
         "run_at": outcomes["generated_at"],
         "n_applications": outcomes["n_applications"],

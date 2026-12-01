@@ -171,6 +171,10 @@ Ce que le run 2 a montré : new_match ne tombe pas à zéro (2 nouvelles offres 
 
 Ce que le run 3 a montré : new_match passe en alerte pour la première fois (0 nouvelle offre au-dessus du seuil). Mais en regardant de près, ce n'est pas le marché qui s'est tari : le run 3 utilise l'autre modèle, qui fait des listes plus longues et baisse les scores (voir section 6). Le check a donc attrapé un changement de modèle, pas un changement du marché. Leçon : le monitoring doit noter le modèle avec chaque run pour qu'on puisse comparer les runs entre eux. C'est fait : `monitor.py` enregistre maintenant le modèle à chaque run, et j'ai complété les trois runs déjà dans le journal.
 
+### Bouton « J'ai postulé »
+
+Chaque offre du dashboard a un bouton « J'ai postulé ». Il ouvre une issue GitHub pré-remplie (`Postulé : <id de l'offre>`) ; je clique sur « Create ». Le workflow `record_application.yml` (déclenché à l'ouverture d'une issue, seulement si c'est moi qui l'ouvre) ajoute l'offre à `data/tracker/applied.csv` avec la date, relance le calcul des candidatures (`monitor.py`, sans compter un nouveau passage du monitoring), publie, puis ferme l'issue. Le dashboard affiche alors « Postulé ✓ ». Choix assumé : les offres où je postule deviennent visibles dans le dépôt. Les statuts (entretien, refus) restent dans mon suivi privé `applications.csv` sur mon Mac.
+
 ## 8. Données personnelles
 
 - Seuls sont publiés : les offres des sources publiables (titre, entreprise, lien, compétences, score), sans leur texte, et des agrégats.

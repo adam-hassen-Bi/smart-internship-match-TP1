@@ -88,10 +88,15 @@
   .chip.g { background: transparent; border: 1.5px solid var(--pen); color: var(--pen); padding: 1px 8px; }
   .go { font-weight: 700; font-size: 14.5px; text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 16px; white-space: nowrap; }
   .go:hover { background: var(--ink); color: var(--sheet); }
+  .acts { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+  .acts .go { text-align: center; }
+  .go.ap { border-color: var(--moss); color: var(--moss); }
+  .go.ap:hover { background: var(--moss); color: #fff; }
+  .did { font-weight: 700; font-size: 14px; color: var(--moss); white-space: nowrap; text-align: center; }
   .applied { font-size: 12.5px; font-weight: 700; color: var(--moss); background: var(--moss-soft); border-radius: 999px; padding: 2px 9px; margin-left: 8px; vertical-align: 2px; }
   .cutline { display: flex; align-items: center; gap: 12px; padding: 8px 22px; color: var(--pen); font-weight: 700; font-size: 13.5px; }
   .cutline::before, .cutline::after { content: ""; flex: 1; border-top: 2px dashed var(--pen); }
-  @media (max-width: 640px) { .of { grid-template-columns: 70px minmax(0, 1fr); } .of .go { grid-column: 2; justify-self: start; } .of .sc { font-size: 30px; } }
+  @media (max-width: 640px) { .of { grid-template-columns: 70px minmax(0, 1fr); } .of .acts { grid-column: 2; flex-direction: row; justify-self: start; } .of .sc { font-size: 30px; } }
   details.all { margin-top: 14px; }
   details.all summary { cursor: pointer; font-weight: 700; display: inline-block; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 999px; list-style: none; }
   details.all summary::-webkit-details-marker { display: none; }
@@ -273,6 +278,10 @@
     // ---------- shortlist
     const chips = (a, cls, n) => (a || []).slice(0, n).map(s => `<span class="chip ${cls}">${esc(s)}</span>`).join('') + ((a || []).length > n ? `<span style="color:var(--ink-3)">+${a.length - n}</span>` : '');
     const place = x => [x.company, (x.location || '').split(',')[0], SRC[x.source] || x.source].filter(Boolean).map(esc).join(' · ');
+    const REPO = 'https://github.com/adam-hassen-Bi/smart-internship-match-TP1';
+    const done = new Set(o.applied_ids || []);
+    const applyBtn = x => done.has(x.id) ? '<span class="did">Postulé ✓</span>'
+      : `<a class="go ap" href="${REPO}/issues/new?title=${encodeURIComponent('Postulé : ' + x.id)}&body=${encodeURIComponent('Cliquer sur « Create » pour enregistrer la candidature : ' + x.title + ' (' + (x.company || '') + ').')}" target="_blank" rel="noopener">J’ai postulé</a>`;
     const top = offers.slice(0, Math.max(8, high.length + 2));
     let cutDone = false;
     $('short').innerHTML = top.length ? top.map(x => { const pass = x.score >= thr; let cut = '';
@@ -280,12 +289,12 @@
       return cut + `<div class="of ${pass ? 'pass' : ''}"><div class="sc num">${s100(x.score)}<small>/ 100</small></div>
         <div><div class="tt">${esc(x.title)}${x.is_apprenticeship ? ' <span class="chip">alternance</span>' : ''}</div><div class="co">${place(x)}</div>
         <div class="ch">${(x.matched || []).length ? `<span class="lab">J’ai</span>${chips(x.matched, 'm', 6)}` : ''}${(x.gaps || []).length ? `<span class="lab gap">Manque</span>${chips(x.gaps, 'g', 4)}` : '<span class="lab gap" style="color:var(--moss)">Rien ne manque</span>'}</div></div>
-        ${x.url ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Voir l’offre</a>` : '<span></span>'}</div>`; }).join('')
+        <div class="acts">${x.url ? `<a class="go" href="${esc(x.url)}" target="_blank" rel="noopener">Voir l’offre</a>` : ''}${applyBtn(x)}</div></div>`; }).join('')
       : '<div class="empty">Pas encore d’offres : lancer le workflow « Analyze offers ».</div>';
     $('allSum').textContent = `Voir toutes les offres (${offers.length})`;
     const renderAll = q => { q = (q || '').toLowerCase().trim();
       const rows = offers.filter(x => !q || [x.title, x.company, x.location, ...(x.matched || []), ...(x.gaps || [])].join(' ').toLowerCase().includes(q));
-      $('all').innerHTML = `<thead><tr><th class="r">Score</th><th>Offre</th><th class="r">J’ai</th><th>Il me manque</th><th></th></tr></thead><tbody>` + (rows.length ? rows.map(x => `<tr class="${x.score >= thr ? 'pass' : ''}"><td class="r num">${s100(x.score)}</td><td><b>${esc(x.title)}</b><br><span style="color:var(--ink-3)">${place(x)}</span></td><td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '—'}</td><td>${chips(x.gaps, 'g', 4)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Aucune offre ne correspond.</div></td></tr>') + '</tbody>'; };
+      $('all').innerHTML = `<thead><tr><th class="r">Score</th><th>Offre</th><th class="r">J’ai</th><th>Il me manque</th><th></th></tr></thead><tbody>` + (rows.length ? rows.map(x => `<tr class="${x.score >= thr ? 'pass' : ''}"><td class="r num">${s100(x.score)}</td><td><b>${esc(x.title)}</b><br><span style="color:var(--ink-3)">${place(x)}</span></td><td class="r num">${x.scorable ? `${(x.matched || []).length}/${x.n_required}` : '—'}</td><td>${chips(x.gaps, 'g', 4)}</td><td>${x.url ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}${done.has(x.id) ? '<br><span class="did">Postulé ✓</span>' : ''}</td></tr>`).join('') : '<tr><td colspan="5"><div class="empty">Aucune offre ne correspond.</div></td></tr>') + '</tbody>'; };
     $('q').addEventListener('input', e => renderAll(e.target.value)); renderAll('');
 
     // ---------- histogramme
