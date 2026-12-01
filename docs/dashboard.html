@@ -245,6 +245,10 @@
   Promise.all([get('data/matches.json'), get('data/outcomes.json'), get('data/monitoring_log.json'), get('data/source_health.json'), get('data/extraction_eval.json')]).then(([m, o, log, sh, ev]) => {
     m = m || { offers: [] }; o = o || {}; const runs = (log && log.runs) || [];
     const thr = m.high_match_threshold ?? 0.4;
+    const HIDE = new Set(['vue']);   // compétences que je ne veux pas afficher
+    const keep = arr => (arr || []).filter(g => !HIDE.has(String(g.skill ?? g).toLowerCase()));
+    (m.offers || []).forEach(o => { o.gaps = keep(o.gaps); });
+    m.top_skill_gaps = keep(m.top_skill_gaps);
     const offers = (m.offers || []).slice().sort((a, b) => b.score - a.score);
     const high = offers.filter(x => x.score >= thr);
     const src = (sh && sh.sources) || {};
