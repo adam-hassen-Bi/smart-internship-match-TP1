@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:09:54Z",
+  "generated_at": "2026-12-07T23:16:15Z",
   "n_applications": 1,
   "by_status": {
     "sent": 1,
@@ -14,7 +14,7 @@
   "median_days_to_answer": null,
   "n_answers_with_date": 0,
   "by_country": {
-    "Netherlands": 1
+    "France": 1
   },
   "by_week": [
     {
@@ -34,21 +34,21 @@
     {
       "id": "freshness",
       "label": "Days since the last fetch",
-      "value": 1,
+      "value": 0,
       "alert": false,
       "action": "Check the weekly workflow in the Actions tab, then the failing source"
     },
     {
       "id": "new_match",
       "label": "New high-match offers since the previous check",
-      "value": 6,
+      "value": 4,
       "alert": false,
       "action": "Widen the keywords or the region"
     },
     {
       "id": "backlog",
       "label": "High-match offers not applied to yet",
-      "value": 8,
+      "value": 4,
       "alert": true,
       "action": "Review them in the ranking"
     }
@@ -67,5 +67,5 @@
   "applied_ids": [
     "arbeitnow_it-internship-fullstack-engineer-agentic-ai-in-billing-rotterdam-256959"
   ],
-  "applications_from": "2026-12-01T09:09:54Z"
+  "applications_from": "2026-12-07T23:16:15Z"
 }

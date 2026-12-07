@@ -201,6 +201,36 @@
         "arbeitnow_stagiaire-data-analyst-referentiel-finess-h-f-paris-301457",
         "arbeitnow_working-student-data-ai-cologne-397080"
       ]
+    },
+    {
+      "run_at": "2026-12-07T23:16:15Z",
+      "n_applications": 1,
+      "n_offers": 30,
+      "model": "qwen3:4b",
+      "checks": {
+        "stale": {
+          "value": 0,
+          "alert": false
+        },
+        "freshness": {
+          "value": 0,
+          "alert": false
+        },
+        "new_match": {
+          "value": 4,
+          "alert": false
+        },
+        "backlog": {
+          "value": 4,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_ml-engineering-intern-llm-research-development-amsterdam-119069",
+        "arbeitnow_stage-en-communication-insights-analyst-social-listening-paris-paris-120142",
+        "arbeitnow_stagiaire-data-analyst-reporting-automatisation-h-f-paris-104423",
+        "arbeitnow_werkstudentin-ai-workflow-architect-i-hybrid-cologne-485516"
+      ]
     }
   ]
 }
