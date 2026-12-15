@@ -1,22 +1,22 @@
 {
-  "fetched_at": "2026-12-07T22:07:38Z",
-  "n_offers": 55,
-  "n_duplicates_removed": 3,
+  "fetched_at": "2026-12-15T03:13:11Z",
+  "n_offers": 66,
+  "n_duplicates_removed": 0,
   "sources": {
     "arbeitnow": {
       "ok": true,
-      "n_scanned": 2816,
-      "n_kept": 50,
-      "seconds": 12.2,
+      "n_scanned": 2663,
+      "n_kept": 59,
+      "seconds": 12.0,
       "publishable": true,
       "attribution": "Arbeitnow",
       "home": "https://www.arbeitnow.com"
     },
     "remotive": {
       "ok": true,
-      "n_scanned": 28,
+      "n_scanned": 24,
       "n_kept": 0,
-      "seconds": 0.1,
+      "seconds": 0.2,
       "publishable": false,
       "attribution": "Remotive",
       "home": "https://remotive.com"
@@ -25,23 +25,23 @@
       "ok": true,
       "n_scanned": 300,
       "n_kept": 0,
-      "seconds": 3.7,
+      "seconds": 4.1,
       "publishable": true,
       "attribution": "Jobicy",
       "home": "https://jobicy.com"
     },
     "company_boards": {
       "ok": true,
-      "n_scanned": 1008,
-      "n_kept": 8,
-      "seconds": 8.5,
+      "n_scanned": 1014,
+      "n_kept": 7,
+      "seconds": 6.7,
       "publishable": true,
       "attribution": "Company career sites",
       "home": null
     },
     "remoteok": {
       "ok": true,
-      "n_scanned": 99,
+      "n_scanned": 100,
       "n_kept": 0,
       "seconds": 0.5,
       "publishable": true,
