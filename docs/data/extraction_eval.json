@@ -1,34 +1,34 @@
 {
   "model": "qwen3:4b",
-  "generated_at": "2026-12-07T23:16:15Z",
-  "n_offers": 55,
-  "n_skills": 375,
-  "n_grounded": 362,
-  "grounding_rate": 0.965,
+  "generated_at": "2026-12-15T06:54:01Z",
+  "n_offers": 69,
+  "n_skills": 495,
+  "n_grounded": 480,
+  "grounding_rate": 0.97,
   "reference_size": 42,
-  "reference_in_text": 107,
-  "reference_extracted": 86,
-  "recall": 0.804,
+  "reference_in_text": 154,
+  "reference_extracted": 125,
+  "recall": 0.812,
   "most_missed": [
     {
+      "skill": "excel",
+      "count": 4
+    },
+    {
       "skill": "machine learning",
-      "count": 5
+      "count": 3
     },
     {
       "skill": "llm",
       "count": 3
     },
     {
-      "skill": "excel",
-      "count": 2
+      "skill": "linux",
+      "count": 3
     },
     {
-      "skill": "git",
-      "count": 2
-    },
-    {
-      "skill": "deep learning",
-      "count": 2
+      "skill": "python",
+      "count": 3
     }
   ]
 }

@@ -231,6 +231,39 @@
         "arbeitnow_stagiaire-data-analyst-reporting-automatisation-h-f-paris-104423",
         "arbeitnow_werkstudentin-ai-workflow-architect-i-hybrid-cologne-485516"
       ]
+    },
+    {
+      "run_at": "2026-12-15T06:54:01Z",
+      "n_applications": 1,
+      "n_offers": 36,
+      "model": "qwen3:4b",
+      "checks": {
+        "stale": {
+          "value": 1,
+          "alert": true
+        },
+        "freshness": {
+          "value": 0,
+          "alert": false
+        },
+        "new_match": {
+          "value": 7,
+          "alert": false
+        },
+        "backlog": {
+          "value": 7,
+          "alert": true
+        }
+      },
+      "high_match_ids": [
+        "arbeitnow_ai-applied-engineer-intern-lausanne-vaud-zurich-89884",
+        "arbeitnow_werkstudent-data-ai-engineering-koln-483107",
+        "arbeitnow_werkstudent-operations-analyst-berlin-288741",
+        "arbeitnow_werkstudentin-software-engineering-python-ki-web-services-healthcare-startup-oldenburg-222250",
+        "arbeitnow_working-student-business-analyst-commercial-amsterdam-350415",
+        "arbeitnow_working-student-business-analyst-logistics-amsterdam-414076",
+        "company_boards_smartrecruiters_Ubisoft2_744000166020941"
+      ]
     }
   ]
 }

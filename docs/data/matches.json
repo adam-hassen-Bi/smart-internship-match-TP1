@@ -1,237 +1,149 @@
 {
-  "generated_at": "2026-12-07T23:16:15Z",
-  "fetched_at": "2026-12-07T22:07:38Z",
+  "generated_at": "2026-12-15T06:54:01Z",
+  "fetched_at": "2026-12-15T05:37:41Z",
   "kpi_definition": "score = (sum of level/5 over matched skills / number of required skills) x min(1, required/3)",
   "high_match_threshold": 0.4,
-  "n_offers": 30,
-  "n_tech_offers": 55,
+  "n_offers": 36,
+  "n_tech_offers": 69,
   "offers": [
     {
-      "id": "arbeitnow_ml-engineering-intern-llm-research-development-amsterdam-119069",
+      "id": "arbeitnow_working-student-business-analyst-logistics-amsterdam-414076",
       "source": "arbeitnow",
-      "title": "ML Engineering Intern - LLM Research & Development",
-      "company": "Prosus",
+      "title": "Working Student - Business Analyst Logistics",
+      "company": "Teampicnic",
       "location": "Amsterdam",
-      "url": "https://www.arbeitnow.nl/jobs/companies/prosus/ml-engineering-intern-llm-research-development-amsterdam-119069",
-      "date_posted": "2026-12-03",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Python",
-        "PyTorch",
-        "HuggingFace"
-      ],
-      "extraction_error": false,
-      "score": 0.667,
-      "coverage": 1.0,
-      "matched": [
-        "Python",
-        "PyTorch",
-        "Transformers"
-      ],
-      "gaps": [],
-      "n_required": 3,
-      "weighted_coverage": 0.667,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_stage-en-communication-insights-analyst-social-listening-paris-paris-120142",
-      "source": "arbeitnow",
-      "title": "Stage en Communication Insights Analyst & Social Listening",
-      "company": "Bursonglobalcareers",
-      "location": "Paris, Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/bursonglobalcareers/stage-en-communication-insights-analyst-social-listening-paris-paris-120142",
-      "date_posted": "2026-12-01",
+      "url": "https://www.arbeitnow.nl/jobs/companies/teampicnic/working-student-business-analyst-logistics-amsterdam-414076",
+      "date_posted": "2026-12-12",
       "contract_type": null,
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "AI",
-        "Data analysis"
+        "SQL",
+        "Python",
+        "English",
+        "EU citizenship"
       ],
       "extraction_error": false,
-      "score": 0.533,
+      "score": 0.467,
+      "coverage": 0.667,
+      "matched": [
+        "SQL",
+        "Python"
+      ],
+      "gaps": [
+        "EU citizenship"
+      ],
+      "n_required": 3,
+      "weighted_coverage": 0.467,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_working-student-business-analyst-commercial-amsterdam-350415",
+      "source": "arbeitnow",
+      "title": "Working Student - Business Analyst Commercial",
+      "company": "Teampicnic",
+      "location": "Amsterdam",
+      "url": "https://www.arbeitnow.nl/jobs/companies/teampicnic/working-student-business-analyst-commercial-amsterdam-350415",
+      "date_posted": "2026-12-12",
+      "contract_type": null,
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "SQL",
+        "Python"
+      ],
+      "extraction_error": false,
+      "score": 0.467,
       "coverage": 1.0,
       "matched": [
-        "Machine learning",
-        "Data analysis"
+        "SQL",
+        "Python"
       ],
       "gaps": [],
       "n_required": 2,
-      "weighted_coverage": 0.8,
+      "weighted_coverage": 0.7,
       "confidence": 0.667,
       "scorable": true
     },
     {
-      "id": "arbeitnow_werkstudentin-ai-workflow-architect-i-hybrid-cologne-485516",
+      "id": "arbeitnow_werkstudent-operations-analyst-berlin-288741",
       "source": "arbeitnow",
-      "title": "Werkstudent:in AI Workflow Architect (m/w/d) I Hybrid",
-      "company": "Palmer Hargreaves GmbH",
-      "location": "Cologne",
-      "url": "https://www.arbeitnow.com/jobs/companies/palmer-hargreaves-gmbh/werkstudentin-ai-workflow-architect-i-hybrid-cologne-485516",
-      "date_posted": "2026-12-07",
+      "title": "Werkstudent Operations Analyst (m/w/d)",
+      "company": "getmomo",
+      "location": "Berlin",
+      "url": "https://www.arbeitnow.com/jobs/companies/getmomo/werkstudent-operations-analyst-berlin-288741",
+      "date_posted": "2026-12-14",
       "contract_type": "Werkstudent working student hilfstätigkeit / student",
       "matched_search": null,
       "is_apprenticeship": true,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "SQL",
         "Python",
-        "JavaScript",
-        "API",
-        "MCP",
-        "Prompt Engineering",
         "n8n"
       ],
       "extraction_error": false,
-      "score": 0.433,
+      "score": 0.467,
       "coverage": 0.667,
       "matched": [
-        "Python",
-        "JavaScript",
-        "API REST",
-        "LLM"
-      ],
-      "gaps": [
-        "MCP",
-        "n8n"
-      ],
-      "n_required": 6,
-      "weighted_coverage": 0.433,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_stagiaire-data-analyst-reporting-automatisation-h-f-paris-104423",
-      "source": "arbeitnow",
-      "title": "Stagiaire Data Analyst – Reporting & Automatisation H/F",
-      "company": "Agence du Numérique en Santé",
-      "location": "Paris, Île-de-France, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/agence-du-numerique-en-sante/stagiaire-data-analyst-reporting-automatisation-h-f-paris-104423",
-      "date_posted": "2026-12-05",
-      "contract_type": "Student college internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
         "SQL",
-        "Excel",
-        "Python",
-        "Power Automate",
-        "RPA"
-      ],
-      "extraction_error": false,
-      "score": 0.4,
-      "coverage": 0.6,
-      "matched": [
-        "SQL",
-        "Excel",
         "Python"
       ],
       "gaps": [
-        "Power Automate",
-        "RPA"
+        "n8n"
       ],
-      "n_required": 5,
-      "weighted_coverage": 0.4,
+      "n_required": 3,
+      "weighted_coverage": 0.467,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_werkstudent-software-development-ai-berlin-313078",
-      "source": "arbeitnow",
-      "title": "Werkstudent (m/w/d) - Software Development & AI",
-      "company": "Promos Consult Gmbh",
-      "location": "Berlin",
-      "url": "https://www.arbeitnow.com/jobs/companies/promos-consult-gmbh/werkstudent-software-development-ai-berlin-313078",
-      "date_posted": "2026-12-07",
-      "contract_type": "Student Working student Part time",
-      "matched_search": null,
-      "is_apprenticeship": true,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Java",
-        "Git",
-        "REST-APIs",
-        "OpenAI",
-        "Anthropic Claude",
-        "RAG-Systeme",
-        "Prompt Engineering",
-        "Large Language Models"
-      ],
-      "extraction_error": false,
-      "score": 0.333,
-      "coverage": 0.5,
-      "matched": [
-        "Java",
-        "Git",
-        "LLM"
-      ],
-      "gaps": [
-        "REST-APIs",
-        "Anthropic Claude",
-        "RAG-Systeme"
-      ],
-      "n_required": 6,
-      "weighted_coverage": 0.333,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_data-science-internship-paris-4802",
-      "source": "arbeitnow",
-      "title": "Data Science Internship",
-      "company": "Sonio",
-      "location": "Paris office",
-      "url": "https://www.arbeitnow.fr/jobs/companies/sonio/data-science-internship-paris-4802",
-      "date_posted": "2026-12-02",
-      "contract_type": "Intern",
+      "id": "company_boards_smartrecruiters_Ubisoft2_744000166020941",
+      "source": "company_boards",
+      "title": "Data Scientist Assistant - Stage (6 mois) Mars 2027 (F/H/NB)",
+      "company": "Ubisoft",
+      "location": "Paris, fr",
+      "url": "https://jobs.smartrecruiters.com/Ubisoft2/744000166020941-data-scientist-assistant-stage-6-mois-mars-2027-f-h-nb-",
+      "date_posted": "2026-12-08T16:42:21.682Z",
+      "contract_type": "Internship",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "SQL",
         "Python",
-        "PyTorch",
-        "HuggingFace",
-        "AWS",
-        "SageMaker",
-        "MLflow"
+        "Tableau"
       ],
       "extraction_error": false,
-      "score": 0.333,
-      "coverage": 0.5,
+      "score": 0.467,
+      "coverage": 0.667,
       "matched": [
-        "Python",
-        "PyTorch",
-        "Transformers"
+        "SQL",
+        "Python"
       ],
       "gaps": [
-        "AWS",
-        "SageMaker",
-        "MLflow"
+        "Tableau"
       ],
-      "n_required": 6,
-      "weighted_coverage": 0.333,
+      "n_required": 3,
+      "weighted_coverage": 0.467,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_2027-summer-intern-phd-machine-learning-simulation-realism-london-178841",
+      "id": "arbeitnow_ai-applied-engineer-intern-lausanne-vaud-zurich-89884",
       "source": "arbeitnow",
-      "title": "2027 Summer Intern, PhD, Machine Learning, Simulation Realism",
-      "company": "Waymo",
-      "location": "London",
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/waymo/2027-summer-intern-phd-machine-learning-simulation-realism-london-178841",
-      "date_posted": "2026-12-04",
+      "title": "AI Applied Engineer Intern",
+      "company": "Artefact",
+      "location": "Lausanne, Vaud; Zürich",
+      "url": "https://www.arbeitnow.ch/jobs/companies/artefact/ai-applied-engineer-intern-lausanne-vaud-zurich-89884",
+      "date_posted": "2026-12-14",
       "contract_type": null,
       "matched_search": null,
       "is_apprenticeship": false,
@@ -239,46 +151,37 @@
       "publishable": true,
       "required_skills": [
         "Python",
-        "Tensor Manipulation",
-        "Pytorch",
-        "NumPy",
-        "JAX",
-        "TensorFlow",
-        "Machine Learning",
-        "Deep Learning",
-        "Reinforcement Learning",
-        "Post-training"
+        "Git",
+        "Large language models",
+        "AI coding tools",
+        "SQL and data modelling"
       ],
       "extraction_error": false,
-      "score": 0.311,
-      "coverage": 0.444,
+      "score": 0.44,
+      "coverage": 0.6,
       "matched": [
         "Python",
-        "PyTorch",
-        "Machine learning",
-        "Deep learning"
+        "Git",
+        "LLM"
       ],
       "gaps": [
-        "Tensor Manipulation",
-        "JAX",
-        "TensorFlow",
-        "Reinforcement Learning",
-        "Post-training"
+        "AI coding tools",
+        "SQL and data modelling"
       ],
-      "n_required": 9,
-      "weighted_coverage": 0.311,
+      "n_required": 5,
+      "weighted_coverage": 0.44,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_working-student-data-engineering-analytics-energy-operations-berlin-238747",
+      "id": "arbeitnow_werkstudent-data-ai-engineering-koln-483107",
       "source": "arbeitnow",
-      "title": "Working Student Data Engineering & Analytics - Energy Operations (m/f/d)",
-      "company": "1KOMMA5˚",
-      "location": "Berlin",
-      "url": "https://www.arbeitnow.com/jobs/companies/1komma50/working-student-data-engineering-analytics-energy-operations-berlin-238747",
-      "date_posted": "2026-12-04",
-      "contract_type": "Working student (werkstudent) working student no experience required / student",
+      "title": "Werkstudent Data + AI Engineering (m/w/d)",
+      "company": "Datasolut Gmbh",
+      "location": "Köln",
+      "url": "https://www.arbeitnow.com/jobs/companies/datasolut-gmbh/werkstudent-data-ai-engineering-koln-483107",
+      "date_posted": "2026-12-15",
+      "contract_type": "Student Working student Part time",
       "matched_search": null,
       "is_apprenticeship": true,
       "accessible_disability": null,
@@ -286,21 +189,159 @@
       "required_skills": [
         "SQL",
         "Python",
-        "Looker",
-        "PowerBI",
-        "Tableau"
+        "Spark",
+        "Databricks",
+        "Microsoft Azure",
+        "AWS",
+        "Microsoft Fabric",
+        "Git",
+        "CI/CD",
+        "Testing"
+      ],
+      "extraction_error": false,
+      "score": 0.4,
+      "coverage": 0.6,
+      "matched": [
+        "SQL",
+        "Python",
+        "Spark",
+        "Azure",
+        "Git",
+        "CI/CD"
+      ],
+      "gaps": [
+        "Databricks",
+        "AWS",
+        "Microsoft Fabric",
+        "Testing"
+      ],
+      "n_required": 10,
+      "weighted_coverage": 0.4,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_werkstudentin-software-engineering-python-ki-web-services-healthcare-startup-oldenburg-222250",
+      "source": "arbeitnow",
+      "title": "Werkstudent:in Software Engineering (m/w/d) - Python / KI / Web-Services | Healthcare Startup",
+      "company": "DOCMAiTE",
+      "location": "Oldenburg",
+      "url": "https://www.arbeitnow.com/jobs/companies/docmaite/werkstudentin-software-engineering-python-ki-web-services-healthcare-startup-oldenburg-222250",
+      "date_posted": "2026-12-14",
+      "contract_type": "Unbefristeter arbeitsvertrag hilfstätigkeit / student",
+      "matched_search": null,
+      "is_apprenticeship": true,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "Django",
+        "JavaScript",
+        "Bootstrap",
+        "Git",
+        "Docker",
+        "PostgreSQL",
+        "Azure DevOps"
+      ],
+      "extraction_error": false,
+      "score": 0.4,
+      "coverage": 0.625,
+      "matched": [
+        "Python",
+        "JavaScript",
+        "Git",
+        "Docker",
+        "SQL"
+      ],
+      "gaps": [
+        "Django",
+        "Bootstrap",
+        "Azure DevOps"
+      ],
+      "n_required": 8,
+      "weighted_coverage": 0.4,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_software-engineering-intern-ai-assisted-development-amsterdam-285584",
+      "source": "arbeitnow",
+      "title": "Software Engineering Intern (AI-assisted development)",
+      "company": "Sunrock Investments B.V.",
+      "location": "Amsterdam, Noord-Holland, Netherlands",
+      "url": "https://www.arbeitnow.nl/jobs/companies/sunrock-investments-bv/software-engineering-intern-ai-assisted-development-amsterdam-285584",
+      "date_posted": "2026-12-09",
+      "contract_type": "Mid fulltime fixed term",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Claude Code",
+        "Microsoft Power Platform",
+        "Power BI",
+        "NetSuite",
+        "Microsoft 365",
+        "TypeScript",
+        "React",
+        "APIs",
+        "Python",
+        "TypeScript",
+        "React",
+        "APIs"
+      ],
+      "extraction_error": false,
+      "score": 0.289,
+      "coverage": 0.444,
+      "matched": [
+        "LLM",
+        "React",
+        "API REST",
+        "Python"
+      ],
+      "gaps": [
+        "Microsoft Power Platform",
+        "Power BI",
+        "NetSuite",
+        "Microsoft 365",
+        "TypeScript"
+      ],
+      "n_required": 9,
+      "weighted_coverage": 0.289,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-project-manager-flexibilite-data-analytics-h-f-paris-fr-87926",
+      "source": "arbeitnow",
+      "title": "Stage Project manager Flexibilité - Data & Analytics H/F",
+      "company": "Octopus Energy Group",
+      "location": "Paris (FR)",
+      "url": "https://www.arbeitnow.fr/jobs/companies/octopus-energy-group/stage-project-manager-flexibilite-data-analytics-h-f-paris-fr-87926",
+      "date_posted": "2026-12-12",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "SQL",
+        "Visualisation",
+        "Agents IA",
+        "Automatisations"
       ],
       "extraction_error": false,
       "score": 0.28,
       "coverage": 0.4,
       "matched": [
-        "SQL",
-        "Python"
+        "Python",
+        "SQL"
       ],
       "gaps": [
-        "Looker",
-        "PowerBI",
-        "Tableau"
+        "Visualisation",
+        "Agents IA",
+        "Automatisations"
       ],
       "n_required": 5,
       "weighted_coverage": 0.28,
@@ -308,22 +349,85 @@
       "scorable": true
     },
     {
-      "id": "company_boards_lever_ekimetrics_a728950b-e131-442f-98d2-7a527dd1b82b",
-      "source": "company_boards",
-      "title": "Stage 2027 - IA/ML Engineer 50% R&D 50% Produit - Statistiques Bayésiennes",
-      "company": "Ekimetrics",
-      "location": "Paris; Paris",
-      "url": "https://jobs.lever.co/ekimetrics/a728950b-e131-442f-98d2-7a527dd1b82b",
-      "date_posted": "2026-11-18",
-      "contract_type": "Internship",
+      "id": "arbeitnow_stage-de-fin-detudes-ai-engineer-h-f-paris-82251",
+      "source": "arbeitnow",
+      "title": "Stage de fin d'études - AI Engineer H/F - Paris",
+      "company": "AVISIA",
+      "location": "Paris, Île-de-France, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/avisia/stage-de-fin-detudes-ai-engineer-h-f-paris-82251",
+      "date_posted": "2026-12-11",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Python",
+        "SQL",
+        "NodeJS",
+        "FastAPI",
+        "LangChain",
+        "ADK",
+        "LlamaIndex",
+        "API (OpenAI, Anthropic, etc.)",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Git",
+        "Google Cloud",
+        "AWS",
+        "Azure",
+        "Snowflake",
+        "Databricks",
+        "Dataiku"
+      ],
+      "extraction_error": false,
+      "score": 0.267,
+      "coverage": 0.444,
+      "matched": [
+        "Python",
+        "SQL",
+        "Node.js",
+        "Flask",
+        "LLM",
+        "Docker",
+        "Git",
+        "Azure"
+      ],
+      "gaps": [
+        "ADK",
+        "LlamaIndex",
+        "API (OpenAI, Anthropic, etc.)",
+        "Kubernetes",
+        "Terraform",
+        "Google Cloud",
+        "AWS",
+        "Snowflake",
+        "Databricks",
+        "Dataiku"
+      ],
+      "n_required": 18,
+      "weighted_coverage": 0.267,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_afstudeerstage-bouwkunde-ai-techniek-data-utrecht-182833",
+      "source": "arbeitnow",
+      "title": "Afstudeerstage bouwkunde: AI, techniek & data",
+      "company": "Dura Vermeer",
+      "location": "Utrecht, Utrecht, Nederland",
+      "url": "https://www.arbeitnow.nl/jobs/companies/dura-vermeer/afstudeerstage-bouwkunde-ai-techniek-data-utrecht-182833",
+      "date_posted": "2026-12-09",
+      "contract_type": "Student school internship",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
         "AI",
-        "business expertise",
-        "technical expertise"
+        "Data",
+        "Digitalisering"
       ],
       "extraction_error": false,
       "score": 0.267,
@@ -332,11 +436,98 @@
         "Machine learning"
       ],
       "gaps": [
-        "business expertise",
-        "technical expertise"
+        "Data",
+        "Digitalisering"
       ],
       "n_required": 3,
       "weighted_coverage": 0.267,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_afstuderen-artificial-intelligence-ontwikkel-de-ai-generator-voor-account-business-reviews-rijssen-214681",
+      "source": "arbeitnow",
+      "title": "Afstuderen Artificial Intelligence: Ontwikkel de AI-generator voor Account Business Reviews",
+      "company": "Voortman Steel Machinery",
+      "location": "Rijssen, Overijssel, Nederland",
+      "url": "https://www.arbeitnow.nl/jobs/companies/voortman-steel-machinery/afstuderen-artificial-intelligence-ontwikkel-de-ai-generator-voor-account-business-reviews-rijssen-214681",
+      "date_posted": "2026-12-08",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Business IT & Management",
+        "Artificial Intelligence",
+        "Data Analytics",
+        "Commerciële Economie",
+        "Bedrijfskunde",
+        "Informatiekunde"
+      ],
+      "extraction_error": false,
+      "score": 0.267,
+      "coverage": 0.333,
+      "matched": [
+        "Machine learning",
+        "Data analysis"
+      ],
+      "gaps": [
+        "Business IT & Management",
+        "Commerciële Economie",
+        "Bedrijfskunde",
+        "Informatiekunde"
+      ],
+      "n_required": 6,
+      "weighted_coverage": 0.267,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_working-student-data-ai-koln-331087",
+      "source": "arbeitnow",
+      "title": "Working Student Data & AI (m/f/d)",
+      "company": "Betterdoc",
+      "location": "Köln",
+      "url": "https://www.arbeitnow.com/jobs/companies/betterdoc/working-student-data-ai-koln-331087",
+      "date_posted": "2026-12-15",
+      "contract_type": "Student Intern Part time",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "SQL",
+        "Python",
+        "Google Apps Script",
+        "Claude",
+        "ChatGPT",
+        "Cursor",
+        "Excel",
+        "Google Sheets",
+        "ICD",
+        "OPS",
+        "SNOMED CT"
+      ],
+      "extraction_error": false,
+      "score": 0.26,
+      "coverage": 0.4,
+      "matched": [
+        "SQL",
+        "Python",
+        "LLM",
+        "Excel"
+      ],
+      "gaps": [
+        "Google Apps Script",
+        "ChatGPT",
+        "Cursor",
+        "ICD",
+        "OPS",
+        "SNOMED CT"
+      ],
+      "n_required": 10,
+      "weighted_coverage": 0.26,
       "confidence": 1.0,
       "scorable": true
     },
@@ -382,141 +573,74 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_data-science-intern-paris-470683",
+      "id": "arbeitnow_praktikantin-ai-automation-operations-berlin-186134",
       "source": "arbeitnow",
-      "title": "Data Science Intern",
-      "company": "cozycozy",
-      "location": "Paris, Île-de-France, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/cozycozy/data-science-intern-paris-470683",
-      "date_posted": "2026-12-02",
-      "contract_type": "Entry internship",
+      "title": "Praktikant:in (m/w/d) AI & Automation – Operations",
+      "company": "1KOMMA5˚",
+      "location": "Berlin (remote)",
+      "url": "https://www.arbeitnow.com/jobs/companies/1komma50/praktikantin-ai-automation-operations-berlin-186134",
+      "date_posted": "2026-12-14",
+      "contract_type": "Praktikum internship berufseinstieg",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "TypeScript",
         "Python",
-        "pandas",
-        "seaborn",
-        "SQL",
         "Git",
-        "recommender systems",
-        "ranking algorithms",
-        "marketing analytics (MMM)",
-        "hypothesis testing",
-        "Metabase"
-      ],
-      "extraction_error": false,
-      "score": 0.244,
-      "coverage": 0.333,
-      "matched": [
-        "Python",
         "SQL",
-        "Git"
-      ],
-      "gaps": [
-        "seaborn",
-        "recommender systems",
-        "ranking algorithms",
-        "marketing analytics (MMM)",
-        "hypothesis testing",
-        "Metabase"
-      ],
-      "n_required": 9,
-      "weighted_coverage": 0.244,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "company_boards_ashby_pennylane_89761a58-17dc-46a1-a5ce-ecc1e6aec93c",
-      "source": "company_boards",
-      "title": "Software Engineering Internship (CI, AI Security & Engineering Factory) (FullTime)",
-      "company": "Pennylane",
-      "location": "Paris offices; Bordeaux; Lyon",
-      "url": "https://jobs.ashbyhq.com/pennylane/89761a58-17dc-46a1-a5ce-ecc1e6aec93c",
-      "date_posted": "2026-12-02T17:55:15.926+00:00",
-      "contract_type": "Internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Ruby on Rails",
-        "React",
-        "TypeScript",
-        "PostgreSQL",
-        "AWS"
+        "REST APIs",
+        "Webhooks",
+        "JSON",
+        "Authentifizierungsmechanismen",
+        "LLM-APIs",
+        "Agenten",
+        "MCP",
+        "Prompting",
+        "Coding-Assistenten"
       ],
       "extraction_error": false,
-      "score": 0.24,
-      "coverage": 0.4,
+      "score": 0.215,
+      "coverage": 0.308,
       "matched": [
-        "React",
-        "SQL"
-      ],
-      "gaps": [
-        "Ruby on Rails",
-        "TypeScript",
-        "AWS"
-      ],
-      "n_required": 5,
-      "weighted_coverage": 0.24,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_masters-thesis-internship-5-months-does-ai-generated-music-make-us-move-as-much-ales-184488",
-      "source": "arbeitnow",
-      "title": "Master's Thesis Internship (5 months) Does AI-generated music  make us move as much?",
-      "company": "Institut Mines-Télécom",
-      "location": "Alès, Occitanie, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/institut-mines-telecom/masters-thesis-internship-5-months-does-ai-generated-music-make-us-move-as-much-ales-184488",
-      "date_posted": "2026-12-03",
-      "contract_type": "Student college internship",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "MATLAB",
         "Python",
-        "R",
-        "basic statistics"
-      ],
-      "extraction_error": false,
-      "score": 0.2,
-      "coverage": 0.25,
-      "matched": [
-        "Python"
+        "Git",
+        "SQL",
+        "API REST"
       ],
       "gaps": [
-        "MATLAB",
-        "R",
-        "basic statistics"
+        "TypeScript",
+        "Webhooks",
+        "JSON",
+        "Authentifizierungsmechanismen",
+        "LLM-APIs",
+        "Agenten",
+        "MCP",
+        "Prompting",
+        "Coding-Assistenten"
       ],
-      "n_required": 4,
-      "weighted_coverage": 0.2,
+      "n_required": 13,
+      "weighted_coverage": 0.215,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_stage-sales-analyst-support-underwear-janvier-2027-saint-denis-407092",
+      "id": "arbeitnow_stage-consultant-data-tech-f-h-paris-422060",
       "source": "arbeitnow",
-      "title": "Stage - Sales Analyst & Support - Underwear - H/F/X - Janvier 2027",
-      "company": "Veepee",
-      "location": "Saint-Denis",
-      "url": "https://www.arbeitnow.fr/jobs/companies/veepee/stage-sales-analyst-support-underwear-janvier-2027-saint-denis-407092",
-      "date_posted": "2026-12-03",
-      "contract_type": "Internship",
+      "title": "Stage Consultant Data & Tech F/H",
+      "company": "wppmedia",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/wppmedia/stage-consultant-data-tech-f-h-paris-422060",
+      "date_posted": "2026-12-14",
+      "contract_type": null,
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Google Apps",
-        "Excel",
-        "Google Sheets",
-        "Google Apps"
+        "PowerPoint",
+        "Excel"
       ],
       "extraction_error": false,
       "score": 0.2,
@@ -525,7 +649,7 @@
         "Excel"
       ],
       "gaps": [
-        "Google Apps"
+        "PowerPoint"
       ],
       "n_required": 2,
       "weighted_coverage": 0.3,
@@ -533,37 +657,240 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_stage-m-2-modelisation-ia-pour-jumeau-numerique-industriel-h-f-lingolsheim-35284",
+      "id": "arbeitnow_private-equity-intern-to-analyst-programm-einstiegsperspektive-im-pe-hamburg-49818",
       "source": "arbeitnow",
-      "title": "Stage M 2 : Modélisation IA pour jumeau numérique industriel H/F",
-      "company": "CESI",
-      "location": "Lingolsheim, Grand Est, France",
-      "url": "https://www.arbeitnow.fr/jobs/companies/cesi/stage-m-2-modelisation-ia-pour-jumeau-numerique-industriel-h-f-lingolsheim-35284",
-      "date_posted": "2026-12-02",
+      "title": "Private Equity „Intern to Analyst“-Programm (m/w/d) - Einstiegsperspektive im PE",
+      "company": "CAPCELLENCE Management GmbH",
+      "location": "Hamburg",
+      "url": "https://www.arbeitnow.com/jobs/companies/capcellence-management-gmbh/private-equity-intern-to-analyst-programm-einstiegsperspektive-im-pe-hamburg-49818",
+      "date_posted": "2026-12-12",
+      "contract_type": "Praktikum internship berufseinstieg",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Excel",
+        "German",
+        "English"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 0.5,
+      "matched": [
+        "Excel"
+      ],
+      "gaps": [
+        "German"
+      ],
+      "n_required": 2,
+      "weighted_coverage": 0.3,
+      "confidence": 0.667,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-data-engineer-ia-f-h-janvier-2027-pouzauges-8919",
+      "source": "arbeitnow",
+      "title": "STAGE -  Data Engineer / IA F/H- Janvier 2027",
+      "company": "FLEURY MICHON",
+      "location": "Pouzauges, Pays de la Loire, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/fleury-michon/stage-data-engineer-ia-f-h-janvier-2027-pouzauges-8919",
+      "date_posted": "2026-12-11",
       "contract_type": "Student college internship",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "ROCKY DEM",
-        "IA",
-        "Modélisation multi-physique",
-        "Analyse des interactions physiques"
+        "Python",
+        "SQL",
+        "Data Engineering / ETL",
+        "APIs REST / JSON",
+        "Pandas or equivalent data manipulation tool",
+        "Git / GitHub",
+        "LLM / Generative AI"
       ],
       "extraction_error": false,
       "score": 0.2,
-      "coverage": 0.25,
+      "coverage": 0.286,
       "matched": [
-        "Machine learning"
+        "Python",
+        "SQL"
       ],
       "gaps": [
-        "ROCKY DEM",
-        "Modélisation multi-physique",
-        "Analyse des interactions physiques"
+        "Data Engineering / ETL",
+        "APIs REST / JSON",
+        "Pandas or equivalent data manipulation tool",
+        "Git / GitHub",
+        "LLM / Generative AI"
       ],
-      "n_required": 4,
+      "n_required": 7,
       "weighted_coverage": 0.2,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_digital-master-data-intern-amsterdam-hq-north-holland-246497",
+      "source": "arbeitnow",
+      "title": "Digital Master Data Intern",
+      "company": "Karl Lagerfeld",
+      "location": "Amsterdam (HQ), North Holland",
+      "url": "https://www.arbeitnow.nl/jobs/companies/karl-lagerfeld/digital-master-data-intern-amsterdam-hq-north-holland-246497",
+      "date_posted": "2026-12-09",
+      "contract_type": "Internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "MS Excel",
+        "PIM (Product Information Management) system"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 0.5,
+      "matched": [
+        "Excel"
+      ],
+      "gaps": [
+        "PIM (Product Information Management) system"
+      ],
+      "n_required": 2,
+      "weighted_coverage": 0.3,
+      "confidence": 0.667,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_intern-ai-management-consulting-value-engineering-paris-29607",
+      "source": "arbeitnow",
+      "title": "Intern AI & Management Consulting (Value Engineering)",
+      "company": "celonis",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/celonis/intern-ai-management-consulting-value-engineering-paris-29607",
+      "date_posted": "2026-12-10",
+      "contract_type": null,
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "SQL"
+      ],
+      "extraction_error": false,
+      "score": 0.2,
+      "coverage": 1.0,
+      "matched": [
+        "SQL"
+      ],
+      "gaps": [],
+      "n_required": 1,
+      "weighted_coverage": 0.6,
+      "confidence": 0.333,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-de-fin-detudes-consultant-data-ia-h-f-regions-nantes-239842",
+      "source": "arbeitnow",
+      "title": "Stage de fin d'études - Consultant Data & IA H/F - Régions",
+      "company": "AVISIA",
+      "location": "Nantes, Pays de la Loire, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/avisia/stage-de-fin-detudes-consultant-data-ia-h-f-regions-nantes-239842",
+      "date_posted": "2026-12-11",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "SQL",
+        "Python",
+        "machine learning algorithms",
+        "generative AI tools (Gemini, chatGPT)",
+        "GitHub Copilot",
+        "Cursor",
+        "Claude Code",
+        "Google Cloud Platform",
+        "AWS",
+        "Azure",
+        "Snowflake",
+        "Dataiku",
+        "Databricks"
+      ],
+      "extraction_error": false,
+      "score": 0.185,
+      "coverage": 0.308,
+      "matched": [
+        "SQL",
+        "Python",
+        "LLM",
+        "Azure"
+      ],
+      "gaps": [
+        "machine learning algorithms",
+        "generative AI tools (Gemini, chatGPT)",
+        "GitHub Copilot",
+        "Cursor",
+        "Google Cloud Platform",
+        "AWS",
+        "Snowflake",
+        "Dataiku",
+        "Databricks"
+      ],
+      "n_required": 13,
+      "weighted_coverage": 0.185,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_ai-engineer-internship-paris-191243",
+      "source": "arbeitnow",
+      "title": "AI Engineer Internship",
+      "company": "Akur8",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/akur8/ai-engineer-internship-paris-191243",
+      "date_posted": "2026-12-09",
+      "contract_type": "Full Time",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "AWS",
+        "Python",
+        "Rust",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Claude Code",
+        "Java (Spring)",
+        "Typescript",
+        "LangGraph",
+        "ADK",
+        "MCP",
+        "A2A"
+      ],
+      "extraction_error": false,
+      "score": 0.185,
+      "coverage": 0.308,
+      "matched": [
+        "Python",
+        "SQL",
+        "Docker",
+        "LLM"
+      ],
+      "gaps": [
+        "AWS",
+        "Rust",
+        "Redis",
+        "Java (Spring)",
+        "Typescript",
+        "LangGraph",
+        "ADK",
+        "MCP",
+        "A2A"
+      ],
+      "n_required": 13,
+      "weighted_coverage": 0.185,
       "confidence": 1.0,
       "scorable": true
     },
@@ -617,241 +944,108 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_software-engineering-internship-ci-ai-security-engineering-factory-paris-330678",
+      "id": "arbeitnow_werkstudentin-crm-operations-data-automation-hamburg-260863",
       "source": "arbeitnow",
-      "title": "Software Engineering Internship (CI, AI Security & Engineering Factory)",
-      "company": "Pennylane SAS",
-      "location": "Paris offices",
-      "url": "https://www.arbeitnow.fr/jobs/companies/pennylane-sas/software-engineering-internship-ci-ai-security-engineering-factory-paris-330678",
-      "date_posted": "2026-12-03",
-      "contract_type": "Full Time",
+      "title": "Werkstudent*In (M/W/D) Crm Operations – Data & Automation",
+      "company": "Ramp106 Gmbh",
+      "location": "Hamburg",
+      "url": "https://www.arbeitnow.com/jobs/companies/ramp106-gmbh/werkstudentin-crm-operations-data-automation-hamburg-260863",
+      "date_posted": "2026-12-15",
+      "contract_type": "Entry Working student Part time",
       "matched_search": null,
-      "is_apprenticeship": false,
+      "is_apprenticeship": true,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Ruby",
-        "PostgreSQL",
-        "AWS",
-        "TypeScript",
-        "React",
-        "Rust",
-        "FFI"
+        "HubSpot",
+        "Google Sheets",
+        "Excel",
+        "make.com",
+        "Zapier"
       ],
       "extraction_error": false,
-      "score": 0.171,
-      "coverage": 0.286,
+      "score": 0.15,
+      "coverage": 0.25,
       "matched": [
-        "SQL",
-        "React"
+        "Excel"
       ],
       "gaps": [
-        "Ruby",
-        "AWS",
-        "TypeScript",
-        "Rust",
-        "FFI"
+        "HubSpot",
+        "make.com",
+        "Zapier"
       ],
-      "n_required": 7,
-      "weighted_coverage": 0.171,
+      "n_required": 4,
+      "weighted_coverage": 0.15,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_computer-vision-intern-obstacle-avoidance-paris-344345",
+      "id": "arbeitnow_finance-analyst-intern-london-317084",
       "source": "arbeitnow",
-      "title": "Computer Vision Intern - Obstacle Avoidance",
-      "company": "Signal Processing Engineer (RF Processing & Analytics)",
-      "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/computer-vision-intern-obstacle-avoidance-paris-344345",
-      "date_posted": "2026-12-05",
-      "contract_type": "Full Time",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Computer Vision",
-        "GNC",
-        "Robotics",
-        "Machine Learning",
-        "Embedded Software"
-      ],
-      "extraction_error": false,
-      "score": 0.16,
-      "coverage": 0.2,
-      "matched": [
-        "Machine learning"
-      ],
-      "gaps": [
-        "Computer Vision",
-        "GNC",
-        "Robotics",
-        "Embedded Software"
-      ],
-      "n_required": 5,
-      "weighted_coverage": 0.16,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_msc-phd-ai-research-intern-llms-causal-inference-decision-making-amsterdam-35099",
-      "source": "arbeitnow",
-      "title": "(MSc/PhD) AI Research Intern - LLMs, Causal Inference & Decision Making",
-      "company": "Prosus",
-      "location": "Amsterdam",
-      "url": "https://www.arbeitnow.nl/jobs/companies/prosus/msc-phd-ai-research-intern-llms-causal-inference-decision-making-amsterdam-35099",
-      "date_posted": "2026-12-03",
+      "title": "Finance Analyst Intern",
+      "company": "Pharmlogic",
+      "location": "London HQ",
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/pharmlogic/finance-analyst-intern-london-317084",
+      "date_posted": "2026-12-12",
       "contract_type": "Intern",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Python",
-        "PyTorch",
-        "JAX",
-        "LLMs",
-        "Neural networks",
-        "Representation learning",
-        "Transformers",
-        "Causal inference",
-        "Econometrics",
-        "Empirical economics",
-        "Operations research",
-        "Quantitative finance",
-        "Uplift modeling",
-        "Treatment-effect estimation",
-        "Mathematical optimization",
-        "Lagrangian/dual methods",
-        "Stochastic optimization",
-        "Causal forests",
-        "Causal DAGs",
-        "Potential outcomes",
-        "Linear optimization",
-        "Integer optimization"
+        "Excel",
+        "Google Sheets",
+        "SaaS metrics",
+        "Accounting or ERP systems",
+        "Billing and payment exports"
       ],
       "extraction_error": false,
-      "score": 0.145,
-      "coverage": 0.227,
+      "score": 0.15,
+      "coverage": 0.25,
       "matched": [
-        "Python",
-        "PyTorch",
-        "LLM",
-        "Deep learning",
-        "Transformers"
+        "Excel"
       ],
       "gaps": [
-        "JAX",
-        "Representation learning",
-        "Causal inference",
-        "Econometrics",
-        "Empirical economics",
-        "Operations research",
-        "Quantitative finance",
-        "Uplift modeling",
-        "Treatment-effect estimation",
-        "Mathematical optimization",
-        "Lagrangian/dual methods",
-        "Stochastic optimization",
-        "Causal forests",
-        "Causal DAGs",
-        "Potential outcomes",
-        "Linear optimization",
-        "Integer optimization"
+        "SaaS metrics",
+        "Accounting or ERP systems",
+        "Billing and payment exports"
       ],
-      "n_required": 22,
-      "weighted_coverage": 0.145,
+      "n_required": 4,
+      "weighted_coverage": 0.15,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_working-student-intern-gtm-ai-growth-development-hamburg-411526",
+      "id": "arbeitnow_werkstudentin-praktikantin-analytics-engineering-bi-supply-chain-berlin-332961",
       "source": "arbeitnow",
-      "title": "Working Student / Intern GTM AI Growth Development (f/m/d)",
-      "company": "plancraft",
-      "location": "Hamburg (hybrid)",
-      "url": "https://www.arbeitnow.com/jobs/companies/plancraft/working-student-intern-gtm-ai-growth-development-hamburg-411526",
-      "date_posted": "2026-12-05",
-      "contract_type": "Part Time",
+      "title": "Werkstudent:in / Praktikant:in: Analytics Engineering & BI – Supply Chain (m/w/d)",
+      "company": "1KOMMA5˚",
+      "location": "Berlin",
+      "url": "https://www.arbeitnow.com/jobs/companies/1komma50/werkstudentin-praktikantin-analytics-engineering-bi-supply-chain-berlin-332961",
+      "date_posted": "2026-12-10",
+      "contract_type": "Praktikum internship hilfstätigkeit / student",
       "matched_search": null,
-      "is_apprenticeship": false,
+      "is_apprenticeship": true,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Lovable",
-        "Claude Code",
-        "Cursor",
-        "GA4",
-        "Mixpanel",
-        "HubSpot",
-        "HTML",
-        "JavaScript",
-        "API documentation",
-        "n8n",
-        "Figma",
-        "Linear",
-        "GitHub",
-        "Asana",
-        "Claude Code"
-      ],
-      "extraction_error": false,
-      "score": 0.143,
-      "coverage": 0.214,
-      "matched": [
-        "LLM",
-        "JavaScript",
-        "Git"
-      ],
-      "gaps": [
-        "Lovable",
-        "Cursor",
-        "GA4",
-        "Mixpanel",
-        "HubSpot",
-        "HTML",
-        "API documentation",
-        "n8n",
-        "Figma",
-        "Linear",
-        "Asana"
-      ],
-      "n_required": 14,
-      "weighted_coverage": 0.143,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_applied-ai-intern-go-to-market-all-genders-munich-412612",
-      "source": "arbeitnow",
-      "title": "Applied AI Intern – Go-to-Market (all genders)",
-      "company": "Revel8",
-      "location": "Munich",
-      "url": "https://www.arbeitnow.com/jobs/companies/revel8/applied-ai-intern-go-to-market-all-genders-munich-412612",
-      "date_posted": "2026-12-07",
-      "contract_type": "Entry Intern Full time",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Claude Code",
-        "Claude skills",
-        "Make",
-        "HubSpot",
-        "AI tools"
+        "Google Cloud",
+        "Looker",
+        "LookML",
+        "SQL",
+        "Google BigQuery"
       ],
       "extraction_error": false,
       "score": 0.12,
       "coverage": 0.2,
       "matched": [
-        "LLM"
+        "SQL"
       ],
       "gaps": [
-        "Claude skills",
-        "Make",
-        "HubSpot",
-        "AI tools"
+        "Google Cloud",
+        "Looker",
+        "LookML",
+        "Google BigQuery"
       ],
       "n_required": 5,
       "weighted_coverage": 0.12,
@@ -859,26 +1053,26 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_machine-learning-engineer-intern-radar-processing-paris-126975",
+      "id": "arbeitnow_computer-vision-intern-monocular-depth-estimation-paris-307164",
       "source": "arbeitnow",
-      "title": "Machine Learning Engineer Intern - Radar Processing",
+      "title": "Computer Vision Intern - Monocular Depth Estimation",
       "company": "Signal Processing Engineer (RF Processing & Analytics)",
       "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/machine-learning-engineer-intern-radar-processing-paris-126975",
-      "date_posted": "2026-12-05",
-      "contract_type": "Intern",
+      "url": "https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/computer-vision-intern-monocular-depth-estimation-paris-307164",
+      "date_posted": "2026-12-12",
+      "contract_type": "Full Time",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
+        "Computer Vision",
         "Machine Learning",
-        "Deep learning models",
-        "Signal processing",
-        "Radar imagery",
-        "Multi-target tracking",
-        "Detection and tracking pipeline",
-        "Target classification"
+        "Monocular Depth Estimation",
+        "IMU",
+        "Embedded Software",
+        "Drones",
+        "Autonomous Systems"
       ],
       "extraction_error": false,
       "score": 0.114,
@@ -887,12 +1081,12 @@
         "Machine learning"
       ],
       "gaps": [
-        "Deep learning models",
-        "Signal processing",
-        "Radar imagery",
-        "Multi-target tracking",
-        "Detection and tracking pipeline",
-        "Target classification"
+        "Computer Vision",
+        "Monocular Depth Estimation",
+        "IMU",
+        "Embedded Software",
+        "Drones",
+        "Autonomous Systems"
       ],
       "n_required": 7,
       "weighted_coverage": 0.114,
@@ -900,297 +1094,330 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_mandatory-voluntary-internshipunpaid-agentic-backend-full-stack-developer-for-ai-saas-berlin-19037",
+      "id": "arbeitnow_ai-strategy-internship-zurich-54895",
       "source": "arbeitnow",
-      "title": "Mandatory/Voluntary Internship(Unpaid): Full-Stack Developer(Agentic) for AI SaaS",
-      "company": "IndieKidz GmbH",
-      "location": "Berlin (remote)",
-      "url": "https://www.arbeitnow.com/jobs/companies/indiekidz-gmbh/mandatory-voluntary-internshipunpaid-agentic-backend-full-stack-developer-for-ai-saas-berlin-19037",
-      "date_posted": "2026-12-05",
+      "title": "AI Strategy Internship",
+      "company": "ParetoLabs",
+      "location": "Zürich",
+      "url": "https://www.arbeitnow.ch/jobs/companies/paretolabs/ai-strategy-internship-zurich-54895",
+      "date_posted": "2026-12-13",
+      "contract_type": "Praktikumsvertrag internship hilfstätigkeit / student",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "Retrieval-Augmented Generation (RAG)",
+        "Large Language Models",
+        "KPIs",
+        "Business Cases",
+        "Time management",
+        "Risk management",
+        "Project planning",
+        "Technical documentation"
+      ],
+      "extraction_error": false,
+      "score": 0.075,
+      "coverage": 0.125,
+      "matched": [
+        "LLM"
+      ],
+      "gaps": [
+        "Retrieval-Augmented Generation (RAG)",
+        "KPIs",
+        "Business Cases",
+        "Time management",
+        "Risk management",
+        "Project planning",
+        "Technical documentation"
+      ],
+      "n_required": 8,
+      "weighted_coverage": 0.075,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-support-it-cybersecurite-et-ia-h-f-paris-399203",
+      "source": "arbeitnow",
+      "title": "Stage Support IT - Cybersécurité et IA (H/F)",
+      "company": "Meteoria",
+      "location": "Paris, Île-de-France, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/meteoria/stage-support-it-cybersecurite-et-ia-h-f-paris-399203",
+      "date_posted": "2026-12-09",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "ChatGPT",
+        "Gemini",
+        "Claude",
+        "AI tools",
+        "Automation",
+        "IA agents",
+        "Skills",
+        "No-code tools",
+        "Cybersécurité"
+      ],
+      "extraction_error": false,
+      "score": 0.067,
+      "coverage": 0.111,
+      "matched": [
+        "LLM"
+      ],
+      "gaps": [
+        "ChatGPT",
+        "Gemini",
+        "AI tools",
+        "Automation",
+        "IA agents",
+        "Skills",
+        "No-code tools",
+        "Cybersécurité"
+      ],
+      "n_required": 9,
+      "weighted_coverage": 0.067,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_remote-stage-ia-generative-creation-de-videos-dactivite-physique-adaptee-apa-bordeaux-298045",
+      "source": "arbeitnow",
+      "title": "Stage – IA générative & création de vidéos d’Activité Physique Adaptée (APA)",
+      "company": "RH Partners",
+      "location": "Poste à distance (remote)",
+      "url": "https://www.arbeitnow.fr/jobs/companies/rh-partners/remote-stage-ia-generative-creation-de-videos-dactivite-physique-adaptee-apa-bordeaux-298045",
+      "date_posted": "2026-12-12",
+      "contract_type": "Entry internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "prompt engineering",
+        "intelligence artificielle générative",
+        "création de contenus vidéo",
+        "génération vidéo",
+        "animation",
+        "avatars",
+        "voix off",
+        "mouvements",
+        "posture",
+        "cohérence visuelle",
+        "clarté des consignes",
+        "pédagogie",
+        "design numérique",
+        "multimédia",
+        "création de contenus digitaux",
+        "ingénierie pédagogique"
+      ],
+      "extraction_error": false,
+      "score": 0.037,
+      "coverage": 0.062,
+      "matched": [
+        "LLM"
+      ],
+      "gaps": [
+        "intelligence artificielle générative",
+        "création de contenus vidéo",
+        "génération vidéo",
+        "animation",
+        "avatars",
+        "voix off",
+        "mouvements",
+        "posture",
+        "cohérence visuelle",
+        "clarté des consignes",
+        "pédagogie",
+        "design numérique",
+        "multimédia",
+        "création de contenus digitaux",
+        "ingénierie pédagogique"
+      ],
+      "n_required": 16,
+      "weighted_coverage": 0.037,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_afstudeeropdracht-hbo-digitale-bouwplaats-ai-koudekerk-aan-den-rijn-397779",
+      "source": "arbeitnow",
+      "title": "Afstudeeropdracht HBO – Digitale Bouwplaats & AI",
+      "company": "RECO",
+      "location": "Koudekerk aan den Rijn",
+      "url": "https://www.arbeitnow.nl/jobs/companies/reco/afstudeeropdracht-hbo-digitale-bouwplaats-ai-koudekerk-aan-den-rijn-397779",
+      "date_posted": "2026-12-08",
       "contract_type": "Internship internship no experience required / student",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Node.js",
-        "TypeScript",
-        "Express.js",
-        "Supabase",
-        "LangChain",
-        "LangGraph",
-        "Mastra",
-        "Cloudflare R2",
-        "Redis",
-        "BullMQ",
-        "ComfyUI"
-      ],
-      "extraction_error": false,
-      "score": 0.109,
-      "coverage": 0.182,
-      "matched": [
-        "Node.js",
-        "LLM"
-      ],
-      "gaps": [
-        "TypeScript",
-        "Express.js",
-        "Supabase",
-        "LangGraph",
-        "Mastra",
-        "Cloudflare R2",
-        "Redis",
-        "BullMQ",
-        "ComfyUI"
-      ],
-      "n_required": 11,
-      "weighted_coverage": 0.109,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_trainee-developer-programmierer-fur-ki-agenten-koblenz-176774",
-      "source": "arbeitnow",
-      "title": "Trainee Developer / Programmierer für KI-Agenten (m/w/d)",
-      "company": "DCF Verlag GmbH",
-      "location": "Koblenz, Rheinland-Pfalz, Deutschland",
-      "url": "https://www.arbeitnow.com/jobs/companies/dcf-verlag-gmbh/trainee-developer-programmierer-fur-ki-agenten-koblenz-176774",
-      "date_posted": "2026-12-07",
-      "contract_type": "Entry fulltime permanent",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "n8n",
-        "Zapier",
-        "OpenAI",
-        "Antrophic",
-        "Make",
-        "Künstliche Intelligenz"
-      ],
-      "extraction_error": false,
-      "score": 0.1,
-      "coverage": 0.167,
-      "matched": [
-        "LLM"
-      ],
-      "gaps": [
-        "n8n",
-        "Zapier",
-        "Antrophic",
-        "Make",
-        "Künstliche Intelligenz"
-      ],
-      "n_required": 6,
-      "weighted_coverage": 0.1,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_intern-ai-financial-advisory-cologne-287922",
-      "source": "arbeitnow",
-      "title": "Intern - AI Financial Advisory (m/w/d)",
-      "company": "Finton",
-      "location": "Cologne",
-      "url": "https://www.arbeitnow.com/jobs/companies/finton/intern-ai-financial-advisory-cologne-287922",
-      "date_posted": "2026-12-04",
-      "contract_type": "Praktikum internship hilfstätigkeit / student",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Excel",
-        "PowerPoint",
-        "Bilanz",
-        "GuV",
-        "Cashflow",
-        "Financial modeling",
-        "Cash Forecast",
-        "Contribution margin analysis",
-        "Financial Fact Book",
-        "AI platforms",
-        "Process automation"
-      ],
-      "extraction_error": false,
-      "score": 0.055,
-      "coverage": 0.091,
-      "matched": [
-        "Excel"
-      ],
-      "gaps": [
-        "PowerPoint",
-        "Bilanz",
-        "GuV",
-        "Cashflow",
-        "Financial modeling",
-        "Cash Forecast",
-        "Contribution margin analysis",
-        "Financial Fact Book",
-        "AI platforms",
-        "Process automation"
-      ],
-      "n_required": 11,
-      "weighted_coverage": 0.055,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_ai-digital-operations-intern-voluntary-internship-up-to-3-months-berlin-363480",
-      "source": "arbeitnow",
-      "title": "AI & Digital Operations Intern (f/m/d) - voluntary internship, up to 3 months",
-      "company": "Millibar Technologies",
-      "location": "Berlin (remote)",
-      "url": "https://www.arbeitnow.com/jobs/companies/millibar-technologies/ai-digital-operations-intern-voluntary-internship-up-to-3-months-berlin-363480",
-      "date_posted": "2026-12-07",
-      "contract_type": "Internship (praktikum) internship no experience required / student",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Notion",
-        "AI workflows",
-        "automation platforms",
-        "CRM",
-        "content management",
-        "research tools"
+        "HBO opleiding in Software Development",
+        "HBO opleiding in Engineering",
+        "HBO opleiding in ICT",
+        "HBO opleiding in Technische Informatica",
+        "HBO opleiding in Business IT & Management",
+        "HBO opleiding in AI & Data Science",
+        "HBO opleiding in Applied Data Science",
+        "Analytisch sterk",
+        "Ondernemende instelling",
+        "Interesse in AI",
+        "Interesse in SaaS",
+        "Interesse in cloud",
+        "Affiniteit met softwareontwikkeling",
+        "Kunnen vertalen van klantproblemen naar digitale oplossingen",
+        "Zelfstandig onderzoek kunnen uitvoeren",
+        "Bereidheid om een prototype daadwerkelijk te bouwen",
+        "Goede beheersing van de Nederlandse taal"
       ],
       "extraction_error": false,
       "score": 0.0,
       "coverage": 0.0,
       "matched": [],
       "gaps": [
-        "Notion",
-        "AI workflows",
-        "automation platforms",
-        "CRM",
-        "content management",
-        "research tools"
+        "HBO opleiding in Software Development",
+        "HBO opleiding in Engineering",
+        "HBO opleiding in ICT",
+        "HBO opleiding in Technische Informatica",
+        "HBO opleiding in Business IT & Management",
+        "HBO opleiding in AI & Data Science",
+        "HBO opleiding in Applied Data Science",
+        "Analytisch sterk",
+        "Ondernemende instelling",
+        "Interesse in AI",
+        "Interesse in SaaS",
+        "Interesse in cloud",
+        "Affiniteit met softwareontwikkeling",
+        "Kunnen vertalen van klantproblemen naar digitale oplossingen",
+        "Zelfstandig onderzoek kunnen uitvoeren",
+        "Bereidheid om een prototype daadwerkelijk te bouwen",
+        "Goede beheersing van de Nederlandse taal"
       ],
-      "n_required": 6,
+      "n_required": 17,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
     },
     {
-      "id": "arbeitnow_data-sourcing-intern-amsterdam-the-netherlands-392404",
+      "id": "arbeitnow_stage-assistant-ai-art-director-f-h-paris-440952",
       "source": "arbeitnow",
-      "title": "Data Sourcing Intern",
-      "company": "Tomtom",
-      "location": "Amsterdam, The Netherlands",
-      "url": "https://www.arbeitnow.nl/jobs/companies/tomtom/data-sourcing-intern-amsterdam-the-netherlands-392404",
-      "date_posted": "2026-12-07",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "MS Office",
-        "Generative AI assistants",
-        "Workflow automation",
-        "Simple scripting",
-        "AI tools",
-        "Geospatial data",
-        "Satellite and aerial imagery",
-        "Mobility or location technologies",
-        "Japanese",
-        "Korean",
-        "EU languages"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "MS Office",
-        "Generative AI assistants",
-        "Workflow automation",
-        "Simple scripting",
-        "AI tools",
-        "Geospatial data",
-        "Satellite and aerial imagery",
-        "Mobility or location technologies",
-        "Japanese",
-        "Korean",
-        "EU languages"
-      ],
-      "n_required": 11,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_machine-learning-engineer-intern-agentic-drones-paris-191335",
-      "source": "arbeitnow",
-      "title": "Machine Learning Engineer Intern - Agentic Drones",
-      "company": "Signal Processing Engineer (RF Processing & Analytics)",
+      "title": "Stage - Assistant AI Art Director F/H",
+      "company": "Ogilvy",
       "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/signal-processing-engineer-rf-processing-analytics/machine-learning-engineer-intern-agentic-drones-paris-191335",
-      "date_posted": "2026-12-05",
-      "contract_type": "Intern",
-      "matched_search": null,
-      "is_apprenticeship": false,
-      "accessible_disability": null,
-      "publishable": true,
-      "required_skills": [
-        "Vision-Language Models (VLMs)",
-        "Vision-Language-Action (VLA) models",
-        "world models",
-        "deep learning architectures",
-        "Large Language Models (LLMs)",
-        "Vision-Language Models (VLMs)",
-        "Robotics",
-        "Drone projects",
-        "FPV"
-      ],
-      "extraction_error": false,
-      "score": 0.0,
-      "coverage": 0.0,
-      "matched": [],
-      "gaps": [
-        "Vision-Language Models (VLMs)",
-        "Vision-Language-Action (VLA) models",
-        "world models",
-        "deep learning architectures",
-        "Large Language Models (LLMs)",
-        "Robotics",
-        "Drone projects",
-        "FPV"
-      ],
-      "n_required": 8,
-      "weighted_coverage": 0.0,
-      "confidence": 1.0,
-      "scorable": true
-    },
-    {
-      "id": "arbeitnow_stage-chef-de-projet-business-intelligence-f-h-paris-318706",
-      "source": "arbeitnow",
-      "title": "Stage Chef de Projet Business Intelligence F/H",
-      "company": "wppmedia",
-      "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/wppmedia/stage-chef-de-projet-business-intelligence-f-h-paris-318706",
-      "date_posted": "2026-12-03",
+      "url": "https://www.arbeitnow.fr/jobs/companies/ogilvy/stage-assistant-ai-art-director-f-h-paris-440952",
+      "date_posted": "2026-12-11",
       "contract_type": null,
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Microsoft Power BI",
-        "Azure Data Factory",
-        "Microsoft Power Platform (Power Automate, Power Apps)"
+        "Midjourney",
+        "Runway",
+        "Kling",
+        "Magnific"
       ],
       "extraction_error": false,
       "score": 0.0,
       "coverage": 0.0,
       "matched": [],
       "gaps": [
-        "Microsoft Power BI",
-        "Azure Data Factory",
-        "Microsoft Power Platform (Power Automate, Power Apps)"
+        "Midjourney",
+        "Runway",
+        "Kling",
+        "Magnific"
+      ],
+      "n_required": 4,
+      "weighted_coverage": 0.0,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-modernisation-dun-robot-summit-xl-steel-sous-ros-2-avec-perception-embarquee-par-ia-pour-la-navigation-autonome-en-exterieur-drinea-h-f-saint-307822",
+      "source": "arbeitnow",
+      "title": "Stage Modernisation d’un robot Summit-XL Steel sous ROS 2, avec perception embarquée par IA, pour la navigation autonome en extérieur DRINEA H/F",
+      "company": "CESI",
+      "location": "Saint-Etienne du Rouvray, Normandie, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/cesi/stage-modernisation-dun-robot-summit-xl-steel-sous-ros-2-avec-perception-embarquee-par-ia-pour-la-navigation-autonome-en-exterieur-drinea-h-f-saint-307822",
+      "date_posted": "2026-12-10",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "ROS 2",
+        "Nav2",
+        "Navigation autonome en extérieur",
+        "IA embarquée",
+        "Traversabilité",
+        "NVIDIA Jetson",
+        "LiDAR",
+        "caméra PTZ",
+        "caméra 360°",
+        "récepteur GNSS",
+        "caméra RGB-D",
+        "URDF",
+        "arbre tf",
+        "ros2_control",
+        "costmaps",
+        "cartes de coûts"
+      ],
+      "extraction_error": false,
+      "score": 0.0,
+      "coverage": 0.0,
+      "matched": [],
+      "gaps": [
+        "ROS 2",
+        "Nav2",
+        "Navigation autonome en extérieur",
+        "IA embarquée",
+        "Traversabilité",
+        "NVIDIA Jetson",
+        "LiDAR",
+        "caméra PTZ",
+        "caméra 360°",
+        "récepteur GNSS",
+        "caméra RGB-D",
+        "URDF",
+        "arbre tf",
+        "ros2_control",
+        "costmaps",
+        "cartes de coûts"
+      ],
+      "n_required": 16,
+      "weighted_coverage": 0.0,
+      "confidence": 1.0,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_stage-developpement-de-lapproche-pcar-pour-la-generation-de-jeux-de-donnees-synthetiques-photorealistes-et-la-detection-dobjets-en-environnements-ex-494439",
+      "source": "arbeitnow",
+      "title": "Stage Développement de l'approche PCAR pour la génération de jeux de données synthétiques photoréalistes et la détection d'objets en environnements extérieurs DRINEA H/F",
+      "company": "CESI",
+      "location": "Saint-Etienne du Rouvray, Normandie, France",
+      "url": "https://www.arbeitnow.fr/jobs/companies/cesi/stage-developpement-de-lapproche-pcar-pour-la-generation-de-jeux-de-donnees-synthetiques-photorealistes-et-la-detection-dobjets-en-environnements-ex-494439",
+      "date_posted": "2026-12-10",
+      "contract_type": "Student college internship",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "PCAR",
+        "Gaussian Splatting",
+        "Point Cloud Augmented Reality"
+      ],
+      "extraction_error": false,
+      "score": 0.0,
+      "coverage": 0.0,
+      "matched": [],
+      "gaps": [
+        "PCAR",
+        "Gaussian Splatting",
+        "Point Cloud Augmented Reality"
       ],
       "n_required": 3,
       "weighted_coverage": 0.0,
@@ -1198,33 +1425,77 @@
       "scorable": true
     },
     {
-      "id": "arbeitnow_ai-deployment-strategist-end-of-studies-internship-2keur-month-paris-118940",
+      "id": "arbeitnow_intern-solutions-engineer-dach-ai-x-greentech-berlin-227063",
       "source": "arbeitnow",
-      "title": "AI Deployment Strategist - End-of-studies internship (2K€/month)",
-      "company": "Vocca",
-      "location": "Paris",
-      "url": "https://www.arbeitnow.fr/jobs/companies/vocca/ai-deployment-strategist-end-of-studies-internship-2keur-month-paris-118940",
-      "date_posted": "2026-12-02",
+      "title": "Intern Solutions Engineer - DACH (AI x Greentech) (m/f/d)",
+      "company": "Reonic",
+      "location": "Berlin",
+      "url": "https://www.arbeitnow.com/jobs/companies/reonic/intern-solutions-engineer-dach-ai-x-greentech-berlin-227063",
+      "date_posted": "2026-12-10",
       "contract_type": "Full Time",
       "matched_search": null,
       "is_apprenticeship": false,
       "accessible_disability": null,
       "publishable": true,
       "required_skills": [
-        "Attio",
-        "Doctolib",
-        "telephony"
+        "C2 German proficiency"
       ],
       "extraction_error": false,
       "score": 0.0,
       "coverage": 0.0,
       "matched": [],
       "gaps": [
-        "Attio",
-        "Doctolib",
-        "telephony"
+        "C2 German proficiency"
       ],
-      "n_required": 3,
+      "n_required": 1,
+      "weighted_coverage": 0.0,
+      "confidence": 0.333,
+      "scorable": true
+    },
+    {
+      "id": "arbeitnow_analyste-ma-stage-fin-detudes-juillet-ou-septembre-2027-paris-400812",
+      "source": "arbeitnow",
+      "title": "Analyste M&A - Stage fin d'études - Juillet ou Septembre 2027",
+      "company": "Clairfield",
+      "location": "Paris",
+      "url": "https://www.arbeitnow.fr/jobs/companies/clairfield/analyste-ma-stage-fin-detudes-juillet-ou-septembre-2027-paris-400812",
+      "date_posted": "2026-12-09",
+      "contract_type": "Convention de stage internship aucune expérience requise / Étudiant",
+      "matched_search": null,
+      "is_apprenticeship": false,
+      "accessible_disability": null,
+      "publishable": true,
+      "required_skills": [
+        "analyse financière",
+        "analyse sectorielle",
+        "valuation d'entreprise",
+        "DCF",
+        "multiples boursiers",
+        "transactions comparables",
+        "base de données",
+        "veille métier",
+        "analyse et modélisation financière",
+        "principes comptables",
+        "français",
+        "anglais"
+      ],
+      "extraction_error": false,
+      "score": 0.0,
+      "coverage": 0.0,
+      "matched": [],
+      "gaps": [
+        "analyse financière",
+        "analyse sectorielle",
+        "valuation d'entreprise",
+        "DCF",
+        "multiples boursiers",
+        "transactions comparables",
+        "base de données",
+        "veille métier",
+        "analyse et modélisation financière",
+        "principes comptables"
+      ],
+      "n_required": 10,
       "weighted_coverage": 0.0,
       "confidence": 1.0,
       "scorable": true
@@ -1232,142 +1503,142 @@
   ],
   "top_skill_gaps": [
     {
-      "skill": "n8n",
-      "count": 3
+      "skill": "Databricks",
+      "count": 4
     },
     {
       "skill": "AWS",
-      "count": 3
+      "count": 4
     },
     {
       "skill": "TypeScript",
       "count": 3
     },
     {
-      "skill": "JAX",
+      "skill": "Google Cloud",
+      "count": 3
+    },
+    {
+      "skill": "ADK",
       "count": 2
     },
     {
-      "skill": "PowerBI",
+      "skill": "Snowflake",
       "count": 2
     },
     {
-      "skill": "Mixpanel",
+      "skill": "Dataiku",
       "count": 2
     },
     {
-      "skill": "Workflow automation",
+      "skill": "ChatGPT",
       "count": 2
     },
     {
-      "skill": "Robotics",
+      "skill": "Cursor",
       "count": 2
     },
     {
-      "skill": "HubSpot",
-      "count": 2
-    },
-    {
-      "skill": "Make",
+      "skill": "MCP",
       "count": 2
     }
   ],
   "top_matched_skills": [
     {
       "skill": "Python",
-      "count": 11,
-      "level": 4
-    },
-    {
-      "skill": "LLM",
-      "count": 8,
-      "level": 3
-    },
-    {
-      "skill": "Machine learning",
-      "count": 6,
+      "count": 17,
       "level": 4
     },
     {
       "skill": "SQL",
-      "count": 6,
+      "count": 16,
       "level": 3
     },
     {
-      "skill": "PyTorch",
-      "count": 4,
+      "skill": "LLM",
+      "count": 10,
       "level": 3
     },
     {
       "skill": "Excel",
-      "count": 4,
-      "level": 3
-    },
-    {
-      "skill": "Transformers",
-      "count": 3,
+      "count": 7,
       "level": 3
     },
     {
       "skill": "Git",
+      "count": 5,
+      "level": 4
+    },
+    {
+      "skill": "Azure",
+      "count": 4,
+      "level": 2
+    },
+    {
+      "skill": "Docker",
+      "count": 3,
+      "level": 2
+    },
+    {
+      "skill": "Machine learning",
       "count": 3,
       "level": 4
     },
     {
-      "skill": "JavaScript",
+      "skill": "API REST",
       "count": 2,
       "level": 3
     },
     {
-      "skill": "Deep learning",
-      "count": 2,
+      "skill": "Spark",
+      "count": 1,
       "level": 3
     }
   ],
-  "n_offers_with_compensation": 12,
-  "n_high_match": 4,
+  "n_offers_with_compensation": 16,
+  "n_high_match": 7,
   "n_unscorable": 0,
   "n_extraction_errors": 0,
-  "n_with_experience_stated": 28,
+  "n_with_experience_stated": 35,
   "per_source": {
-    "arbeitnow": 26,
-    "company_boards": 4
+    "arbeitnow": 33,
+    "company_boards": 3
   },
   "score_histogram": [
     {
       "from": 0,
       "to": 0.1,
-      "offers": 6
+      "offers": 9
     },
     {
       "from": 0.1,
       "to": 0.2,
-      "offers": 9
+      "offers": 7
     },
     {
       "from": 0.2,
       "to": 0.3,
-      "offers": 8
+      "offers": 13
     },
     {
       "from": 0.3,
       "to": 0.4,
-      "offers": 3
+      "offers": 0
     },
     {
       "from": 0.4,
       "to": 0.5,
-      "offers": 2
+      "offers": 7
     },
     {
       "from": 0.5,
       "to": 0.6,
-      "offers": 1
+      "offers": 0
     },
     {
       "from": 0.6,
       "to": 0.7,
-      "offers": 1
+      "offers": 0
     },
     {
       "from": 0.7,
@@ -1387,50 +1658,42 @@
   ],
   "next_skill_to_learn": [
     {
-      "skill": "RAG-Systeme",
+      "skill": "Automatisations",
       "offers_unlocked": 1
     },
     {
-      "skill": "Anthropic Claude",
+      "skill": "Visualisation",
       "offers_unlocked": 1
     },
     {
-      "skill": "REST-APIs",
+      "skill": "Agents IA",
       "offers_unlocked": 1
     },
     {
-      "skill": "MLflow",
+      "skill": "Data",
       "offers_unlocked": 1
     },
     {
-      "skill": "SageMaker",
+      "skill": "Digitalisering",
       "offers_unlocked": 1
     },
     {
-      "skill": "AWS",
+      "skill": "PowerPoint",
       "offers_unlocked": 1
     },
     {
-      "skill": "Tableau",
+      "skill": "German",
       "offers_unlocked": 1
     },
     {
-      "skill": "Looker",
-      "offers_unlocked": 1
-    },
-    {
-      "skill": "PowerBI",
-      "offers_unlocked": 1
-    },
-    {
-      "skill": "technical expertise",
+      "skill": "PIM (Product Information Management) system",
       "offers_unlocked": 1
     }
   ],
   "extraction": {
     "model": "qwen3:4b",
-    "avg_seconds_per_offer": 85.2,
-    "n_extracted_this_run": 48,
-    "n_reused_from_cache": 7
+    "avg_seconds_per_offer": 72.2,
+    "n_extracted_this_run": 63,
+    "n_reused_from_cache": 6
   }
 }
